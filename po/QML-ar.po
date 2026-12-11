@@ -1,0 +1,3529 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Qt-Contexts: true\n"
+"PO-Revision-Date: 2026-11-12 10:35+0000\n"
+"Last-Translator: Fahad Mahfouz Al-Subhi "
+"<fahadalsubhi@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Arabic <https://hosted.weblate.org/projects/jasp/"
+"jaspprocesscontrol-qml/ar/>\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+"X-Generator: Weblate 2026.11.2.dev0\n"
+
+msgctxt "Description|"
+msgid "Quality Control"
+msgstr "ضبط الجودة"
+
+msgctxt "Description|"
+msgid ""
+"Investigate if a manufactured product adheres to a defined set of quality "
+"criteria"
+msgstr "التحقق من استيفاء منتج مصنّع لمجموعة محددة من معايير الجودة"
+
+msgctxt "Description|"
+msgid "Measurement Systems Analysis"
+msgstr "تحليل نظم القياس"
+
+msgctxt "Description|"
+msgid "Type 1 Instrument Capability Study"
+msgstr "دراسة مقدرة أداة القياس من النوع 1"
+
+msgctxt "Description|"
+msgid "Type 2 and 3 Gauge r&R Study"
+msgstr "دراسة GR&R لنظام القياس من النوعين 2 و3"
+
+msgctxt "Description|"
+msgid "Gauge r&R Study (Non-replicable Measurements)"
+msgstr "دراسة GR&R لنظام القياس (قياسات غير قابلة للتكرار)"
+
+msgctxt "Description|"
+msgid "Type 4 Linearity Study"
+msgstr "دراسة الخطية من النوع 4"
+
+msgctxt "Description|"
+msgid "Attributes Agreement Analysis"
+msgstr "تحليل الاتفاق في تقييم الصفات"
+
+msgctxt "Description|"
+msgid "Test-retest (Range method)"
+msgstr "الاختبار وإعادة الاختبار (طريقة المدى)"
+
+msgctxt "Description|"
+msgid "Probability of Detection"
+msgstr "احتمال الكشف"
+
+msgctxt "Description|"
+msgid "Control Charts"
+msgstr "خرائط الضبط"
+
+msgctxt "Description|"
+msgid "Variables Charts for Subgroups"
+msgstr "خرائط ضبط المتغيرات للمجموعات الفرعية"
+
+msgctxt "Description|"
+msgid "Variables Charts for Individuals"
+msgstr "خرائط ضبط المتغيرات للأفراد"
+
+msgctxt "Description|"
+msgid "Control Charts for Attributes"
+msgstr "خرائط ضبط الصفات"
+
+msgctxt "Description|"
+msgid "Time Weighted Charts"
+msgstr "خرائط الضبط الموزونة زمنيًا"
+
+msgctxt "Description|"
+msgid "Rare Event Charts"
+msgstr "خرائط الأحداث النادرة"
+
+msgctxt "Description|"
+msgid "Multivariate Control Charts"
+msgstr "خرائط ضبط متعددة المتغيرات"
+
+msgctxt "Description|"
+msgid "Capability Analysis"
+msgstr "تحليل المقدرة"
+
+msgctxt "Description|"
+msgid "Process Capability Study"
+msgstr "دراسة مقدرة العملية"
+
+msgctxt "Description|"
+msgid "Design of Experiments"
+msgstr "تصميم التجارب"
+
+msgctxt "Description|"
+msgid "Create Factorial Worksheet"
+msgstr "إنشاء ورقة عمل للتصميم العاملي"
+
+msgctxt "Description|"
+msgid "Create Response Surface Worksheet"
+msgstr "إنشاء ورقة عمل لسطح الاستجابة"
+
+msgctxt "Description|"
+msgid "Analyse Design"
+msgstr "تحليل التصميم"
+
+msgctxt "attributesCharts|"
+msgid "Defectives/Defects"
+msgstr "الوحدات المعيبة/العيوب"
+
+msgctxt "attributesCharts|"
+msgid "Total"
+msgstr "الإجمالي"
+
+msgctxt "attributesCharts|"
+msgid "Timestamp (optional)"
+msgstr "الطابع الزمني (اختياري)"
+
+msgctxt "attributesCharts|"
+msgid "Charts for Attributes"
+msgstr "مخططات ضبط الصفات"
+
+msgctxt "attributesCharts|"
+msgid "Defectives"
+msgstr "الوحدات المعيبة"
+
+msgctxt "attributesCharts|"
+msgid "np chart"
+msgstr "خريطة np"
+
+msgctxt "attributesCharts|"
+msgid "p chart"
+msgstr "خريطة p"
+
+msgctxt "attributesCharts|"
+msgid "Laney p'(p-prime) chart"
+msgstr "خريطة p′ لليني (p-prime)"
+
+msgctxt "attributesCharts|"
+msgid "Defects"
+msgstr "العيوب"
+
+msgctxt "attributesCharts|"
+msgid "c chart"
+msgstr "خريطة c"
+
+msgctxt "attributesCharts|"
+msgid "u chart"
+msgstr "خريطة u"
+
+msgctxt "attributesCharts|"
+msgid "Laney u'(u-prime) chart"
+msgstr "خريطة u′ لليني (u-prime)"
+
+msgctxt "attributesCharts|"
+msgid "X-mR chart"
+msgstr "خريطة X-mR"
+
+msgctxt "attributesCharts|"
+msgid "Control Charts for Attributes Report"
+msgstr "تقرير خرائط ضبط الصفات"
+
+msgctxt "attributesCharts|"
+msgid "Show Report"
+msgstr "عرض التقرير"
+
+msgctxt "attributesCharts|"
+msgid "Show report metadata"
+msgstr "عرض البيانات الوصفية للتقرير"
+
+msgctxt "attributesCharts|"
+msgid "Title"
+msgstr "العنوان"
+
+msgctxt "attributesCharts|"
+msgid "Report for Attribute Control Charts"
+msgstr "تقرير خرائط ضبط الصفات"
+
+msgctxt "attributesCharts|"
+msgid "Name"
+msgstr "الاسم"
+
+msgctxt "attributesCharts|"
+msgid "Performed by"
+msgstr "أُجري بواسطة"
+
+msgctxt "attributesCharts|"
+msgid "Analyst"
+msgstr "المحلّل"
+
+msgctxt "attributesCharts|"
+msgid "ID"
+msgstr "ID"
+
+msgctxt "attributesCharts|"
+msgid "Appraiser"
+msgstr "المقيّم"
+
+msgctxt "attributesCharts|"
+msgid "Measurement system"
+msgstr "نظام القياس"
+
+msgctxt "attributesCharts|"
+msgid "Measurement"
+msgstr "قياس"
+
+msgctxt "attributesCharts|"
+msgid "Subgroups size"
+msgstr "حجم المجموعات الفرعية"
+
+msgctxt "attributesCharts|"
+msgid "Size"
+msgstr "الحجم"
+
+msgctxt "attributesCharts|"
+msgid "Time"
+msgstr "الزمن"
+
+msgctxt "attributesCharts|"
+msgid "Frequency"
+msgstr "التكرار"
+
+msgctxt "ControlChartTests|"
+msgid "Tests for control charts"
+msgstr "اختبارات خرائط الضبط"
+
+msgctxt "ControlChartTests|"
+msgid "Test set"
+msgstr "مجموعة قواعد الاختبار"
+
+msgctxt "ControlChartTests|"
+msgid "JASP"
+msgstr "JASP"
+
+msgctxt "ControlChartTests|"
+msgid "Nelson laws"
+msgstr "قواعد نلسون"
+
+msgctxt "ControlChartTests|"
+msgid "Western Electric rules"
+msgstr "قواعد ويسترن إلكتريك"
+
+msgctxt "ControlChartTests|"
+msgid "Custom selection"
+msgstr "اختيار مخصص"
+
+msgctxt "ControlChartTests|"
+msgid "One point outside of control limits - Test 1: Beyond limit"
+msgstr "نقطة واحدة خارج حدود الضبط - الاختبار 1: تجاوز حد الضبط"
+
+msgctxt "ControlChartTests|"
+msgid "points in a row, on the same side of center line - Test 2: Shift"
+msgstr "نقاط متتالية على الجانب نفسه من خط المركز - الاختبار 2: انزياح"
+
+msgctxt "ControlChartTests|"
+msgid "points in a row, all increasing or decreasing - Test 3: Trend"
+msgstr "نقاط متتالية تتزايد جميعها أو تتناقص - الاختبار 3: اتجاه"
+
+msgctxt "ControlChartTests|"
+msgid ""
+"out of k+1 points > 2 std. dev. from center line (same side) - Test 4: "
+"Increasing variation"
+msgstr ""
+"من أصل k+1 نقطة تبعد > 2 انحراف معياري عن خط المركز (في الجانب نفسه) - "
+"الاختبار 4: تزايد التشتت"
+
+msgctxt "ControlChartTests|"
+msgid ""
+"points in a row < 1 std. dev from center line (either side) - Test 5: "
+"Reducing variation"
+msgstr ""
+"نقاط متتالية تبعد < 1 انحراف معياري عن خط المركز (في أيٍّ من الجانبين) - "
+"الاختبار 5: انخفاض التشتت"
+
+msgctxt "ControlChartTests|"
+msgid ""
+"points in a row > 1 std. dev from center line (either side) - Test 6: "
+"Bimodal distribution"
+msgstr ""
+"نقاط متتالية تبعد > 1 انحراف معياري عن خط المركز (في أيٍّ من الجانبين) - "
+"الاختبار 6: توزيع ثنائي المنوال"
+
+msgctxt "ControlChartTests|"
+msgid ""
+"out of k+1 points > 1 std. dev. from center line (same side) - Test 7: "
+"Slightly increasing variation"
+msgstr ""
+"من أصل k+1 نقطة تبعد > 1 انحراف معياري عن خط المركز (في الجانب نفسه) - "
+"الاختبار 7: تزايد طفيف في التشتت"
+
+msgctxt "ControlChartTests|"
+msgid ""
+"points in a row, alternating increase and decrease - Test 8: Oscillation"
+msgstr "نقاط متتالية تتناوب بين الزيادة والنقصان - الاختبار 8: تذبذب"
+
+msgctxt "ShowAndExportDesign|"
+msgid "Display design"
+msgstr "عرض التصميم"
+
+msgctxt "ShowAndExportDesign|"
+msgid "Coded units"
+msgstr "وحدات مرمّزة"
+
+msgctxt "ShowAndExportDesign|"
+msgid "Sort by run order"
+msgstr "الفرز حسب ترتيب التشغيل"
+
+msgctxt "ShowAndExportDesign|"
+msgid "Sort by standard order"
+msgstr "الفرز حسب الترتيب القياسي"
+
+msgctxt "ShowAndExportDesign|"
+msgid "Save as:"
+msgstr "حفظ باسم:"
+
+msgctxt "ShowAndExportDesign|"
+msgid "e.g. design.csv"
+msgstr "مثل: design.csv"
+
+msgctxt "ShowAndExportDesign|"
+msgid "Export design"
+msgstr "تصدير التصميم"
+
+msgctxt "definitiveScreeningAnalysis|"
+msgid "Available variables"
+msgstr "المتغيرات المتاحة"
+
+msgctxt "definitiveScreeningAnalysis|"
+msgid "Response variable"
+msgstr "متغير الاستجابة"
+
+msgctxt "definitiveScreeningAnalysis|"
+msgid "Assigned factors"
+msgstr "العوامل المحددة"
+
+msgctxt "definitiveScreeningAnalysis|"
+msgid "Run order"
+msgstr "ترتيب التشغيل"
+
+msgctxt "definitiveScreeningAnalysis|"
+msgid "Alpha level:"
+msgstr "مستوى ألفا:"
+
+msgctxt "definitiveScreeningAnalysis|"
+msgid "Pareto plot of standardized effects"
+msgstr "مخطط باريتو للآثار المعيارية"
+
+msgctxt "definitiveScreeningAnalysis|"
+msgid "Residuals plots"
+msgstr "مخططات البواقي"
+
+msgctxt "definitiveScreeningAnalysis|"
+msgid "Normal probability plot of residuals"
+msgstr "رسم الاحتمال الطبيعي للبواقي"
+
+msgctxt "definitiveScreeningAnalysis|"
+msgid "Histogram of residuals"
+msgstr "مدرج تكراري للبواقي"
+
+msgctxt "definitiveScreeningAnalysis|"
+msgid "Residuals vs fitted value"
+msgstr "البواقي مقابل القيم الملائمة"
+
+msgctxt "definitiveScreeningAnalysis|"
+msgid "Residuals vs run order"
+msgstr "البواقي مقابل ترتيب التشغيل"
+
+msgctxt "doeAnalysis|"
+msgid "Design type"
+msgstr "نوع التصميم"
+
+msgctxt "doeAnalysis|"
+msgid "Factorial design"
+msgstr "تصميم عاملي"
+
+msgctxt "doeAnalysis|"
+msgid "Response surface design"
+msgstr "تصميم سطح الاستجابة"
+
+msgctxt "doeAnalysis|"
+msgid "Available variables"
+msgstr "المتغيرات المتاحة"
+
+msgctxt "doeAnalysis|"
+msgid "Responses"
+msgstr "الاستجابات"
+
+msgctxt "doeAnalysis|"
+msgid "Method"
+msgstr "الطريقة"
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Specify the order in which the predictors are entered into the model. A "
+"block of one or more predictors represents one step in the hierarchy. Note "
+"that the present release does not allow for more than one block. The "
+"backward and forward method are based on model AIC."
+msgstr ""
+"حدّد ترتيب إدخال المتغيرات المتنبئة في النموذج. تمثل كل كتلة من متغير متنبئ "
+"واحد أو أكثر خطوةً في التسلسل الهرمي. لا يسمح الإصدار الحالي بأكثر من كتلة "
+"واحدة. تستند طريقتا الحذف الخلفي والإضافة الأمامية إلى AIC للنموذج."
+
+msgctxt "doeAnalysis|"
+msgid "Enter"
+msgstr "إدخال"
+
+msgctxt "doeAnalysis|"
+msgid "All predictors are entered into the model simultaneously."
+msgstr "تُدخل جميع المتنبئات في النموذج في الوقت نفسه."
+
+msgctxt "doeAnalysis|"
+msgid "Backward"
+msgstr "الحذف الخلفي"
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Starting with the full model, predictors are removed sequentially based on "
+"AIC."
+msgstr ""
+"بدءًا من النموذج الكامل، تُحذف المتغيرات المتنبئة بالتتابع استنادًا إلى AIC."
+
+msgctxt "doeAnalysis|"
+msgid "Forward"
+msgstr "الإضافة الأمامية"
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Starting with the intercept-only model, predictors are entered sequentially "
+"based on AIC."
+msgstr ""
+"بدءًا من نموذج الثابت فقط، تُدرج المتغيرات المتنبئة بالتتابع استنادًا إلى AIC."
+
+msgctxt "doeAnalysis|"
+msgid "Stepwise"
+msgstr "تدريجي"
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Starting with the intercept-only model, predictors are entered or removed "
+"sequentially based on AIC, combining both forward addition and backward "
+"elimination at each step."
+msgstr ""
+"بدءًا بنموذج الثابت فقط، تُدخَل المتغيرات المتنبئة أو تُحذف تتابعيًا استنادًا إلى "
+"AIC، مع الجمع بين الإضافة الأمامية والحذف الخلفي في كل خطوة."
+
+msgctxt "doeAnalysis|"
+msgid "Discrete factors"
+msgstr "عوامل متقطعة"
+
+msgctxt "doeAnalysis|"
+msgid "Continuous factors"
+msgstr "عوامل مستمرة"
+
+msgctxt "doeAnalysis|"
+msgid "Covariates"
+msgstr "المتغيرات المصاحبة"
+
+msgctxt "doeAnalysis|"
+msgid "Blocks"
+msgstr "الكتل"
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Specify the order in which the predictors are entered into the model. A "
+"block of one or more predictors represents one step in the hierarchy. Note "
+"that the present release does not allow for more than one block."
+msgstr ""
+"حدّد ترتيب إدخال المتغيرات المتنبئة في النموذج. تمثل كل كتلة من متغير متنبئ "
+"واحد أو أكثر خطوةً في التسلسل الهرمي. لاحظ أن الإصدار الحالي لا يسمح بأكثر من "
+"كتلة واحدة."
+
+msgctxt "doeAnalysis|"
+msgid "Factor levels"
+msgstr "مستويات العامل"
+
+msgctxt "doeAnalysis|"
+msgid "Automatically detect low/high"
+msgstr "تحديد المستويين المنخفض والمرتفع تلقائيًا"
+
+msgctxt "doeAnalysis|"
+msgid "Manually specify low/high"
+msgstr "تحديد المستويين المنخفض والمرتفع يدويًا"
+
+msgctxt "doeAnalysis|"
+msgid "Factor"
+msgstr "العامل"
+
+msgctxt "doeAnalysis|"
+msgid "Low"
+msgstr "منخفض"
+
+msgctxt "doeAnalysis|"
+msgid "High"
+msgstr "مرتفع"
+
+msgctxt "doeAnalysis|"
+msgid "Show regression equation"
+msgstr "عرض معادلة الانحدار"
+
+msgctxt "doeAnalysis|"
+msgid "Display results in coded units"
+msgstr "عرض النتائج بوحدات مرمّزة"
+
+msgctxt "doeAnalysis|"
+msgid "Model"
+msgstr "النموذج"
+
+msgctxt "doeAnalysis|"
+msgid "Define by highest order interaction term"
+msgstr "التحديد حسب حد التفاعل ذي الرتبة الأعلى"
+
+msgctxt "doeAnalysis|"
+msgid "Highest order interaction term"
+msgstr "حد التفاعل ذي الرتبة الأعلى"
+
+msgctxt "doeAnalysis|"
+msgid "Select predefined model"
+msgstr "اختر نموذجًا محددًا مسبقًا"
+
+msgctxt "doeAnalysis|"
+msgid "Include following terms"
+msgstr "إدراج الحدود التالية"
+
+msgctxt "doeAnalysis|"
+msgid "Linear"
+msgstr "خطي"
+
+msgctxt "doeAnalysis|"
+msgid "Linear and interaction terms"
+msgstr "الحدود الخطية وحدود التفاعل"
+
+msgctxt "doeAnalysis|"
+msgid "Linear and squared terms"
+msgstr "الحدود الخطية والتربيعية"
+
+msgctxt "doeAnalysis|"
+msgid "Full quadratic"
+msgstr "تربيعي كامل"
+
+msgctxt "doeAnalysis|"
+msgid "Components"
+msgstr "المكونات"
+
+msgctxt "doeAnalysis|"
+msgid "Model terms"
+msgstr "حدود النموذج"
+
+msgctxt "doeAnalysis|"
+msgid "Main and interaction terms"
+msgstr "الحدود الرئيسية وحدود التفاعل"
+
+msgctxt "doeAnalysis|"
+msgid "Squared terms"
+msgstr "الحدود التربيعية"
+
+msgctxt "doeAnalysis|"
+msgid "Plots"
+msgstr "المخططات"
+
+msgctxt "doeAnalysis|"
+msgid "Residuals Plots"
+msgstr "مخططات البواقي"
+
+msgctxt "doeAnalysis|"
+msgid "Normal probability plot"
+msgstr "رسم الاحتمال الطبيعي"
+
+msgctxt "doeAnalysis|"
+msgid "Histogram"
+msgstr "المدرج التكراري"
+
+msgctxt "doeAnalysis|"
+msgid "Residuals vs. fitted values"
+msgstr "البواقي مقابل القيم الملائمة"
+
+msgctxt "doeAnalysis|"
+msgid "Residuals vs. run order"
+msgstr "البواقي مقابل ترتيب التشغيل"
+
+msgctxt "doeAnalysis|"
+msgid "Residuals four-in-one plot"
+msgstr "مخطط البواقي الرباعي"
+
+msgctxt "doeAnalysis|"
+msgid "Other Plots"
+msgstr "رسوم أخرى"
+
+msgctxt "doeAnalysis|"
+msgid "Pareto plot of effects"
+msgstr "مخطط باريتو للآثار"
+
+msgctxt "doeAnalysis|"
+msgid "Normal plot of effects"
+msgstr "رسم الاحتمال الطبيعي للآثار"
+
+msgctxt "doeAnalysis|"
+msgid "Contour/surface plots"
+msgstr "رسوم الكنتور/السطح"
+
+msgctxt "doeAnalysis|"
+msgid "Plot type"
+msgstr "نوع المخطط"
+
+msgctxt "doeAnalysis|"
+msgid "Contour plot"
+msgstr "رسم خطوط الكنتور"
+
+msgctxt "doeAnalysis|"
+msgid "Surface plot"
+msgstr "رسم السطح"
+
+msgctxt "doeAnalysis|"
+msgid "Available continuous factors"
+msgstr "العوامل المستمرة المتاحة"
+
+msgctxt "doeAnalysis|"
+msgid "Plotting variables"
+msgstr "متغيرات الرسم"
+
+msgctxt "doeAnalysis|"
+msgid "Contour/surface plot options"
+msgstr "خيارات رسوم الكنتور/السطح"
+
+msgctxt "doeAnalysis|"
+msgid "Divide response surface into N parts"
+msgstr "تقسيم سطح الاستجابة إلى N أجزاء"
+
+msgctxt "doeAnalysis|"
+msgid "Rotating angle (vertical plane)"
+msgstr "زاوية الدوران (المستوى العمودي)"
+
+msgctxt "doeAnalysis|"
+msgid "Rotating angle (horizontal plane)"
+msgstr "زاوية الدوران (المستوى الأفقي)"
+
+msgctxt "doeAnalysis|"
+msgid "Response optimizer"
+msgstr "مُحسّن الاستجابة"
+
+msgctxt "doeAnalysis|"
+msgid "Available responses"
+msgstr "الاستجابات المتاحة"
+
+msgctxt "doeAnalysis|"
+msgid "Included responses"
+msgstr "الاستجابات المشمولة"
+
+msgctxt "doeAnalysis|"
+msgid "Goal"
+msgstr "الهدف"
+
+msgctxt "doeAnalysis|"
+msgid "Lower"
+msgstr "الحد الأدنى"
+
+msgctxt "doeAnalysis|"
+msgid "Target"
+msgstr "الهدف"
+
+msgctxt "doeAnalysis|"
+msgid "Upper"
+msgstr "الحد الأعلى"
+
+msgctxt "doeAnalysis|"
+msgid "Weight"
+msgstr "الوزن"
+
+msgctxt "doeAnalysis|"
+msgid "Importance"
+msgstr "الأهمية"
+
+msgctxt "doeAnalysis|"
+msgid "Maximize"
+msgstr "تعظيم"
+
+msgctxt "doeAnalysis|"
+msgid "Minimize"
+msgstr "تصغير"
+
+msgctxt "doeAnalysis|"
+msgid "Show optimal solution"
+msgstr "عرض الحل الأمثل"
+
+msgctxt "doeAnalysis|"
+msgid "Show optimization plot"
+msgstr "عرض مخطط التحسين"
+
+msgctxt "doeAnalysis|"
+msgid "Predict"
+msgstr "التنبؤ"
+
+msgctxt "doeAnalysis|"
+msgid "Response"
+msgstr "الاستجابة"
+
+msgctxt "doeAnalysis|"
+msgid "Individual desirability"
+msgstr "الاستحسان الفردي"
+
+msgctxt "doeAnalysis|"
+msgid "Set input parameters manually"
+msgstr "تحديد معلمات الإدخال يدويًا"
+
+msgctxt "doeAnalysis|"
+msgid "Value"
+msgstr "القيمة"
+
+msgctxt "doeAnalysis|"
+msgid "Set all bounds manually"
+msgstr "تحديد جميع الحدود يدويًا"
+
+msgctxt "doeAnalysis|"
+msgid "Set all targets manually"
+msgstr "تحديد جميع القيم المستهدفة يدويًا"
+
+msgctxt "doeAnalysis|"
+msgid "Advanced options"
+msgstr "خيارات متقدمة"
+
+msgctxt "doeAnalysis|"
+msgid "Histogram bin width type"
+msgstr "نوع عرض فئات المدرج التكراري"
+
+msgctxt "doeAnalysis|"
+msgid "Sturges"
+msgstr "ستورجس"
+
+msgctxt "doeAnalysis|"
+msgid "Scott"
+msgstr "سكوت"
+
+msgctxt "doeAnalysis|"
+msgid "Doane"
+msgstr "دوان (Doane)"
+
+msgctxt "doeAnalysis|"
+msgid "Freedman-Diaconis"
+msgstr "فريدمان–دياكونيس"
+
+msgctxt "doeAnalysis|"
+msgid "Manual"
+msgstr "يدوي"
+
+msgctxt "doeAnalysis|"
+msgid "Number of bins"
+msgstr "عدد الفئات"
+
+msgctxt "doeAnalysis|"
+msgid "Sum of squares type"
+msgstr "نوع مجموع المربعات"
+
+msgctxt "doeAnalysis|"
+msgid "Type I"
+msgstr "النوع الأول"
+
+msgctxt "doeAnalysis|"
+msgid "Type II"
+msgstr "النوع الثاني"
+
+msgctxt "doeAnalysis|"
+msgid "Type III"
+msgstr "النوع الثالث"
+
+msgctxt "doeAnalysis|"
+msgid "Use coded data to calculate squared terms"
+msgstr "استخدام البيانات المرمّزة لحساب الحدود التربيعية"
+
+msgctxt "doeFactorial|"
+msgid "Number of factors"
+msgstr "عدد العوامل"
+
+msgctxt "doeFactorial|"
+msgid "Maximum factor levels"
+msgstr "الحد الأقصى لمستويات العامل"
+
+msgctxt "doeFactorial|"
+msgid "2-level factorial (default generator)"
+msgstr "تصميم عاملي بمستويين (المولّد الافتراضي)"
+
+msgctxt "doeFactorial|"
+msgid "2-level factorial (specify generator)"
+msgstr "تصميم عاملي بمستويين (تحديد المولّد)"
+
+msgctxt "doeFactorial|"
+msgid "Design generator"
+msgstr "مولّد التصميم"
+
+msgctxt "doeFactorial|"
+msgid "2-level split-plot (hard-to-change factors)"
+msgstr "تصميم القطع المنشقة بمستويين (عوامل يصعب تغييرها)"
+
+msgctxt "doeFactorial|"
+msgid "Number of hard-to-change factors"
+msgstr "عدد العوامل التي من الصعب تغييرها"
+
+msgctxt "doeFactorial|"
+msgid "General full factorial"
+msgstr "تصميم عاملي كامل عام"
+
+msgctxt "doeFactorial|"
+msgid "Factor"
+msgstr "العامل"
+
+msgctxt "doeFactorial|"
+msgid "Name"
+msgstr "الاسم"
+
+#, qt-format
+msgctxt "doeFactorial|"
+msgid "Level %1"
+msgstr "المستوى %1"
+
+msgctxt "doeFactorial|"
+msgid "Design Table"
+msgstr "جدول التصميم"
+
+msgctxt "doeFactorial|"
+msgid "Runs"
+msgstr "مرات التشغيل"
+
+msgctxt "doeFactorial|"
+msgid "Resolution"
+msgstr "رتبة فصل التصميم"
+
+msgctxt "doeFactorial|"
+msgid "Design"
+msgstr "التصميم"
+
+msgctxt "doeFactorial|"
+msgid "debug selected row"
+msgstr "تصحيح أخطاء الصف المحدد"
+
+msgctxt "doeFactorial|"
+msgid "debug selected col"
+msgstr "تصحيح أخطاء العمود المحدد"
+
+msgctxt "doeFactorial|"
+msgid "Alias structure"
+msgstr "بنية التداخل (Alias)"
+
+msgctxt "doeFactorial|"
+msgid "Blocks"
+msgstr "الكتل"
+
+msgctxt "doeFactorial|"
+msgid "1"
+msgstr "1"
+
+msgctxt "doeFactorial|"
+msgid "2"
+msgstr "2"
+
+msgctxt "doeFactorial|"
+msgid "4"
+msgstr "4"
+
+msgctxt "doeFactorial|"
+msgid "8"
+msgstr "8"
+
+msgctxt "doeFactorial|"
+msgid "Centre points per block"
+msgstr "نقاط المركز في كل كتلة"
+
+msgctxt "doeFactorial|"
+msgid "Replications"
+msgstr "تكرارات التصميم"
+
+msgctxt "doeFull|"
+msgid "Design Space"
+msgstr "فضاء التصميم"
+
+msgctxt "doeFull|"
+msgid "Run Order"
+msgstr "ترتيب التشغيل"
+
+msgctxt "doeFull|"
+msgid "Standard"
+msgstr "قياسي"
+
+msgctxt "doeFull|"
+msgid "Random"
+msgstr "عشوائي"
+
+msgctxt "doeFull|"
+msgid "Number of factors"
+msgstr "عدد العوامل"
+
+msgctxt "doeFull|"
+msgid "Factor"
+msgstr "العامل"
+
+msgctxt "doeFull|"
+msgid "Name"
+msgstr "الاسم"
+
+msgctxt "doeFull|"
+msgid "Levels"
+msgstr "المستويات"
+
+msgctxt "doeFull|"
+msgid "Factor "
+msgstr "العامل "
+
+msgctxt "doeFull|"
+msgid "Additional Options"
+msgstr "خيارات إضافية"
+
+msgctxt "doeFull|"
+msgid "Number of replications"
+msgstr "عدد تكرارات التصميم"
+
+msgctxt "doeFull|"
+msgid "Repeats only"
+msgstr "إعادات التشغيل فقط"
+
+msgctxt "doeFull|"
+msgid "Number of random runs to repeat"
+msgstr "عدد مرات التشغيل المختارة عشوائيًا للإعادة"
+
+msgctxt "doeFull|"
+msgid "Display selected design"
+msgstr "عرض التصميم المحدد"
+
+msgctxt "doeFull|"
+msgid "Save as:"
+msgstr "حفظ باسم:"
+
+msgctxt "doeFull|"
+msgid "<b>Sync Design: On</b>"
+msgstr "<b>مزامنة التصميم: مفعّلة</b>"
+
+msgctxt "doeFull|"
+msgid "<b>Sync Design: Off</b>"
+msgstr "<b>مزامنة التصميم: معطّلة</b>"
+
+msgctxt "doeModifyDesign|"
+msgid "Available factors"
+msgstr "العوامل المتاحة"
+
+msgctxt "doeModifyDesign|"
+msgid "Response variable"
+msgstr "متغير الاستجابة"
+
+msgctxt "doeModifyDesign|"
+msgid "Assigned factors"
+msgstr "العوامل المحددة"
+
+msgctxt "doeModifyDesign|"
+msgid "Run order"
+msgstr "ترتيب التشغيل"
+
+msgctxt "doeModifyDesign|"
+msgid "Unit Display"
+msgstr "عرض الوحدات"
+
+msgctxt "doeModifyDesign|"
+msgid "Coded"
+msgstr "مرمز"
+
+msgctxt "doeModifyDesign|"
+msgid "Uncoded"
+msgstr "غير مرمّز"
+
+msgctxt "doeModifyDesign|"
+msgid "Run Order"
+msgstr "ترتيب التشغيل"
+
+msgctxt "doeModifyDesign|"
+msgid "Random"
+msgstr "عشوائي"
+
+msgctxt "doeModifyDesign|"
+msgid "Standard"
+msgstr "قياسي"
+
+msgctxt "doeModifyDesign|"
+msgid "Desired Two-level Factorial Design Options"
+msgstr "خيارات التصميم العاملي المطلوب ذي المستويين"
+
+msgctxt "doeModifyDesign|"
+msgid "Design Options"
+msgstr "خيارات التصميم"
+
+msgctxt "doeModifyDesign|"
+msgid "Number of runs"
+msgstr "عدد مرات التشغيل"
+
+msgctxt "doeModifyDesign|"
+msgid "Resolution"
+msgstr "رتبة فصل التصميم"
+
+msgctxt "doeModifyDesign|"
+msgid "Full"
+msgstr "كامل"
+
+msgctxt "doeModifyDesign|"
+msgid "III"
+msgstr "III"
+
+msgctxt "doeModifyDesign|"
+msgid "IV"
+msgstr "IV"
+
+msgctxt "doeModifyDesign|"
+msgid "V"
+msgstr "V"
+
+msgctxt "doeModifyDesign|"
+msgid "VI"
+msgstr "VI"
+
+msgctxt "doeModifyDesign|"
+msgid "VII"
+msgstr "VII"
+
+msgctxt "doeModifyDesign|"
+msgid "VIII"
+msgstr "VIII"
+
+msgctxt "doeModifyDesign|"
+msgid "Fraction"
+msgstr "الكسر"
+
+msgctxt "doeModifyDesign|"
+msgid "1/2"
+msgstr "1/2"
+
+msgctxt "doeModifyDesign|"
+msgid "1/4"
+msgstr "1/4"
+
+msgctxt "doeModifyDesign|"
+msgid "1/8"
+msgstr "1/8"
+
+msgctxt "doeModifyDesign|"
+msgid "Additional Options"
+msgstr "خيارات إضافية"
+
+msgctxt "doeModifyDesign|"
+msgid "Number of center points"
+msgstr "عدد نقاط المركز"
+
+msgctxt "doeModifyDesign|"
+msgid "Number of random runs to repeat"
+msgstr "عدد مرات التشغيل المختارة عشوائيًا للإعادة"
+
+msgctxt "doeModifyDesign|"
+msgid "Show desired design"
+msgstr "عرض التصميم المطلوب"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Design type"
+msgstr "نوع التصميم"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Central composite design"
+msgstr "التصميم المركب المركزي"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Box-Behnken design"
+msgstr "تصميم بوكس–بهنكن"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Number of continuous factors"
+msgstr "عدد العوامل المستمرة"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Number of discrete factors"
+msgstr "عدد العوامل المتقطعة"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Maximum discrete levels"
+msgstr "الحد الأقصى للمستويات المتقطعة"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Factor"
+msgstr "العامل"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Name"
+msgstr "الاسم"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Low"
+msgstr "منخفض"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "High"
+msgstr "مرتفع"
+
+#, qt-format
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Level %1"
+msgstr "المستوى %1"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Design Table"
+msgstr "جدول التصميم"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Runs"
+msgstr "مرات التشغيل"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Total"
+msgstr "الإجمالي"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Cube"
+msgstr "المكعب"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Axial"
+msgstr "محوري"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Alpha"
+msgstr "ألفا"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Blocks"
+msgstr "الكتل"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Centre points"
+msgstr "نقاط المركز"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Design"
+msgstr "التصميم"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "debug selected row"
+msgstr "تصحيح أخطاء الصف المحدد"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "debug selected col"
+msgstr "تصحيح أخطاء العمود المحدد"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Default"
+msgstr "افتراضي"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Face centred"
+msgstr "متمركز على الأوجه"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Custom"
+msgstr "مخصص"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Center points"
+msgstr "نقاط المركز"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Cube block"
+msgstr "كتلة المكعب"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Axial block"
+msgstr "الكتلة المحورية"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Replicates"
+msgstr "تكرارات التصميم"
+
+msgctxt "doeScreening|"
+msgid "Type of Screening Design"
+msgstr "نوع تصميم الغربلة"
+
+msgctxt "doeScreening|"
+msgid "Plackett-Burman"
+msgstr "بلاكيت–بورمان"
+
+msgctxt "doeScreening|"
+msgid "Definitive screening"
+msgstr "تصميم الغربلة الحاسم"
+
+msgctxt "doeScreening|"
+msgid "Design Space"
+msgstr "فضاء التصميم"
+
+msgctxt "doeScreening|"
+msgid "Number of 3-level factors"
+msgstr "عدد العوامل ذات 3 مستويات"
+
+msgctxt "doeScreening|"
+msgid "Number of factors"
+msgstr "عدد العوامل"
+
+msgctxt "doeScreening|"
+msgid "Number of runs"
+msgstr "عدد مرات التشغيل"
+
+msgctxt "doeScreening|"
+msgid "Design Display"
+msgstr "عرض التصميم"
+
+msgctxt "doeScreening|"
+msgid "Coded"
+msgstr "مرمز"
+
+msgctxt "doeScreening|"
+msgid "Uncoded"
+msgstr "غير مرمّز"
+
+msgctxt "doeScreening|"
+msgid "Run Order"
+msgstr "ترتيب التشغيل"
+
+msgctxt "doeScreening|"
+msgid "Standard"
+msgstr "قياسي"
+
+msgctxt "doeScreening|"
+msgid "Random"
+msgstr "عشوائي"
+
+msgctxt "doeScreening|"
+msgid "Factor"
+msgstr "العامل"
+
+msgctxt "doeScreening|"
+msgid "Name"
+msgstr "الاسم"
+
+msgctxt "doeScreening|"
+msgid "Level 1"
+msgstr "المستوى 1"
+
+msgctxt "doeScreening|"
+msgid "Level 2"
+msgstr "المستوى 2"
+
+msgctxt "doeScreening|"
+msgid "Level 3"
+msgstr "المستوى 3"
+
+msgctxt "doeScreening|"
+msgid "Factor "
+msgstr "العامل "
+
+msgctxt "doeScreening|"
+msgid " Level 1"
+msgstr " المستوى 1"
+
+msgctxt "doeScreening|"
+msgid " Level 2"
+msgstr " المستوى 2"
+
+msgctxt "doeScreening|"
+msgid " Level 3"
+msgstr " المستوى 3"
+
+msgctxt "doeScreening|"
+msgid "Additional Options"
+msgstr "خيارات إضافية"
+
+msgctxt "doeScreening|"
+msgid "Number of centre points"
+msgstr "عدد نقاط المركز"
+
+msgctxt "doeScreening|"
+msgid "Number of replicates for corner points"
+msgstr "عدد تكرارات نقاط الزوايا"
+
+msgctxt "doeScreening|"
+msgid "Save as:"
+msgstr "حفظ باسم:"
+
+msgctxt "doeScreening|"
+msgid "<b>Sync Design: On</b>"
+msgstr "<b>مزامنة التصميم: مفعّلة</b>"
+
+msgctxt "doeScreening|"
+msgid "<b>Sync Design: Off</b>"
+msgstr "<b>مزامنة التصميم: معطّلة</b>"
+
+msgctxt "msaAttribute|"
+msgid "Data format"
+msgstr "تنسيق البيانات"
+
+msgctxt "msaAttribute|"
+msgid "Single column"
+msgstr "عمود واحد"
+
+msgctxt "msaAttribute|"
+msgid "Across rows"
+msgstr "عبر الصفوف"
+
+msgctxt "msaAttribute|"
+msgid "Results"
+msgstr "النتائج"
+
+msgctxt "msaAttribute|"
+msgid "Operator"
+msgstr "المشغّل"
+
+msgctxt "msaAttribute|"
+msgid "Part"
+msgstr "الجزء"
+
+msgctxt "msaAttribute|"
+msgid "Standard"
+msgstr "قياسي"
+
+msgctxt "msaAttribute|"
+msgid "Kappa study"
+msgstr "دراسة كابا"
+
+msgctxt "msaAttribute|"
+msgid "Tables"
+msgstr "الجداول"
+
+msgctxt "msaAttribute|"
+msgid "Positive reference:"
+msgstr "المرجع الإيجابي:"
+
+msgctxt "msaAttribute|"
+msgid "Cohen's kappa (interrater kappa)"
+msgstr "كابا كوهين (اتفاق المقيّمين)"
+
+msgctxt "msaAttribute|"
+msgid "Fleiss' kappa (multirater kappa)"
+msgstr "كابا فلايس (اتفاق عدة مقيّمين)"
+
+msgctxt "msaAttribute|"
+msgid "Tau study"
+msgstr "دراسة تاو"
+
+msgctxt "msaAttribute|"
+msgid "Kendall's tau"
+msgstr "معامل تاو لكندال"
+
+msgctxt "msaGaugeLinearity|"
+msgid "Parts"
+msgstr "الأجزاء"
+
+msgctxt "msaGaugeLinearity|"
+msgid "Measurements"
+msgstr "القياسات"
+
+msgctxt "msaGaugeLinearity|"
+msgid "Standard"
+msgstr "قياسي"
+
+msgctxt "msaGaugeLinearity|"
+msgid "Analysis Options"
+msgstr "خيارات التحليل"
+
+msgctxt "msaGaugeLinearity|"
+msgid "Linearity table"
+msgstr "جدول الخطية"
+
+msgctxt "msaGaugeLinearity|"
+msgid "Bias table"
+msgstr "جدول التحيز"
+
+msgctxt "msaGaugeLinearity|"
+msgid "Plots"
+msgstr "المخططات"
+
+msgctxt "msaGaugeLinearity|"
+msgid "Linearity and bias graph"
+msgstr "رسم الخطية والتحيز"
+
+msgctxt "msaGaugeLinearity|"
+msgid "Optional"
+msgstr "اختياري"
+
+msgctxt "msaGaugeLinearity|"
+msgid "Process variation"
+msgstr "تشتت العملية"
+
+msgctxt "msaGaugeLinearity|"
+msgid "Percent process variation graph"
+msgstr "رسم النسبة المئوية لتشتت العملية"
+
+msgctxt "msaGaugeRR|"
+msgid "Data format"
+msgstr "تنسيق البيانات"
+
+msgctxt "msaGaugeRR|"
+msgid "Single column"
+msgstr "عمود واحد"
+
+msgctxt "msaGaugeRR|"
+msgid "Across rows"
+msgstr "عبر الصفوف"
+
+msgctxt "msaGaugeRR|"
+msgid "Measurement"
+msgstr "قياس"
+
+msgctxt "msaGaugeRR|"
+msgid "Operator"
+msgstr "المشغّل"
+
+msgctxt "msaGaugeRR|"
+msgid "Part"
+msgstr "الجزء"
+
+msgctxt "msaGaugeRR|"
+msgid "Measurements"
+msgstr "القياسات"
+
+msgctxt "msaGaugeRR|"
+msgid "Type 3 study (automatic equipment)"
+msgstr "دراسة من النوع 3 (المعدَّات الآلية)"
+
+msgctxt "msaGaugeRR|"
+msgid "Analysis options"
+msgstr "خيارات التحليل"
+
+msgctxt "msaGaugeRR|"
+msgid "Std. dev. source"
+msgstr "مصدر الانحراف المعياري"
+
+msgctxt "msaGaugeRR|"
+msgid "Study std. dev."
+msgstr "الانحراف المعياري للدراسة"
+
+msgctxt "msaGaugeRR|"
+msgid "Historical std. dev."
+msgstr "الانحراف المعياري التاريخي"
+
+msgctxt "msaGaugeRR|"
+msgid "Historical std. dev.:"
+msgstr "الانحراف المعياري التاريخي:"
+
+msgctxt "msaGaugeRR|"
+msgid "Tolerance width"
+msgstr "عرض نطاق السماح"
+
+msgctxt "msaGaugeRR|"
+msgid "r&R Analysis of Variance table"
+msgstr "جدول تحليل التباين لدراسة GR&R"
+
+msgctxt "msaGaugeRR|"
+msgid "Type of model for F-statistic"
+msgstr "نوع النموذج لإحصاء F"
+
+msgctxt "msaGaugeRR|"
+msgid "Fixed effects"
+msgstr "التأثيرات الثابتة"
+
+msgctxt "msaGaugeRR|"
+msgid "Random effects"
+msgstr "التأثيرات العشوائية"
+
+msgctxt "msaGaugeRR|"
+msgid "Alpha interaction removal"
+msgstr "مستوى ألفا لحذف التفاعلات"
+
+msgctxt "msaGaugeRR|"
+msgid "Study var. multiplier type"
+msgstr "نوع مضاعِف تشتت الدراسة"
+
+msgctxt "msaGaugeRR|"
+msgid "Std. Deviation"
+msgstr "الانحراف المعياري"
+
+msgctxt "msaGaugeRR|"
+msgid "Percent"
+msgstr "النسبة المئوية"
+
+msgctxt "msaGaugeRR|"
+msgid "Study var. multiplier value"
+msgstr "قيمة مضاعِف تشتت الدراسة"
+
+msgctxt "msaGaugeRR|"
+msgid "Plots"
+msgstr "المخططات"
+
+msgctxt "msaGaugeRR|"
+msgid "Components of variation"
+msgstr "مكونات التشتت"
+
+msgctxt "msaGaugeRR|"
+msgid "Range charts by operator"
+msgstr "خرائط المدى حسب المشغّل"
+
+msgctxt "msaGaugeRR|"
+msgid "Average chart by operator"
+msgstr "مخطط المتوسطات حسب المشغّل"
+
+msgctxt "msaGaugeRR|"
+msgid "Scatter plots operators"
+msgstr "مخططات التشتت للمشغّلين"
+
+msgctxt "msaGaugeRR|"
+msgid "Fit line"
+msgstr "خط الملاءمة"
+
+msgctxt "msaGaugeRR|"
+msgid "Show origin line"
+msgstr "عرض الخط المار بنقطة الأصل"
+
+msgctxt "msaGaugeRR|"
+msgid "Measurements by part plot"
+msgstr "رسم القياسات حسب الجزء"
+
+msgctxt "msaGaugeRR|"
+msgid "Display all measurements"
+msgstr "عرض جميع القياسات"
+
+msgctxt "msaGaugeRR|"
+msgid "Measurements by operator plot"
+msgstr "رسم القياسات حسب المشغّل"
+
+msgctxt "msaGaugeRR|"
+msgid "Part × operator interaction plot"
+msgstr "رسم تفاعل الجزء × المشغّل"
+
+msgctxt "msaGaugeRR|"
+msgid "Traffic light chart"
+msgstr "مخطط إشارات المرور"
+
+msgctxt "msaGaugeRR|"
+msgid "Report options"
+msgstr "خيارات التقرير"
+
+msgctxt "msaGaugeRR|"
+msgid "Show Report"
+msgstr "عرض التقرير"
+
+msgctxt "msaGaugeRR|"
+msgid "Show report metadata"
+msgstr "عرض البيانات الوصفية للتقرير"
+
+msgctxt "msaGaugeRR|"
+msgid "Title"
+msgstr "العنوان"
+
+msgctxt "msaGaugeRR|"
+msgid "Gauge r&R Report"
+msgstr "تقرير دراسة GR&R لنظام القياس"
+
+msgctxt "msaGaugeRR|"
+msgid "Part name"
+msgstr "اسم الجزء"
+
+msgctxt "msaGaugeRR|"
+msgid "Name"
+msgstr "الاسم"
+
+msgctxt "msaGaugeRR|"
+msgid "Gauge name"
+msgstr "اسم أداة القياس"
+
+msgctxt "msaGaugeRR|"
+msgid "Characteristic"
+msgstr "الخاصية"
+
+msgctxt "msaGaugeRR|"
+msgid "Gauge number"
+msgstr "رقم أداة القياس"
+
+msgctxt "msaGaugeRR|"
+msgid "Number"
+msgstr "العدد"
+
+msgctxt "msaGaugeRR|"
+msgid "Tolerance"
+msgstr "نطاق السماح"
+
+msgctxt "msaGaugeRR|"
+msgid "Location"
+msgstr "الموقع"
+
+msgctxt "msaGaugeRR|"
+msgid "Performed by"
+msgstr "أُجري بواسطة"
+
+msgctxt "msaGaugeRR|"
+msgid "Analyst"
+msgstr "المحلّل"
+
+msgctxt "msaGaugeRR|"
+msgid "Date"
+msgstr "التاريخ"
+
+msgctxt "msaGaugeRR|"
+msgid "Select Report Components"
+msgstr "اختر مكونات التقرير"
+
+msgctxt "msaGaugeRR|"
+msgid "Show gauge evaluation table"
+msgstr "عرض جدول تقييم أداة القياس"
+
+msgctxt "msaGaugeRR|"
+msgid "Show components of variation"
+msgstr "عرض مكونات التشتت"
+
+msgctxt "msaGaugeRR|"
+msgid "Show measurements by part"
+msgstr "عرض القياسات حسب الجزء"
+
+msgctxt "msaGaugeRR|"
+msgid "Show range charts by operator"
+msgstr "عرض خرائط المدى حسب المشغّل"
+
+msgctxt "msaGaugeRR|"
+msgid "Show measurements by operator"
+msgstr "عرض القياسات حسب المشغل"
+
+msgctxt "msaGaugeRR|"
+msgid "Show average charts by operator"
+msgstr "عرض مخططات المتوسطات حسب المشغّل"
+
+msgctxt "msaGaugeRR|"
+msgid "Show part × operator interaction"
+msgstr "عرض تفاعل الجزء × المشغّل"
+
+msgctxt "msaGaugeRR|"
+msgid "Show traffic light chart"
+msgstr "عرض مخطط إشارات المرور"
+
+msgctxt "msaGaugeRR|"
+msgid "Advanced Options"
+msgstr "خيارات متقدمة"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Data format"
+msgstr "تنسيق البيانات"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Single column"
+msgstr "عمود واحد"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Across rows"
+msgstr "عبر الصفوف"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Measurements"
+msgstr "القياسات"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Operators"
+msgstr "المشغّلون"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Parts"
+msgstr "الأجزاء"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Analysis options"
+msgstr "خيارات التحليل"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Std. dev. source"
+msgstr "مصدر الانحراف المعياري"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Study std. dev."
+msgstr "الانحراف المعياري للدراسة"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Historical std. dev."
+msgstr "الانحراف المعياري التاريخي"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Std. dev. value"
+msgstr "قيمة الانحراف المعياري"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Tolerance width"
+msgstr "عرض نطاق السماح"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "r&R Analysis of Variance table"
+msgstr "جدول تحليل التباين لدراسة GR&R"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Study var. multiplier type"
+msgstr "نوع مضاعِف تشتت الدراسة"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Std. dev."
+msgstr "الانحراف المعياري"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Percent"
+msgstr "النسبة المئوية"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Study var. multiplier value"
+msgstr "قيمة مضاعِف تشتت الدراسة"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Plots"
+msgstr "المخططات"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Graph variation components"
+msgstr "رسم مكونات التشتت"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Range charts by operator"
+msgstr "خرائط المدى حسب المشغّل"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Average charts by operator"
+msgstr "مخططات المتوسطات حسب المشغّل"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Measurements by part plot"
+msgstr "رسم القياسات حسب الجزء"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Display all measurements"
+msgstr "عرض جميع القياسات"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Measurements by operator plot"
+msgstr "رسم القياسات حسب المشغّل"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Traffic light chart"
+msgstr "مخطط إشارات المرور"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Report options"
+msgstr "خيارات التقرير"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Show report"
+msgstr "عرض التقرير"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Show report metadata"
+msgstr "عرض البيانات الوصفية للتقرير"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Title"
+msgstr "العنوان"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Gauge r&R report"
+msgstr "تقرير دراسة GR&R لنظام القياس"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Part name"
+msgstr "اسم الجزء"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Name"
+msgstr "الاسم"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Gauge name"
+msgstr "اسم أداة القياس"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Characteristic"
+msgstr "الخاصية"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Gauge number"
+msgstr "رقم أداة القياس"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Number"
+msgstr "العدد"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Tolerance"
+msgstr "نطاق السماح"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Location"
+msgstr "الموقع"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Performed by"
+msgstr "أُجري بواسطة"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Analyst"
+msgstr "المحلّل"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Date"
+msgstr "التاريخ"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Select Report Components"
+msgstr "اختر مكونات التقرير"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Show gauge evaluation table"
+msgstr "عرض جدول تقييم أداة القياس"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Show components of variation"
+msgstr "عرض مكونات التشتت"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Show range chart by operator"
+msgstr "عرض خريطة المدى حسب المشغّل"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Show measurements by operator"
+msgstr "عرض القياسات حسب المشغل"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Show average chart by operator"
+msgstr "عرض مخطط المتوسطات حسب المشغّل"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Show traffic light chart"
+msgstr "عرض مخطط إشارات المرور"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "Advanced Options"
+msgstr "خيارات متقدمة"
+
+msgctxt "msaTestRetest|"
+msgid "Data format"
+msgstr "تنسيق البيانات"
+
+msgctxt "msaTestRetest|"
+msgid "Single column"
+msgstr "عمود واحد"
+
+msgctxt "msaTestRetest|"
+msgid "Across rows"
+msgstr "عبر الصفوف"
+
+msgctxt "msaTestRetest|"
+msgid "Measurement"
+msgstr "قياس"
+
+msgctxt "msaTestRetest|"
+msgid "Part"
+msgstr "الجزء"
+
+msgctxt "msaTestRetest|"
+msgid "Operator/Repetition"
+msgstr "المشغّل/التكرار"
+
+msgctxt "msaTestRetest|"
+msgid "Measurements"
+msgstr "القياسات"
+
+msgctxt "msaTestRetest|"
+msgid "Analysis options"
+msgstr "خيارات التحليل"
+
+msgctxt "msaTestRetest|"
+msgid "Process std. dev."
+msgstr "الانحراف المعياري للعملية"
+
+msgctxt "msaTestRetest|"
+msgid "Tolerance"
+msgstr "نطاق السماح"
+
+msgctxt "msaTestRetest|"
+msgid "r&R table"
+msgstr "جدول GR&R"
+
+msgctxt "msaTestRetest|"
+msgid "Plots"
+msgstr "المخططات"
+
+msgctxt "msaTestRetest|"
+msgid "Run chart of parts"
+msgstr "خريطة تتابع الأجزاء"
+
+msgctxt "msaTestRetest|"
+msgid "Scatter plot measurement"
+msgstr "قياسات مخطط التشتت"
+
+msgctxt "msaTestRetest|"
+msgid "Fit line"
+msgstr "خط الملاءمة"
+
+msgctxt "msaTestRetest|"
+msgid "Display all measurements"
+msgstr "عرض جميع القياسات"
+
+msgctxt "msaTestRetest|"
+msgid "Range chart"
+msgstr "خريطة المدى"
+
+msgctxt "msaTestRetest|"
+msgid "Traffic light chart"
+msgstr "مخطط إشارات المرور"
+
+msgctxt "msaType1Gauge|"
+msgid "Measurement"
+msgstr "قياس"
+
+msgctxt "msaType1Gauge|"
+msgid "Analysis options"
+msgstr "خيارات التحليل"
+
+msgctxt "msaType1Gauge|"
+msgid "Reference/master value"
+msgstr "القيمة المرجعية أو المعيارية"
+
+msgctxt "msaType1Gauge|"
+msgid "Tolerance range"
+msgstr "نطاق السماح"
+
+msgctxt "msaType1Gauge|"
+msgid "Percent of tolerance for Cg"
+msgstr "النسبة المئوية من نطاق السماح لمؤشر Cg"
+
+msgctxt "msaType1Gauge|"
+msgid "Number of std. dev. for instrument variation"
+msgstr "عدد الانحرافات المعيارية لتشتت أداة القياس"
+
+msgctxt "msaType1Gauge|"
+msgid "6"
+msgstr "6"
+
+msgctxt "msaType1Gauge|"
+msgid "4"
+msgstr "4"
+
+msgctxt "msaType1Gauge|"
+msgid "Bias study options"
+msgstr "خيارات دراسة التحيز"
+
+msgctxt "msaType1Gauge|"
+msgid "Bias and instrument capability table"
+msgstr "جدول التحيز ومقدرة أداة القياس"
+
+msgctxt "msaType1Gauge|"
+msgid "One sample t-test"
+msgstr "اختبار t لعينة واحدة"
+
+msgctxt "msaType1Gauge|"
+msgid "Confidence interval for bias"
+msgstr "فترة الثقة للتحيز"
+
+msgctxt "msaType1Gauge|"
+msgid "Plots"
+msgstr "المخططات"
+
+msgctxt "msaType1Gauge|"
+msgid "Run chart"
+msgstr "خريطة التتابع"
+
+msgctxt "msaType1Gauge|"
+msgid "Display individual measurements"
+msgstr "عرض القياسات الفردية"
+
+msgctxt "msaType1Gauge|"
+msgid "Display boundaries of the reference interval"
+msgstr "عرض حدود الفترة المرجعية"
+
+msgctxt "msaType1Gauge|"
+msgid "Histogram"
+msgstr "المدرج التكراري"
+
+msgctxt "msaType1Gauge|"
+msgid "Histogram bin boundaries"
+msgstr "حدود فئات المدرج التكراري"
+
+msgctxt "msaType1Gauge|"
+msgid "Left open"
+msgstr "مفتوح من اليسار"
+
+msgctxt "msaType1Gauge|"
+msgid "Right open"
+msgstr "مفتوح من اليمين"
+
+msgctxt "msaType1Gauge|"
+msgid "Bin width type"
+msgstr "نوع عرض الفئة"
+
+msgctxt "msaType1Gauge|"
+msgid "Sturges"
+msgstr "ستورجس"
+
+msgctxt "msaType1Gauge|"
+msgid "Scott"
+msgstr "سكوت"
+
+msgctxt "msaType1Gauge|"
+msgid "Freedman-Diaconis"
+msgstr "فريدمان–دياكونيس"
+
+msgctxt "msaType1Gauge|"
+msgid "Manual"
+msgstr "يدوي"
+
+msgctxt "msaType1Gauge|"
+msgid "Number of bins"
+msgstr "عدد الفئات"
+
+msgctxt "msaType1Gauge|"
+msgid "Display mean"
+msgstr "عرض المتوسط"
+
+msgctxt "msaType1Gauge|"
+msgid "Confidence interval for mean"
+msgstr "فترة الثقة للمتوسط"
+
+msgctxt "msaType1Gauge|"
+msgid "Display reference value"
+msgstr "عرض القيمة المرجعية"
+
+msgctxt "multivariateControlCharts|"
+msgid "Variables"
+msgstr "المتغيرات"
+
+msgctxt "multivariateControlCharts|"
+msgid ""
+"Two or more continuous quality characteristics to monitor jointly using a "
+"Hotelling T² chart."
+msgstr ""
+"خاصيتان مستمرتان للجودة أو أكثر لمراقبتهما معًا باستخدام مخطط T² لهوتلنغ."
+
+msgctxt "multivariateControlCharts|"
+msgid "Timestamp (optional)"
+msgstr "الطابع الزمني (اختياري)"
+
+msgctxt "multivariateControlCharts|"
+msgid ""
+"Optional column used as x-axis labels (e.g., a timestamp or row identifier)."
+msgstr "عمود اختياري يُستخدم لتسميات المحور x (مثل طابع زمني أو معرّف صف)."
+
+msgctxt "multivariateControlCharts|"
+msgid "Stage"
+msgstr "مرحلة"
+
+msgctxt "multivariateControlCharts|"
+msgid ""
+"Optional grouping variable that splits the data into a training phase (Phase "
+"I) and a test phase (Phase II). Control limits are estimated from the "
+"training phase and applied to the test phase for anomaly detection."
+msgstr ""
+"متغير تجميع اختياري يقسم البيانات إلى مرحلة تدريب (المرحلة I) ومرحلة اختبار "
+"(المرحلة II). تُقدَّر حدود الضبط من مرحلة التدريب، ثم تُطبَّق على مرحلة الاختبار "
+"لاكتشاف الشذوذ."
+
+msgctxt "multivariateControlCharts|"
+msgid "Training phase level"
+msgstr "مستوى مرحلة التدريب"
+
+msgctxt "multivariateControlCharts|"
+msgid ""
+"Select which level of the stage variable represents the training (in-"
+"control) phase. Control limits and the covariance matrix are estimated from "
+"this phase only."
+msgstr ""
+"حدّد مستوى متغير المرحلة الذي يمثل مرحلة التدريب (العملية تحت الضبط). تُقدَّر "
+"حدود الضبط ومصفوفة التغاير من هذه المرحلة وحدها."
+
+msgctxt "multivariateControlCharts|"
+msgid "Control Chart"
+msgstr "مخطط الضبط"
+
+msgctxt "multivariateControlCharts|"
+msgid "Automatic confidence level: (1 - 0.0027)ᵖ"
+msgstr "مستوى الثقة التلقائي: (1 - 0.0027)ᵖ"
+
+msgctxt "multivariateControlCharts|"
+msgid ""
+"When checked, confidence level is automatically set to (1 - 0.0027)^p, where "
+"p is the number of variables. This is the standard Bonferroni-adjusted level "
+"for multivariate charts."
+msgstr ""
+"عند التحديد، يُعيَّن مستوى الثقة تلقائيًا إلى (1 - 0.0027)^p، حيث p عدد "
+"المتغيرات. هذا هو مستوى الضبط التلقائي المستخدم للخرائط متعددة المتغيرات."
+
+msgctxt "multivariateControlCharts|"
+msgid "Confidence level"
+msgstr "مستوى الثقة"
+
+msgctxt "multivariateControlCharts|"
+msgid ""
+"Custom confidence level for the control limits. Only active when automatic "
+"confidence level is unchecked."
+msgstr ""
+"مستوى ثقة مخصص لحدود الضبط. ينشط فقط عند إلغاء تحديد مستوى الثقة التلقائي."
+
+msgctxt "multivariateControlCharts|"
+msgid "Output"
+msgstr "المخرجات"
+
+msgctxt "multivariateControlCharts|"
+msgid "Variable centers"
+msgstr "مراكز المتغيرات"
+
+msgctxt "multivariateControlCharts|"
+msgid "Show the mean of each variable."
+msgstr "عرض متوسط كل متغير."
+
+msgctxt "multivariateControlCharts|"
+msgid "Covariance matrix"
+msgstr "مصفوفة التغاير"
+
+msgctxt "multivariateControlCharts|"
+msgid "Show the sample covariance matrix of the selected variables."
+msgstr "عرض مصفوفة التباين والتغاير في العينة للمتغيرات المحددة."
+
+msgctxt "multivariateControlCharts|"
+msgid "T² values table"
+msgstr "جدول قيم T²"
+
+msgctxt "multivariateControlCharts|"
+msgid ""
+"Show a table with the T² statistic for each observation, along with the UCL "
+"and in/out-of-control status."
+msgstr ""
+"عرض جدول بإحصاء T² لكل مشاهدة، مع UCL وبيان ما إذا كانت المشاهدة تحت الضبط "
+"أم خارجه."
+
+msgctxt "multivariateControlCharts|"
+msgid "Add T² values to data"
+msgstr "إضافة قيم T² إلى البيانات"
+
+msgctxt "multivariateControlCharts|"
+msgid "Adds the computed Hotelling T² values as a new column in the dataset."
+msgstr "إضافة قيم T² لهوتلنغ المحسوبة كعمود جديد في مجموعة البيانات."
+
+msgctxt "multivariateControlCharts|"
+msgid "Column name"
+msgstr "اسم العمود"
+
+msgctxt "multivariateControlCharts|"
+msgid "e.g., tsq"
+msgstr "مثل: tsq"
+
+msgctxt "multivariateControlCharts|"
+msgid "Advanced Options"
+msgstr "خيارات متقدمة"
+
+msgctxt "multivariateControlCharts|"
+msgid "Plot color scheme"
+msgstr "نظام ألوان الرسم"
+
+msgctxt "multivariateControlCharts|"
+msgid "Standard (red/blue)"
+msgstr "قياسي (أحمر/أزرق)"
+
+msgctxt "multivariateControlCharts|"
+msgid "Colorblind-friendly (orange/blue)"
+msgstr "ملائم لعمى الألوان (برتقالي/أزرق)"
+
+msgctxt "multivariateControlCharts|"
+msgid ""
+"Choose colors for limits and out-of-control points. The colorblind-friendly "
+"scheme uses orange instead of red."
+msgstr ""
+"اختيار ألوان الحدود والنقاط الخارجة عن الضبط. يستخدم نظام الألوان الملائم "
+"لعمى الألوان البرتقالي بدلًا من الأحمر."
+
+msgctxt "probabilityOfDetection|"
+msgid "Outcomes"
+msgstr "النتائج"
+
+msgctxt "probabilityOfDetection|"
+msgid "Covariates"
+msgstr "المتغيرات المصاحبة"
+
+msgctxt "probabilityOfDetection|"
+msgid "Tables"
+msgstr "الجداول"
+
+msgctxt "probabilityOfDetection|"
+msgid "Model fit table"
+msgstr "جدول مطابقة النموذج"
+
+msgctxt "probabilityOfDetection|"
+msgid "Detection plot"
+msgstr "رسم الكشف"
+
+msgctxt "probabilityOfDetection|"
+msgid "Show data"
+msgstr "إظهار البيانات"
+
+msgctxt "probabilityOfDetection|"
+msgid "Rugs"
+msgstr "شرطات الهامش"
+
+msgctxt "probabilityOfDetection|"
+msgid "Points"
+msgstr "نقاط"
+
+msgctxt "probabilityOfDetection|"
+msgid "Add jitter"
+msgstr "إضافة إزاحة عشوائية طفيفة"
+
+msgctxt "probabilityOfDetection|"
+msgid "Show density"
+msgstr "إظهار منحنى كثافة"
+
+msgctxt "probabilityOfDetection|"
+msgid "Confidence interval"
+msgstr "فترة الثقة"
+
+msgctxt "probabilityOfDetection|"
+msgid "Ticks x-axis"
+msgstr "تدريجات المحور x"
+
+msgctxt "probabilityOfDetection|"
+msgid "based on data"
+msgstr "استنادًا إلى البيانات"
+
+msgctxt "probabilityOfDetection|"
+msgid "based on data and model"
+msgstr "استنادًا إلى البيانات والنموذج"
+
+msgctxt "probabilityOfDetection|"
+msgid "Logarithmic x-axis"
+msgstr "محور x لوغاريتمي"
+
+msgctxt "probabilityOfDetection|"
+msgid "Asymptotes"
+msgstr "خطوط التقارب"
+
+msgctxt "probabilityOfDetection|"
+msgid "Horizontal asymptotes"
+msgstr "خطوط التقارب الأفقية"
+
+msgctxt "probabilityOfDetection|"
+msgid "Label"
+msgstr "التسمية"
+
+msgctxt "probabilityOfDetection|"
+msgid "y-coordinate"
+msgstr "إحداثي y"
+
+msgctxt "probabilityOfDetection|"
+msgid "Asymptote "
+msgstr "خط تقارب "
+
+msgctxt "probabilityOfDetection|"
+msgid "Vertical asymptotes"
+msgstr "خطوط التقارب العمودية"
+
+msgctxt "probabilityOfDetection|"
+msgid "x-coordinate"
+msgstr "إحداثي x"
+
+msgctxt "probabilityOfDetection|"
+msgid "Fitting options"
+msgstr "خيارات الملاءمة"
+
+msgctxt "probabilityOfDetection|"
+msgid "Link function"
+msgstr "دالة الربط"
+
+msgctxt "probabilityOfDetection|"
+msgid "Logit"
+msgstr "لوجيت"
+
+msgctxt "probabilityOfDetection|"
+msgid "Probit"
+msgstr "بروبيت"
+
+msgctxt "probabilityOfDetection|"
+msgid "Log transform covariate"
+msgstr "تحويل المتغير المصاحب لوغاريتميًا"
+
+msgctxt "processCapabilityStudies|"
+msgid "Data format"
+msgstr "تنسيق البيانات"
+
+msgctxt "processCapabilityStudies|"
+msgid "Single column"
+msgstr "عمود واحد"
+
+msgctxt "processCapabilityStudies|"
+msgid "Across rows"
+msgstr "عبر الصفوف"
+
+msgctxt "processCapabilityStudies|"
+msgid "Measurement"
+msgstr "قياس"
+
+msgctxt "processCapabilityStudies|"
+msgid "Subgroup"
+msgstr "المجموعة الفرعية"
+
+msgctxt "processCapabilityStudies|"
+msgid "Stages"
+msgstr "المراحل"
+
+msgctxt "processCapabilityStudies|"
+msgid "Measurements"
+msgstr "القياسات"
+
+msgctxt "processCapabilityStudies|"
+msgid "Timestamp (optional)"
+msgstr "الطابع الزمني (اختياري)"
+
+msgctxt "processCapabilityStudies|"
+msgid "Specify subgroups"
+msgstr "تحديد المجموعات الفرعية"
+
+msgctxt "processCapabilityStudies|"
+msgid "Subgroup size"
+msgstr "حجم المجموعة الفرعية"
+
+msgctxt "processCapabilityStudies|"
+msgid "Through grouping variable"
+msgstr "باستخدام متغير التجميع"
+
+msgctxt "processCapabilityStudies|"
+msgid "Subgroup value change"
+msgstr "تغير قيمة المجموعة الفرعية"
+
+msgctxt "processCapabilityStudies|"
+msgid "Same subgroup value"
+msgstr "قيمة المجموعة الفرعية نفسها"
+
+msgctxt "processCapabilityStudies|"
+msgid "Unequal subgroup sizes"
+msgstr "أحجام مجموعات فرعية غير متساوية"
+
+msgctxt "processCapabilityStudies|"
+msgid "Use actual sizes"
+msgstr "استخدام الأحجام الفعلية"
+
+msgctxt "processCapabilityStudies|"
+msgid "Use fixed subgroup size"
+msgstr "استخدام حجم ثابت للمجموعات الفرعية"
+
+msgctxt "processCapabilityStudies|"
+msgid "Process capability options"
+msgstr "خيارات مقدرة العملية"
+
+msgctxt "processCapabilityStudies|"
+msgid "Transform data"
+msgstr "تحويل البيانات"
+
+msgctxt "processCapabilityStudies|"
+msgid "Type"
+msgstr "النوع"
+
+msgctxt "processCapabilityStudies|"
+msgid "None"
+msgstr "بلا"
+
+msgctxt "processCapabilityStudies|"
+msgid "Box-Cox"
+msgstr "بوكس–كوكس"
+
+msgctxt "processCapabilityStudies|"
+msgid "Box-Cox (auto)"
+msgstr "بوكس–كوكس (تلقائي)"
+
+msgctxt "processCapabilityStudies|"
+msgid "Yeo-Johnson"
+msgstr "يو–جونسون"
+
+msgctxt "processCapabilityStudies|"
+msgid "Yeo-Johnson (auto)"
+msgstr "يو–جونسون (تلقائي)"
+
+msgctxt "processCapabilityStudies|"
+msgid "Johnson"
+msgstr "جونسون"
+
+msgctxt "processCapabilityStudies|"
+msgid "Shift"
+msgstr "الإزاحة"
+
+msgctxt "processCapabilityStudies|"
+msgid "Lambda"
+msgstr "لامدا"
+
+msgctxt "processCapabilityStudies|"
+msgid "Log. Lik"
+msgstr "لوغاريتم الإمكان"
+
+msgctxt "processCapabilityStudies|"
+msgid "SD"
+msgstr "الانحراف المعياري (SD)"
+
+msgctxt "processCapabilityStudies|"
+msgid "Average moving range"
+msgstr "متوسط المدى المتحرك"
+
+msgctxt "processCapabilityStudies|"
+msgid "Continuity Adjustment"
+msgstr "تصحيح الاستمرارية"
+
+msgctxt "processCapabilityStudies|"
+msgid "Type of data distribution"
+msgstr "نوع توزيع البيانات"
+
+msgctxt "processCapabilityStudies|"
+msgid "Normal distribution"
+msgstr "التوزيع الطبيعي"
+
+msgctxt "processCapabilityStudies|"
+msgid "Historical mean"
+msgstr "متوسط تاريخي"
+
+msgctxt "processCapabilityStudies|"
+msgid "Historical std. dev."
+msgstr "الانحراف المعياري التاريخي"
+
+msgctxt "processCapabilityStudies|"
+msgid "Non-normal distribution"
+msgstr "توزيع غير طبيعي"
+
+msgctxt "processCapabilityStudies|"
+msgid "Specify a distribution"
+msgstr "تحديد توزيع"
+
+msgctxt "processCapabilityStudies|"
+msgid "Weibull"
+msgstr "ويبل"
+
+msgctxt "processCapabilityStudies|"
+msgid "Log-normal"
+msgstr "لوغاريتمي طبيعي"
+
+msgctxt "processCapabilityStudies|"
+msgid "Gamma"
+msgstr "غاما"
+
+msgctxt "processCapabilityStudies|"
+msgid "Exponential"
+msgstr "أسي"
+
+msgctxt "processCapabilityStudies|"
+msgid "Logistic"
+msgstr "لوجستي"
+
+msgctxt "processCapabilityStudies|"
+msgid "Log-logistic"
+msgstr "لوجستي لوغاريتمي"
+
+msgctxt "processCapabilityStudies|"
+msgid "3-parameter Weibull"
+msgstr "ويبل ذو 3 معلمات"
+
+msgctxt "processCapabilityStudies|"
+msgid "3-parameter log-normal"
+msgstr "لوغاريتمي طبيعي ذو 3 معلمات"
+
+msgctxt "processCapabilityStudies|"
+msgid "Historical shape"
+msgstr "القيمة التاريخية لمعلمة الشكل"
+
+msgctxt "processCapabilityStudies|"
+msgid "Historical location"
+msgstr "القيمة التاريخية لمعلمة الموقع"
+
+msgctxt "processCapabilityStudies|"
+msgid "Historical scale"
+msgstr "القيمة التاريخية لمعلمة المقياس"
+
+msgctxt "processCapabilityStudies|"
+msgid "Historical log mean"
+msgstr "المتوسط التاريخي للقيم اللوغاريتمية"
+
+msgctxt "processCapabilityStudies|"
+msgid "Historical log std. dev."
+msgstr "الانحراف المعياري التاريخي للقيم اللوغاريتمية"
+
+msgctxt "processCapabilityStudies|"
+msgid "Historical threshold"
+msgstr "العتبة التاريخية"
+
+msgctxt "processCapabilityStudies|"
+msgid "Non-normal capability statistics"
+msgstr "إحصاءات مقدرة العملية للتوزيعات غير الطبيعية"
+
+msgctxt "processCapabilityStudies|"
+msgid "Percentile"
+msgstr "المئين"
+
+msgctxt "processCapabilityStudies|"
+msgid "Non-conformance"
+msgstr "عدم المطابقة"
+
+msgctxt "processCapabilityStudies|"
+msgid "Capability study"
+msgstr "دراسة المقدرة"
+
+msgctxt "processCapabilityStudies|"
+msgid "Lower specification limit"
+msgstr "الحد الأدنى للمواصفات"
+
+msgctxt "processCapabilityStudies|"
+msgid "Boundary"
+msgstr "الحد"
+
+msgctxt "processCapabilityStudies|"
+msgid "Target value"
+msgstr "القيمة المستهدفة"
+
+msgctxt "processCapabilityStudies|"
+msgid "Upper specification limit"
+msgstr "الحد الأعلى للمواصفات"
+
+msgctxt "processCapabilityStudies|"
+msgid "Process capability plot"
+msgstr "مخطط مقدرة العملية"
+
+msgctxt "processCapabilityStudies|"
+msgid "Number of bins"
+msgstr "عدد الفئات"
+
+msgctxt "processCapabilityStudies|"
+msgid "Overlay distribution"
+msgstr "إظهار التوزيع فوق المدرج التكراري"
+
+msgctxt "processCapabilityStudies|"
+msgid "Display specification limits"
+msgstr "عرض حدود المواصفات"
+
+msgctxt "processCapabilityStudies|"
+msgid "Axis modifications"
+msgstr "تعديلات المحور"
+
+msgctxt "processCapabilityStudies|"
+msgid "Thin x-axis labels"
+msgstr "تقليل تسميات المحور x"
+
+msgctxt "processCapabilityStudies|"
+msgid "Compress x-axis"
+msgstr "ضغط المحور x"
+
+msgctxt "processCapabilityStudies|"
+msgid "Process capability tables"
+msgstr "جداول مقدرة العملية"
+
+msgctxt "processCapabilityStudies|"
+msgid "Confidence intervals"
+msgstr "فترات الثقة"
+
+msgctxt "processCapabilityStudies|"
+msgid "Z (ST) / Z (LT)"
+msgstr "Z (ST) / Z (LT)"
+
+msgctxt "processCapabilityStudies|"
+msgid "Z.bench (ST) / Z.bench (LT)"
+msgstr "Z.bench (ST) / Z.bench (LT)"
+
+msgctxt "processCapabilityStudies|"
+msgid ""
+"Sigma level based on total defect probability across both specification "
+"limits, as opposed to Z (ST)/Z (LT) which equal 3·Cpk/3·Ppk (distance to the "
+"nearest bound)."
+msgstr ""
+"مستوى سيجما المستند إلى احتمال العيوب الإجمالي عند حدي المواصفات، بخلاف Z "
+"(ST) وZ (LT) اللذين يساويان 3·Cpk و3·Ppk على الترتيب (المسافة إلى أقرب حد)."
+
+msgctxt "processCapabilityStudies|"
+msgid "Stability of the process"
+msgstr "استقرار العملية"
+
+msgctxt "processCapabilityStudies|"
+msgid "X-bar & R control chart"
+msgstr "خريطة ضبط X-bar وR"
+
+msgctxt "processCapabilityStudies|"
+msgid "X-bar & s control chart"
+msgstr "خريطة ضبط X-bar وs"
+
+msgctxt "processCapabilityStudies|"
+msgid "X-mR control chart"
+msgstr "خريطة ضبط X-mR"
+
+msgctxt "processCapabilityStudies|"
+msgid "X-bar & mR control chart"
+msgstr "خريطة ضبط X-bar وmR"
+
+msgctxt "processCapabilityStudies|"
+msgid "Moving range length"
+msgstr "طول المدى المتحرك"
+
+msgctxt "processCapabilityStudies|"
+msgid "Distribution of the process"
+msgstr "توزيع العملية"
+
+msgctxt "processCapabilityStudies|"
+msgid "Histogram"
+msgstr "المدرج التكراري"
+
+msgctxt "processCapabilityStudies|"
+msgid "Fit distribution"
+msgstr "ملاءمة التوزيع"
+
+msgctxt "processCapabilityStudies|"
+msgid "Probability table and plot"
+msgstr "جدول الاحتمالات ورسمها"
+
+msgctxt "processCapabilityStudies|"
+msgid "Display grid lines"
+msgstr "عرض خطوط الشبكة"
+
+msgctxt "processCapabilityStudies|"
+msgid "Process capability report"
+msgstr "تقرير مقدرة العملية"
+
+msgctxt "processCapabilityStudies|"
+msgid "Show Report"
+msgstr "عرض التقرير"
+
+msgctxt "processCapabilityStudies|"
+msgid "Show report metadata"
+msgstr "عرض البيانات الوصفية للتقرير"
+
+msgctxt "processCapabilityStudies|"
+msgid "Title"
+msgstr "العنوان"
+
+msgctxt "processCapabilityStudies|"
+msgid "Process Capability Report"
+msgstr "تقرير مقدرة العملية"
+
+msgctxt "processCapabilityStudies|"
+msgid "Location"
+msgstr "الموقع"
+
+msgctxt "processCapabilityStudies|"
+msgid "Line"
+msgstr "خط الإنتاج"
+
+msgctxt "processCapabilityStudies|"
+msgid "Machine"
+msgstr "الآلة"
+
+msgctxt "processCapabilityStudies|"
+msgid "Variable"
+msgstr "المتغير"
+
+msgctxt "processCapabilityStudies|"
+msgid "Process"
+msgstr "العملية"
+
+msgctxt "processCapabilityStudies|"
+msgid "Name"
+msgstr "الاسم"
+
+msgctxt "processCapabilityStudies|"
+msgid "Date"
+msgstr "التاريخ"
+
+msgctxt "processCapabilityStudies|"
+msgid "Reported by"
+msgstr "أعدّه"
+
+msgctxt "processCapabilityStudies|"
+msgid "Conclusion"
+msgstr "الاستنتاج"
+
+msgctxt "processCapabilityStudies|"
+msgid "Select report components"
+msgstr "اختر مكونات التقرير"
+
+msgctxt "processCapabilityStudies|"
+msgid "Show stability of process charts"
+msgstr "عرض مخططات استقرار العملية"
+
+msgctxt "processCapabilityStudies|"
+msgid "Show process capability plot"
+msgstr "عرض مخطط مقدرة العملية"
+
+msgctxt "processCapabilityStudies|"
+msgid "Show probability plot"
+msgstr "عرض مخطط الاحتمال"
+
+msgctxt "processCapabilityStudies|"
+msgid "Show process capability tables"
+msgstr "عرض جداول مقدرة العملية"
+
+msgctxt "processCapabilityStudies|"
+msgid "Advanced options"
+msgstr "خيارات متقدمة"
+
+msgctxt "processCapabilityStudies|"
+msgid "Rank method for probability plot"
+msgstr "طريقة الرتب للرسم الاحتمالي"
+
+msgctxt "processCapabilityStudies|"
+msgid "Median Rank (Benard)"
+msgstr "الرتبة الوسيطة (بينار)"
+
+msgctxt "processCapabilityStudies|"
+msgid "Mean Rank (Herd-Johnson)"
+msgstr "متوسط الرتبة (هيرد–جونسون)"
+
+msgctxt "processCapabilityStudies|"
+msgid "Kaplan-Meier"
+msgstr "كابلان–ماير"
+
+msgctxt "processCapabilityStudies|"
+msgid "Modified Kaplan-Meier (Hazen)"
+msgstr "كابلان–ماير المعدّل (هازن)"
+
+msgctxt "processCapabilityStudies|"
+msgid "Histogram bin boundaries"
+msgstr "حدود فئات المدرج التكراري"
+
+msgctxt "processCapabilityStudies|"
+msgid "Left open"
+msgstr "مفتوح من اليسار"
+
+msgctxt "processCapabilityStudies|"
+msgid "Right open"
+msgstr "مفتوح من اليمين"
+
+msgctxt "processCapabilityStudies|"
+msgid "Null distribution for probability plot"
+msgstr "التوزيع الصفري لرسم الاحتمال"
+
+msgctxt "processCapabilityStudies|"
+msgid "Normal"
+msgstr "طبيعي"
+
+msgctxt "processCapabilityStudies|"
+msgid "Method for estimating within subgroup std. dev. for subgroup size"
+msgstr "طريقة تقدير الانحراف المعياري داخل المجموعات الفرعية بحسب حجمها"
+
+msgctxt "processCapabilityStudies|"
+msgid " > 1"
+msgstr " > 1"
+
+msgctxt "processCapabilityStudies|"
+msgid "= 1"
+msgstr "= 1"
+
+msgctxt "processCapabilityStudies|"
+msgid "R-bar"
+msgstr "متوسط المدى R̄"
+
+msgctxt "processCapabilityStudies|"
+msgid "S-bar"
+msgstr "متوسط الانحراف المعياري S̄"
+
+msgctxt "processCapabilityStudies|"
+msgid "Pooled"
+msgstr "مجمّع"
+
+msgctxt "processCapabilityStudies|"
+msgid "Mean moving range"
+msgstr "متوسط المدى المتحرك"
+
+msgctxt "processCapabilityStudies|"
+msgid "Use unbiasing constant"
+msgstr "استخدام ثابت تصحيح التحيز"
+
+msgctxt "processCapabilityStudies|"
+msgid "Number of std. dev. for calculation of control limits"
+msgstr "عدد الانحرافات المعيارية لحساب حدود الضبط"
+
+msgctxt "rareEventCharts|"
+msgid "Variable"
+msgstr "المتغير"
+
+msgctxt "rareEventCharts|"
+msgid "Stage"
+msgstr "مرحلة"
+
+msgctxt "rareEventCharts|"
+msgid "Data type"
+msgstr "نوع البيانات"
+
+msgctxt "rareEventCharts|"
+msgid "Date/time"
+msgstr "التاريخ/الوقت"
+
+msgctxt "rareEventCharts|"
+msgid "Structure"
+msgstr "الهيكل"
+
+msgctxt "rareEventCharts|"
+msgid "Date + Time"
+msgstr "التاريخ + الوقت"
+
+msgctxt "rareEventCharts|"
+msgid "Time + Date"
+msgstr "الوقت + التاريخ"
+
+msgctxt "rareEventCharts|"
+msgid "Date only"
+msgstr "التاريخ فقط"
+
+msgctxt "rareEventCharts|"
+msgid "Time only"
+msgstr "الوقت فقط"
+
+msgctxt "rareEventCharts|"
+msgid "Date format"
+msgstr "تنسيق التاريخ"
+
+msgctxt "rareEventCharts|"
+msgid "DMY"
+msgstr "DMY"
+
+msgctxt "rareEventCharts|"
+msgid "MDY"
+msgstr "MDY"
+
+msgctxt "rareEventCharts|"
+msgid "YMD"
+msgstr "YMD"
+
+msgctxt "rareEventCharts|"
+msgid "DM"
+msgstr "DM"
+
+msgctxt "rareEventCharts|"
+msgid "MD"
+msgstr "MD"
+
+msgctxt "rareEventCharts|"
+msgid "Time format"
+msgstr "تنسيق الوقت"
+
+msgctxt "rareEventCharts|"
+msgid "H"
+msgstr "H"
+
+msgctxt "rareEventCharts|"
+msgid "HM"
+msgstr "HM"
+
+msgctxt "rareEventCharts|"
+msgid "HMS"
+msgstr "HMS"
+
+msgctxt "rareEventCharts|"
+msgid "Ip"
+msgstr "Ip"
+
+msgctxt "rareEventCharts|"
+msgid "IMp"
+msgstr "IMp"
+
+msgctxt "rareEventCharts|"
+msgid "Interval between events"
+msgstr "الفترة الفاصلة بين الأحداث"
+
+msgctxt "rareEventCharts|"
+msgid "Interval type"
+msgstr "نوع الفترة"
+
+msgctxt "rareEventCharts|"
+msgid "Opportunities"
+msgstr "فرص وقوع الحدث"
+
+msgctxt "rareEventCharts|"
+msgid "Time"
+msgstr "الزمن"
+
+msgctxt "rareEventCharts|"
+msgid "Hours (decimal)"
+msgstr "ساعات (بقِيَم عشرية)"
+
+msgctxt "rareEventCharts|"
+msgid "Days (decimal)"
+msgstr "أيام (بقِيَم عشرية)"
+
+msgctxt "rareEventCharts|"
+msgid "G chart"
+msgstr "خريطة G"
+
+msgctxt "rareEventCharts|"
+msgid "Proportion"
+msgstr "النسبة"
+
+msgctxt "rareEventCharts|"
+msgid "Estimated from data"
+msgstr "تقديرات من البيانات"
+
+msgctxt "rareEventCharts|"
+msgid "Historical"
+msgstr "تاريخي"
+
+msgctxt "rareEventCharts|"
+msgid "Proportion value"
+msgstr "قيمة النسبة"
+
+msgctxt "rareEventCharts|"
+msgid "T chart"
+msgstr "خريطة T"
+
+msgctxt "rareEventCharts|"
+msgid "Based on"
+msgstr "على أساس"
+
+msgctxt "rareEventCharts|"
+msgid "Weibull distribution"
+msgstr "توزيع ويبل"
+
+msgctxt "rareEventCharts|"
+msgid "Exponential distribution"
+msgstr "التوزيع الأسي"
+
+msgctxt "rareEventCharts|"
+msgid "Distribution parameters"
+msgstr "معلمات التوزيع"
+
+msgctxt "rareEventCharts|"
+msgid "Shape"
+msgstr "معلمة الشكل"
+
+msgctxt "rareEventCharts|"
+msgid "Scale"
+msgstr "معلمة المقياس"
+
+msgctxt "rareEventCharts|"
+msgid "Rare Event Charts Report"
+msgstr "تقرير خرائط الأحداث النادرة"
+
+msgctxt "rareEventCharts|"
+msgid "Show Report"
+msgstr "عرض التقرير"
+
+msgctxt "rareEventCharts|"
+msgid "Show report metadata"
+msgstr "عرض البيانات الوصفية للتقرير"
+
+msgctxt "rareEventCharts|"
+msgid "Title"
+msgstr "العنوان"
+
+msgctxt "rareEventCharts|"
+msgid "Variable Charts for Subgroups Report"
+msgstr "تقرير خرائط الأحداث النادرة"
+
+msgctxt "rareEventCharts|"
+msgid "Chart name"
+msgstr "اسم المخطط"
+
+msgctxt "rareEventCharts|"
+msgid "Name of the chart"
+msgstr "اسم المخطط"
+
+msgctxt "rareEventCharts|"
+msgid "Sub-title"
+msgstr "العنوان الفرعي"
+
+msgctxt "rareEventCharts|"
+msgid "Measurement name"
+msgstr "اسم القياس"
+
+msgctxt "rareEventCharts|"
+msgid "Name"
+msgstr "الاسم"
+
+msgctxt "rareEventCharts|"
+msgid "Footnote"
+msgstr "الحاشية"
+
+msgctxt "rareEventCharts|"
+msgid "Comment"
+msgstr "تعليق"
+
+msgctxt "rareEventCharts|"
+msgid "Location"
+msgstr "الموقع"
+
+msgctxt "rareEventCharts|"
+msgid "Date"
+msgstr "التاريخ"
+
+msgctxt "rareEventCharts|"
+msgid "Performed by"
+msgstr "أُجري بواسطة"
+
+msgctxt "rareEventCharts|"
+msgid "Analyst"
+msgstr "المحلّل"
+
+msgctxt "rareEventCharts|"
+msgid "Date printed"
+msgstr "تاريخ الطباعة"
+
+msgctxt "rareEventCharts|"
+msgid "Today"
+msgstr "اليوم"
+
+msgctxt "rareEventCharts|"
+msgid "Advanced Options"
+msgstr "خيارات متقدمة"
+
+msgctxt "rareEventCharts|"
+msgid "Tests for control charts"
+msgstr "اختبارات خرائط الضبط"
+
+msgctxt "rareEventCharts|"
+msgid "Test set"
+msgstr "مجموعة قواعد الاختبار"
+
+msgctxt "rareEventCharts|"
+msgid "JASP"
+msgstr "JASP"
+
+msgctxt "rareEventCharts|"
+msgid "Custom selection"
+msgstr "اختيار مخصص"
+
+msgctxt "rareEventCharts|"
+msgid "One point outside of control limits - Test 1: Beyond limit"
+msgstr "نقطة واحدة خارج حدود الضبط - الاختبار 1: تجاوز حد الضبط"
+
+msgctxt "rareEventCharts|"
+msgid "points in a row, on the same side of center line - Test 2: Shift"
+msgstr "نقاط متتالية على الجانب نفسه من خط المركز - الاختبار 2: انزياح"
+
+msgctxt "rareEventCharts|"
+msgid "points in a row, all increasing or decreasing - Test 3: Trend"
+msgstr "نقاط متتالية تتزايد جميعها أو تتناقص - الاختبار 3: اتجاه"
+
+msgctxt "rareEventCharts|"
+msgid ""
+"points in a row, alternating increase and decrease - Test 8: Oscillation"
+msgstr "نقاط متتالية تتناوب بين الزيادة والنقصان - الاختبار 8: تذبذب"
+
+msgctxt "rareEventCharts|"
+msgid "points in a row, equal to 0 - Test 9: Benneyan test"
+msgstr "نقاط متتالية تساوي 0 - الاختبار 9: اختبار بينيان"
+
+msgctxt "timeWeightedCharts|"
+msgid "Data format"
+msgstr "تنسيق البيانات"
+
+msgctxt "timeWeightedCharts|"
+msgid "Single column"
+msgstr "عمود واحد"
+
+msgctxt "timeWeightedCharts|"
+msgid "Across rows"
+msgstr "عبر الصفوف"
+
+msgctxt "timeWeightedCharts|"
+msgid "Measurement"
+msgstr "قياس"
+
+msgctxt "timeWeightedCharts|"
+msgid "Timestamp (optional)"
+msgstr "الطابع الزمني (اختياري)"
+
+msgctxt "timeWeightedCharts|"
+msgid "Subgroups"
+msgstr "المجموعات الفرعية"
+
+msgctxt "timeWeightedCharts|"
+msgid "Stages"
+msgstr "المراحل"
+
+msgctxt "timeWeightedCharts|"
+msgid "Measurements"
+msgstr "القياسات"
+
+msgctxt "timeWeightedCharts|"
+msgid "Specify subgroups"
+msgstr "تحديد المجموعات الفرعية"
+
+msgctxt "timeWeightedCharts|"
+msgid "No subgroups (n = 1)"
+msgstr "دون مجموعات فرعية (n = 1)"
+
+msgctxt "timeWeightedCharts|"
+msgid "Subgroup size"
+msgstr "حجم المجموعة الفرعية"
+
+msgctxt "timeWeightedCharts|"
+msgid "Through grouping variable"
+msgstr "باستخدام متغير التجميع"
+
+msgctxt "timeWeightedCharts|"
+msgid "Subgroup value change"
+msgstr "تغير قيمة المجموعة الفرعية"
+
+msgctxt "timeWeightedCharts|"
+msgid "Same subgroup value"
+msgstr "قيمة المجموعة الفرعية نفسها"
+
+msgctxt "timeWeightedCharts|"
+msgid "Cumulative sum chart"
+msgstr "خريطة المجموع التراكمي"
+
+msgctxt "timeWeightedCharts|"
+msgid "Number of std. dev. for control limits"
+msgstr "عدد الانحرافات المعيارية لحدود الضبط"
+
+msgctxt "timeWeightedCharts|"
+msgid "Shift size"
+msgstr "حجم الإزاحة"
+
+msgctxt "timeWeightedCharts|"
+msgid "Target"
+msgstr "الهدف"
+
+msgctxt "timeWeightedCharts|"
+msgid "Std. dev."
+msgstr "الانحراف المعياري"
+
+msgctxt "timeWeightedCharts|"
+msgid "Estimated from data"
+msgstr "تقديرات من البيانات"
+
+msgctxt "timeWeightedCharts|"
+msgid "Historical"
+msgstr "تاريخي"
+
+msgctxt "timeWeightedCharts|"
+msgid "Std. dev. estimation method"
+msgstr "طريقة تقدير الانحراف المعياري"
+
+msgctxt "timeWeightedCharts|"
+msgid "X-mR"
+msgstr "X-mR"
+
+msgctxt "timeWeightedCharts|"
+msgid "S-bar"
+msgstr "متوسط الانحراف المعياري S̄"
+
+msgctxt "timeWeightedCharts|"
+msgid "R-bar"
+msgstr "متوسط المدى R̄"
+
+msgctxt "timeWeightedCharts|"
+msgid "Std. dev. value"
+msgstr "قيمة الانحراف المعياري"
+
+msgctxt "timeWeightedCharts|"
+msgid "Moving range length"
+msgstr "طول المدى المتحرك"
+
+msgctxt "timeWeightedCharts|"
+msgid "Exponentially weighted moving average chart"
+msgstr "خريطة المتوسط المتحرك الموزون أُسّيًا"
+
+msgctxt "timeWeightedCharts|"
+msgid "Lambda (smoothing parameter)"
+msgstr "لامدا (معلمة التنعيم)"
+
+msgctxt "timeWeightedCharts|"
+msgid "In-control std. dev."
+msgstr "الانحراف المعياري عند استقرار العملية"
+
+msgctxt "timeWeightedCharts|"
+msgid "Time Weighted Charts Report"
+msgstr "تقرير خرائط الضبط الموزونة زمنيًا"
+
+msgctxt "timeWeightedCharts|"
+msgid "Show Report"
+msgstr "عرض التقرير"
+
+msgctxt "timeWeightedCharts|"
+msgid "Show report metadata"
+msgstr "عرض البيانات الوصفية للتقرير"
+
+msgctxt "timeWeightedCharts|"
+msgid "Title"
+msgstr "العنوان"
+
+msgctxt "timeWeightedCharts|"
+msgid "Variable Charts for Subgroups Report"
+msgstr "تقرير خرائط الضبط الموزونة زمنيًا"
+
+msgctxt "timeWeightedCharts|"
+msgid "Chart name"
+msgstr "اسم المخطط"
+
+msgctxt "timeWeightedCharts|"
+msgid "Name of the chart"
+msgstr "اسم المخطط"
+
+msgctxt "timeWeightedCharts|"
+msgid "Sub-title"
+msgstr "العنوان الفرعي"
+
+msgctxt "timeWeightedCharts|"
+msgid "Measurement name"
+msgstr "اسم القياس"
+
+msgctxt "timeWeightedCharts|"
+msgid "Name"
+msgstr "الاسم"
+
+msgctxt "timeWeightedCharts|"
+msgid "Footnote"
+msgstr "الحاشية"
+
+msgctxt "timeWeightedCharts|"
+msgid "Comment"
+msgstr "تعليق"
+
+msgctxt "timeWeightedCharts|"
+msgid "Location"
+msgstr "الموقع"
+
+msgctxt "timeWeightedCharts|"
+msgid "Date"
+msgstr "التاريخ"
+
+msgctxt "timeWeightedCharts|"
+msgid "Performed by"
+msgstr "أُجري بواسطة"
+
+msgctxt "timeWeightedCharts|"
+msgid "Analyst"
+msgstr "المحلّل"
+
+msgctxt "timeWeightedCharts|"
+msgid "Date printed"
+msgstr "تاريخ الطباعة"
+
+msgctxt "timeWeightedCharts|"
+msgid "Today"
+msgstr "اليوم"
+
+msgctxt "timeWeightedCharts|"
+msgid "Advanced Options"
+msgstr "خيارات متقدمة"
+
+msgctxt "timeWeightedCharts|"
+msgid "Tests for control charts"
+msgstr "اختبارات خرائط الضبط"
+
+msgctxt "timeWeightedCharts|"
+msgid "Points outside of control limits"
+msgstr "نقاط خارج حدود الضبط"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Measurement"
+msgstr "قياس"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Timestamp (optional)"
+msgstr "الطابع الزمني (اختياري)"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Stage"
+msgstr "مرحلة"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Variables Chart for Individuals"
+msgstr "خريطة ضبط المتغيرات للأفراد"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "X-mR chart"
+msgstr "خريطة X-mR"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Moving range length"
+msgstr "طول المدى المتحرك"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Autocorrelation"
+msgstr "الارتباط الذاتي"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Number of lags"
+msgstr "عدد الإبطاءات"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Confidence interval size"
+msgstr "مستوى الثقة"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Variable Charts for Individuals Report"
+msgstr "تقرير خرائط ضبط المتغيرات للأفراد"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Show report"
+msgstr "عرض التقرير"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Show report metadata"
+msgstr "عرض البيانات الوصفية للتقرير"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Title"
+msgstr "العنوان"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Variable Charts for Subgroups Report"
+msgstr "تقرير خرائط ضبط المتغيرات للأفراد"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Chart name"
+msgstr "اسم المخطط"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Name of the chart"
+msgstr "اسم المخطط"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Sub-title"
+msgstr "العنوان الفرعي"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Measurement name"
+msgstr "اسم القياس"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Name"
+msgstr "الاسم"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Footnote"
+msgstr "الحاشية"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Comment"
+msgstr "تعليق"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Location"
+msgstr "الموقع"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Date"
+msgstr "التاريخ"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Performed by"
+msgstr "أُجري بواسطة"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Analyst"
+msgstr "المحلّل"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Date printed"
+msgstr "تاريخ الطباعة"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Today"
+msgstr "اليوم"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Select Report Components"
+msgstr "اختر مكونات التقرير"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Show X-mR chart"
+msgstr "عرض خريطة X-mR"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Show autocorrelation chart"
+msgstr "عرض خريطة الارتباط الذاتي"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Advanced Options"
+msgstr "خيارات متقدمة"
+
+msgctxt "variablesChartsIndividuals|"
+msgid "Number of std. dev. for calculation of control limits"
+msgstr "عدد الانحرافات المعيارية لحساب حدود الضبط"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Data format"
+msgstr "تنسيق البيانات"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Single column"
+msgstr "عمود واحد"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Across rows"
+msgstr "عبر الصفوف"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Measurement"
+msgstr "قياس"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Subgroups"
+msgstr "المجموعات الفرعية"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Stages"
+msgstr "المراحل"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Measurements"
+msgstr "القياسات"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Timestamp (optional)"
+msgstr "الطابع الزمني (اختياري)"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Specify subgroups"
+msgstr "تحديد المجموعات الفرعية"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Subgroup size"
+msgstr "حجم المجموعة الفرعية"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Through grouping variable"
+msgstr "باستخدام متغير التجميع"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Subgroup value change"
+msgstr "تغير قيمة المجموعة الفرعية"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Same subgroup value"
+msgstr "قيمة المجموعة الفرعية نفسها"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Unequal subgroup sizes"
+msgstr "أحجام مجموعات فرعية غير متساوية"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Use actual sizes"
+msgstr "استخدام الأحجام الفعلية"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Use fixed subgroup size"
+msgstr "استخدام حجم ثابت للمجموعات الفرعية"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Control charts"
+msgstr "خرائط الضبط"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "X-bar & s"
+msgstr "X-bar وs"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "X-bar & R"
+msgstr "X-bar وR"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Warning limits"
+msgstr "حدود الإنذار"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Known parameters"
+msgstr "معلمات معلومة"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Mean"
+msgstr "المتوسط"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Standard deviation"
+msgstr "الانحراف المعياري"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Variable Charts for Subgroups Report"
+msgstr "تقرير خرائط ضبط المتغيرات للمجموعات الفرعية"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Show Report"
+msgstr "عرض التقرير"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Show report metadata"
+msgstr "عرض البيانات الوصفية للتقرير"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Title"
+msgstr "العنوان"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Chart name"
+msgstr "اسم المخطط"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Name of the chart"
+msgstr "اسم المخطط"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Sub-title"
+msgstr "العنوان الفرعي"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Measurement name"
+msgstr "اسم القياس"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Name"
+msgstr "الاسم"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Footnote"
+msgstr "الحاشية"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Comment"
+msgstr "تعليق"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Location"
+msgstr "الموقع"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Date"
+msgstr "التاريخ"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Performed by"
+msgstr "أُجري بواسطة"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Analyst"
+msgstr "المحلّل"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Date printed"
+msgstr "تاريخ الطباعة"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Today"
+msgstr "اليوم"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Advanced Options"
+msgstr "خيارات متقدمة"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Use unbiasing constant for X-bar & s control chart"
+msgstr "استخدام ثابت تصحيح التحيز لمخطط الضبط X-bar & s"
+
+msgctxt "variablesChartsSubgroups|"
+msgid "Number of std. dev. for calculation of control limits"
+msgstr "عدد الانحرافات المعيارية لحساب حدود الضبط"

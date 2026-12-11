@@ -1,19 +1,18 @@
 context("Example: Type1InstrumentCapability")
 
 # This test file was auto-generated from a JASP example file.
-# The JASP file is stored in the module's examples/ folder.
+# The JASP file is stored in the module's inst/examples/ folder.
 
 test_that("msaType1Gauge results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "examples", "Type1InstrumentCapability.jasp")
+  jaspFile <- exampleJaspFile("Type1InstrumentCapability.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
-  # Encode and run analysis
-  encoded <- jaspTools:::encodeOptionsAndDataset(opts, dataset)
+  # Run analysis
   set.seed(1)
-  results <- jaspTools::runAnalysis("msaType1Gauge", encoded$dataset, encoded$options, encodedDataset = TRUE)
+  results <- jaspTools::runAnalysis("msaType1Gauge", dataset, opts)
 
   plotName <- results[["results"]][["biasHistogram"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]

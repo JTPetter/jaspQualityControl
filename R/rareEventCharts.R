@@ -16,14 +16,14 @@
 #
 
 #' @export
-rareEventCharts <- function(jaspResults, dataset, options) {
+rareEventChartsInternal <- function(jaspResults, dataset, options) {
   # reading variables in from the GUI
   variable <- unlist(options[["variable"]])
   stages <- unlist(options[["stage"]])
   variable <- variable[variable != ""]
   stages <- stages[stages != ""]
 
-  if (options[["dataType"]] == "dataTypeDates" || options[["dataType"]] ==  "dataTypeInterval" && options[["dataTypeIntervalType"]] == "dataTypeIntervalTypeTime") {
+  if (options[["dataType"]] == "dataTypeDates" || options[["dataType"]] ==  "dataTypeInterval" && options[["dataTypeIntervalType"]] == "time") {
     numericVariables <- NULL
     factorVariables <- c(variable, stages)
   } else {
@@ -69,7 +69,7 @@ rareEventCharts <- function(jaspResults, dataset, options) {
       timepoints <- dataset[[variable]]
       timeFormat <- options[["dataTypeIntervalTimeFormat"]]
       timepoints <- lubridate::parse_date_time(timepoints, orders = timeFormat) # returns all data in HMS format
-      intervalsMinutes <- as.numeric(timepoints - lubridate::as_datetime("0000-01-01 UTC")) # transform to minutes
+      intervalsMinutes <- as.numeric(difftime(timepoints, lubridate::as_datetime("0000-01-01 UTC"), units = "mins")) # transform to minutes
       intervalsHours <- intervalsMinutes/60
     }
 
@@ -219,6 +219,7 @@ rareEventCharts <- function(jaspResults, dataset, options) {
                     options,
                     ready) {
   plot <-  createJaspPlot(title = gettext("G chart"), width = 1200, height = 500)
+  plot$info <- gettext("A graphical representation showing the number of time units or opportunities between rare events, highlighting any deviations from expected intervals that might indicate a process shift.")
   plot$dependOn(c("variable", "stage", "dataType", "dataTypeDatesStructure", "dataTypeDatesFormatDate",
                   "dataTypeDatesFormatTime", "dataTypeIntervalType", "dataTypeIntervalTimeFormat",
                   "gChart", "gChartProportionSource", "gChartHistoricalProportion", "report",
@@ -246,6 +247,7 @@ rareEventCharts <- function(jaspResults, dataset, options) {
                     options,
                     ready) {
   plot <-  createJaspPlot(title = gettext("T chart"), width = 1200, height = 500)
+  plot$info <- gettext("A graphical representation showing the time intervals between rare events, allowing for easy identification of shifts in the process that could signify increased risk or process degradation.")
   plot$dependOn(c("variable", "stage", "dataType", "dataTypeDatesStructure", "dataTypeDatesFormatDate",
                   "dataTypeDatesFormatTime", "dataTypeIntervalType", "dataTypeIntervalTimeFormat", "tChart",
                   "tChartDistribution", "tChartDistributionParameterSource", "tChartHistoricalParametersWeibullShape",
@@ -285,11 +287,11 @@ rareEventCharts <- function(jaspResults, dataset, options) {
     ruleList <- list("rule1" = list("enabled" = options[["rule1"]]),
                      "rule2" = list("enabled" = options[["rule2"]], "k" = options[["rule2Value"]]),
                      "rule3" = list("enabled" = options[["rule3"]], "k" = options[["rule3Value"]]),
-                     "rule4" = NULL,
+                     "rule4" = list("enabled" = options[["rule4"]], "k" = options[["rule4Value"]]),
                      "rule5" = NULL,
                      "rule6" = NULL,
                      "rule7" = NULL,
-                     "rule8" = list("enabled" = options[["rule8"]], "k" = options[["rule8Value"]]),
+                     "rule8" = NULL,
                      "rule9" = list("enabled" = options[["rule9"]], "k" = options[["rule9Value"]])
     )
   }

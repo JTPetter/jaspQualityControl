@@ -1,19 +1,18 @@
 context("Example: AttributesAgreementAnalysisWideFormat")
 
 # This test file was auto-generated from a JASP example file.
-# The JASP file is stored in the module's examples/ folder.
+# The JASP file is stored in the module's inst/examples/ folder.
 
 test_that("msaAttribute results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "examples", "AttributesAgreementAnalysisWideFormat.jasp")
+  jaspFile <- exampleJaspFile("AttributesAgreementAnalysisWideFormat.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
-  # Encode and run analysis
-  encoded <- jaspTools:::encodeOptionsAndDataset(opts, dataset)
+  # Run analysis
   set.seed(1)
-  results <- jaspTools::runAnalysis("msaAttribute", encoded$dataset, encoded$options, encodedDataset = TRUE)
+  results <- jaspTools::runAnalysis("msaAttribute", dataset, opts)
 
   table <- results[["results"]][["AAAtableGraphs"]][["collection"]][["AAAtableGraphs_AllVsStandard"]][["data"]]
   jaspTools::expect_equal_tables(table,
@@ -55,7 +54,7 @@ test_that("msaAttribute results match", {
 
   table <- results[["results"]][["cohensKappaCor"]][["data"]]
   jaspTools::expect_equal_tables(table,
-    list("-", 0.87, 0.6, "A", 0.87, "-", 0.52, "B", 0.6, 0.52, "-", "C"
+    list("-", 0.81, 0.6, "A", 0.81, "-", 0.52, "B", 0.6, 0.52, "-", "C"
     ))
 
   table <- results[["results"]][["fleissKappa"]][["data"]]

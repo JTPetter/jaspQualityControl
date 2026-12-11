@@ -16,7 +16,7 @@
 #
 
 #' @export
-msaGaugeRRnonrep <- function(jaspResults, dataset, options, ...) {
+msaGaugeRRnonrepInternal <- function(jaspResults, dataset, options, ...) {
   # Reading the data in the correct format
   wideFormat <- options[["dataFormat"]] == "wideFormat"
   if (wideFormat) {
@@ -46,13 +46,21 @@ msaGaugeRRnonrep <- function(jaspResults, dataset, options, ...) {
              all.target = c(measurements, parts, operators),
              exitAnalysisIfErrors = TRUE)
 
-  # check for balanced design
+  # check for at least 2 operators (the nested ANOVA needs an operator term) and a balanced design
   if (ready) {
-    replicatesTable <- table(dataset[[parts]])
-    if (!all(replicatesTable == replicatesTable[1])) {
+    design <- .gaugeNestedDesign(dataset, operators, parts)
+    designError <- NULL
+    if (length(design[["partsPerOperator"]]) < 2)
+      designError <- gettext("At least 2 operators are required. The operator variable has only one level.")
+    else if (!all(design[["replicatesPerCell"]] == design[["replicatesPerCell"]][1]))
+      designError <- gettext("Unbalanced design. Some parts have more repeated measurements than others.")
+    else if (!all(design[["partsPerOperator"]] == design[["partsPerOperator"]][1]))
+      designError <- gettext("Unbalanced design. Some operators measured more parts than others.")
+    if (!is.null(designError)) {
       plot <- createJaspPlot(title = gettext("Gauge r&R - nested"), width = 700, height = 400)
       jaspResults[["gaugeRRNonRep"]] <- plot
-      plot$setError(gettext("Unbalanced design. Some parts have more repeated measurements than others."))
+      plot$dependOn(.msaGaugeRRnonrepDataDependencies())
+      plot$setError(designError)
       return()
     }
   }
@@ -88,8 +96,7 @@ msaGaugeRRnonrep <- function(jaspResults, dataset, options, ...) {
     plotHeight <- ceiling(nElements/2) * 500
     reportPlot <- createJaspPlot(title = gettext("Gauge r&R (non-replicable) report"), width = 1250, height = plotHeight)
     jaspResults[["report"]] <- reportPlot
-    jaspResults[["report"]]$dependOn(c("measurementLongFormat", "operatorLongFormat", "partLongFormat", "measurementsWideFormat",
-                                       "operatorWideFormat", "partWideFormat", "processVariationReference", "historicalSdValue",
+    jaspResults[["report"]]$dependOn(c(.msaGaugeRRnonrepDataDependencies(), "processVariationReference", "historicalSdValue",
                                        "tolerance", "toleranceValue", "studyVarianceMultiplierType", "studyVarianceMultiplierValue",
                                        "scatterPlotFitLine", "report", "reportMetaData", "reportTitle",
                                        "reportTitleText", "reportPartName", "reportPartNameText", "reportGaugeName",
@@ -139,8 +146,8 @@ msaGaugeRRnonrep <- function(jaspResults, dataset, options, ...) {
     if (options[["reportRChartByOperator"]]) {
       plots[[plotIndexCounter]] <- .controlChart(dataset = datasetWide[c(wideMeasurementCols, operators)], ruleList = ruleList2,
                                                  plotType = "R", stages = operators,
-                                                 xAxisLabels = datasetWide[[parts]][order(datasetWide[[operators]])],
-                                                 stagesSeparateCalculation = FALSE)$plotObject #R chart by operator
+                                                 xAxisLabels = datasetWide[[parts]],
+                                                 stagesSeparateCalculation = FALSE, stagesAsRuns = FALSE)$plotObject #R chart by operator
       plotIndexCounter <- plotIndexCounter + 1
     }
     if (options[["reportMeasurementsByOperatorPlot"]]) {
@@ -150,8 +157,8 @@ msaGaugeRRnonrep <- function(jaspResults, dataset, options, ...) {
     if (options[["reportAverageChartByOperator"]]) {
       plots[[plotIndexCounter]] <- .controlChart(dataset = datasetWide[c(wideMeasurementCols, operators)], ruleList = ruleList1,
                                                  plotType = "xBar", xBarSdType = "r", stages = operators,
-                                                 xAxisLabels = datasetWide[[parts]][order(datasetWide[[operators]])],
-                                                 stagesSeparateCalculation = FALSE)$plotObject #Average chart by operator
+                                                 xAxisLabels = datasetWide[[parts]],
+                                                 stagesSeparateCalculation = FALSE, stagesAsRuns = FALSE)$plotObject #Average chart by operator
       plotIndexCounter <- plotIndexCounter + 1
     }
 
@@ -203,14 +210,14 @@ msaGaugeRRnonrep <- function(jaspResults, dataset, options, ...) {
     if (options[["rChart"]] && is.null(jaspResults[["rChart"]])) {
       jaspResults[["rChart"]] <- createJaspContainer(gettext("Range chart by operator"))
       jaspResults[["rChart"]]$position <- 2
-      jaspResults[["rChart"]]$dependOn(c("rChart", "measurementLongFormat", "measurementsWideFormat", "report", .getDependenciesControlChartRules()))
+      jaspResults[["rChart"]]$dependOn(.msaGaugeRRnonrepChartByOperatorDependencies("rChart"))
       jaspResults[["rChart"]][["plot"]] <- createJaspPlot(title = gettext("Range chart by operator"), width = 1200, height = 500)
 
       if (ready) {
         rChart <- .controlChart(dataset = datasetWide[c(wideMeasurementCols, operators)], ruleList = ruleList2,
                                 plotType = "R", stages = operators,
-                                xAxisLabels = datasetWide[[parts]][order(datasetWide[[operators]])],
-                                stagesSeparateCalculation = FALSE)
+                                xAxisLabels = datasetWide[[parts]],
+                                stagesSeparateCalculation = FALSE, stagesAsRuns = FALSE)
         jaspResults[["rChart"]][["plot"]]$plotObject <- rChart$plotObject
         jaspResults[["rChart"]][["table"]] <- rChart$table
       }
@@ -220,13 +227,13 @@ msaGaugeRRnonrep <- function(jaspResults, dataset, options, ...) {
     if (options[["xBarChart"]] && is.null(jaspResults[["xBarChart"]])) {
       jaspResults[["xBarChart"]] <- createJaspContainer(gettext("Xbar chart by operator"))
       jaspResults[["xBarChart"]]$position <- 3
-      jaspResults[["xBarChart"]]$dependOn(c("xBarChart", "measurementLongFormat", "measurementsWideFormat", "report", .getDependenciesControlChartRules()))
+      jaspResults[["xBarChart"]]$dependOn(.msaGaugeRRnonrepChartByOperatorDependencies("xBarChart"))
       jaspResults[["xBarChart"]][["plot"]] <- createJaspPlot(title = gettext("Average chart by operator"), width = 1200, height = 500)
       if (ready) {
         xBarChart <- .controlChart(dataset = datasetWide[c(wideMeasurementCols, operators)], ruleList = ruleList1,
                                    plotType = "xBar", xBarSdType = "r", stages = operators,
-                                   xAxisLabels = datasetWide[[parts]][order(datasetWide[[operators]])],
-                                   stagesSeparateCalculation = FALSE)
+                                   xAxisLabels = datasetWide[[parts]],
+                                   stagesSeparateCalculation = FALSE, stagesAsRuns = FALSE)
         jaspResults[["xBarChart"]][["plot"]]$plotObject <- xBarChart$plotObject
         jaspResults[["xBarChart"]][["table"]] <- xBarChart$table
 
@@ -234,13 +241,13 @@ msaGaugeRRnonrep <- function(jaspResults, dataset, options, ...) {
     }
 
     #Measurement by part x operator plot
-    if (options[["partMeasurementPlot"]] & ready) {
+    if (options[["partMeasurementPlot"]]) {
       if (is.null(jaspResults[["NRpartOperatorGraph"]])) {
         jaspResults[["NRpartOperatorGraph"]] <- createJaspContainer(gettext("Measurement by part x operator plot"))
         jaspResults[["NRpartOperatorGraph"]]$position <- 4
       }
-      jaspResults[["NRpartOperatorGraph"]] <- .gaugeMeasurmentsByPartXOperator(dataset = datasetWide, measurements = wideMeasurementCols, parts = parts, operators = operators, options = options)
-      jaspResults[["NRpartOperatorGraph"]]$dependOn(c("partMeasurementPlot", "partMeasurementPlotAllValues", "report"))
+      jaspResults[["NRpartOperatorGraph"]] <- .gaugeMeasurmentsByPartXOperator(dataset = datasetWide, measurements = wideMeasurementCols, parts = parts, operators = operators, options = options, ready = ready)
+      jaspResults[["NRpartOperatorGraph"]]$dependOn(c("partMeasurementPlot", "partMeasurementPlotAllValues", "report", .msaGaugeRRnonrepDataDependencies()))
     }
 
     #Measurement by operator plot
@@ -251,11 +258,12 @@ msaGaugeRRnonrep <- function(jaspResults, dataset, options, ...) {
       }
 
       jaspResults[["NRoperatorGraph"]] <- .gaugeByOperatorGraph(dataset = datasetWide, measurements = wideMeasurementCols, parts = parts, operators = operators, options = options, ready = ready)
-      jaspResults[["NRoperatorGraph"]]$dependOn(c("NRoperatorGraph", "report"))
+      jaspResults[["NRoperatorGraph"]]$dependOn(c("operatorMeasurementPlot", "report", .msaGaugeRRnonrepDataDependencies()))
     }
 
 
-    if (options[["trafficLightChart"]]) {
+    # no chart until all variables are assigned (as in crossed Gauge r&R); its data dependencies remove it when one is unassigned
+    if (options[["trafficLightChart"]] && ready) {
       if (is.null(jaspResults[["trafficLightChart"]])) {
         jaspResults[["trafficLightChart"]] <- createJaspContainer(gettext("Gauge r&R tables"))
         jaspResults[["trafficLightChart"]]$position <- 6
@@ -277,12 +285,26 @@ msaGaugeRRnonrep <- function(jaspResults, dataset, options, ...) {
   }
 }
 
+# Options that define the data assignment of the non-replicable gauge r&R study.
+.msaGaugeRRnonrepDataDependencies <- function() {
+  c("dataFormat",
+    "measurementLongFormat", "operatorLongFormat", "partLongFormat",
+    "measurementsWideFormat", "operatorWideFormat", "partWideFormat")
+}
+
+# Dependencies of the range/average chart by operator containers: the chart's own checkbox,
+# the data assignment, report mode and the control chart rules.
+.msaGaugeRRnonrepChartByOperatorDependencies <- function(chartOption) {
+  c(chartOption, .msaGaugeRRnonrepDataDependencies(), "report", .getDependenciesControlChartRules())
+}
+
 .gaugeRRNonRep <- function(dataset, measurements, parts, operators, options, ready, plotOnly = FALSE, trafficPlotValuesOnly = FALSE,
                            gaugeEvaluationDfOnly = FALSE) {
   gaugeRRNonRepTables <- createJaspContainer(gettext("Gauge r&R study - nested Analysis of Variance"))
   gaugeRRNonRepTables$position <- 1
 
   gaugeRRNonRepTable1 <- createJaspTable(title = gettext("Gauge r&R (nested)"))
+  gaugeRRNonRepTable1$info <- gettext("The nested analysis of variance table for the input variables, repeatability, reproducibility, and total Gauge r&R.")
   gaugeRRNonRepTable1$addColumnInfo(title = gettext("Source"),       name = "sources",   type = "string" )
   gaugeRRNonRepTable1$addColumnInfo(title = gettext("df"),             name = "DF",      type = "integer")
   gaugeRRNonRepTable1$addColumnInfo(title = gettext("Sum of squares"), name = "SS",  type = "number")
@@ -291,11 +313,13 @@ msaGaugeRRnonrep <- function(jaspResults, dataset, options, ...) {
   gaugeRRNonRepTable1$addColumnInfo(title = gettext("p"),              name = "p.value",  type = "pvalue")
 
   gaugeRRNonRepTable2 <- createJaspTable(title = gettext("Variance components"))
+  gaugeRRNonRepTable2$info <- gettext("The variance and percentage contribution of the input variables, repeatability, reproducibility, and total Gauge r&R.")
   gaugeRRNonRepTable2$addColumnInfo(title = gettext("Source"),       name = "sources",   type = "string" )
   gaugeRRNonRepTable2$addColumnInfo(title = gettext("Variation"), name = "Var",  type = "number")
   gaugeRRNonRepTable2$addColumnInfo(title = gettextf("%% Contribution"),    name = "percentVar", type = "number")
 
   gaugeRRNonRepTable3 <- createJaspTable(title = gettext("Gauge evaluation"))
+  gaugeRRNonRepTable3$info <- gettext("The standard deviations, study variations, and percentage of study variation and tolerance for the input variables, repeatability, reproducibility, and total Gauge r&R.")
   gaugeRRNonRepTable3$addColumnInfo(name = "source", title = gettext("Source"), type = "string")
   gaugeRRNonRepTable3$addColumnInfo(name = "SD", title = gettext("Std. dev."), type = "number")
   gaugeRRNonRepTable3$addColumnInfo(name = "studyVar", title = gettextf("Study variation"), type = "number")
@@ -386,7 +410,8 @@ msaGaugeRRnonrep <- function(jaspResults, dataset, options, ...) {
   gaugeRRNonRepTables[["Table2"]] <- gaugeRRNonRepTable2
   gaugeRRNonRepTables[["Table3"]] <- gaugeRRNonRepTable3
 
-  if (options[["varianceComponentsGraph"]]) {
+  # the report (plotOnly) needs the plot also when "Graph variation components" is unticked
+  if (options[["varianceComponentsGraph"]] || plotOnly) {
     plot <- createJaspPlot(title = gettext("Components of variation"), width = 850, height = 500)
     plot$dependOn(c("varianceComponentsGraph", "report"))
     if (ready){
@@ -395,7 +420,8 @@ msaGaugeRRnonrep <- function(jaspResults, dataset, options, ...) {
       } else {
         percentToleranceForGraph <- NA
       }
-      p <- .gaugeVarCompGraph(percentVarComps[1:4], percentStudyVar[1:4], percentToleranceForGraph)
+      # plotOnly is only used by the report, where the plots are too narrow for the full source names
+      p <- .gaugeVarCompGraph(percentVarComps[1:4], percentStudyVar[1:4], percentToleranceForGraph, abbreviateLabels = plotOnly)
       plot$plotObject <- p
     }
     if (plotOnly)
@@ -514,16 +540,24 @@ msaGaugeRRnonrep <- function(jaspResults, dataset, options, ...) {
   return(anovaTable)
 }
 
+# Replicates per operator x part cell and distinct parts per operator. Parts are nested in operators,
+# so a part label reused by different operators denotes different parts.
+.gaugeNestedDesign <- function(dataset, operators, parts) {
+  cellCounts <- table(dataset[[operators]], dataset[[parts]])
+  partsPerOperator <- rowSums(cellCounts > 0)
+  return(list("replicatesPerCell" = unname(cellCounts[cellCounts > 0]),
+              "partsPerOperator"  = unname(partsPerOperator[partsPerOperator > 0])))
+}
+
 .gaugeNestedVarComponents <- function(dataset, operators, parts, measurements, ms) {
-  nOperators <- length(unique(dataset[[operators]]))
-  replicatesTable <- table(dataset[[parts]])
-  nReplicates <- unname(replicatesTable)[1] # assuming constant repetitions across parts
-  nParts  <- length(unique(dataset[[parts]]))
+  design <- .gaugeNestedDesign(dataset, operators, parts)
+  nReplicates <- design[["replicatesPerCell"]][1]       # balanced design checked before
+  nPartsPerOperator <- design[["partsPerOperator"]][1]  # balanced design checked before
   msOperator <- ms[1]
   msOperatorPart <- ms[2]
   msRepeat <- ms[3]
   varRepeat <- msRepeat
-  varReprod <- (msOperator - msOperatorPart) / (nParts * nReplicates)
+  varReprod <- (msOperator - msOperatorPart) / (nPartsPerOperator * nReplicates)
   if (varReprod < 0)
     varReprod <- 0
   varPart <- (msOperatorPart - msRepeat) / nReplicates
@@ -549,8 +583,13 @@ msaGaugeRRnonrep <- function(jaspResults, dataset, options, ...) {
   return(dataset)
 }
 
-.gaugeMeasurmentsByPartXOperator <- function(dataset, measurements, parts, operators, options) {
+.gaugeMeasurmentsByPartXOperator <- function(dataset, measurements, parts, operators, options, ready) {
   plotContainer <- createJaspContainer(gettext("Measurements by part x operator"))
+  if (!ready) {
+    # empty placeholder until the variables are assigned, like the other plots
+    plotContainer[["plot"]] <- createJaspPlot(title = gettext("Measurements by part x operator"), width = 600, height = 300)
+    return(plotContainer)
+  }
   operatorVector <- unique(dataset[[operators]])
   for (op in operatorVector) {
     dataPerOP <- subset(dataset, dataset[operators] == op)

@@ -1,5 +1,4 @@
 context("[Quality Control] Variables Charts for Subgroups")
-.numDecimals <- 2
 set.seed(1)
 
 # Long / Column format ####
@@ -417,35 +416,17 @@ test_that("LF20. X-bar & s control chart with all but one missing value in measu
 
 #### All values missing ####
 
-##### x-bar & r chart ####
-options <- analysisOptions("variablesChartsSubgroups")
-options$testSet <- "jaspDefault"
-options$measurementLongFormat <- "DiameterMissingAll"
-options$chartType <- "xBarAndR"
-results <- runAnalysis("variablesChartsSubgroups",
-                       "datasets/variableChartsSubgroups/variableChartsSubgroupsLongFormatDebug.csv",
-                       options)
-
-test_that("LF21. X-bar & R control chart with all missing value in measurement", {
-  plotName <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_plot"]][["data"]]
-  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
-  jaspTools::expect_equal_plots(testPlot, "x-bar-r-control-chart10")
-})
-
-##### x-bar & s chart ####
-options <- analysisOptions("variablesChartsSubgroups")
-options$testSet <- "jaspDefault"
-options$measurementLongFormat <- "DiameterMissingAll"
-options$chartType <- "xBarAndS"
-options$xBarAndSUnbiasingConstant <- TRUE
-results <- runAnalysis("variablesChartsSubgroups",
-                       "datasets/variableChartsSubgroups/variableChartsSubgroupsLongFormatDebug.csv",
-                       options)
-
-test_that("LF22. X-bar & s control chart with all missing value in measurement", {
-  plotName <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_plot"]][["data"]]
-  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
-  jaspTools::expect_equal_plots(testPlot, "x-bar-s-control-chart10")
+# The measurement list only takes scale variables with at least one numeric value, so JASP
+# does not let an all-missing variable in: neither may the tests.
+test_that("LF21. A measurement with all values missing is rejected, like in JASP", {
+  options <- analysisOptions("variablesChartsSubgroups")
+  options$testSet <- "jaspDefault"
+  options$measurementLongFormat <- "DiameterMissingAll"
+  options$chartType <- "xBarAndR"
+  expect_error(runAnalysis("variablesChartsSubgroups",
+                           "datasets/variableChartsSubgroups/variableChartsSubgroupsLongFormatDebug.csv",
+                           options),
+               "Minimum number of numeric values is 1")
 })
 
 ### Missing values in subgroup variable ####
@@ -1083,78 +1064,29 @@ test_that("WF16. X-bar & s control chart with single missing value in measuremen
   jaspTools::expect_equal_plots(testPlot, "x-bar-s-control-chart23")
 })
 
-#### All but one value missing ####
+#### All values missing in some or all measurements ####
 
-##### x-bar & r chart ####
-options <- analysisOptions("variablesChartsSubgroups")
-options$testSet <- "jaspDefault"
-options$dataFormat <- "wideFormat"
-options$measurementsWideFormat <- list("dm1Missing19", "dm2MissingAll", "dm3MissingAll",
-                                       "dm4MissingAll", "dm5MissingAll")
-options$chartType <- "xBarAndR"
-results <- runAnalysis("variablesChartsSubgroups",
-                       "datasets/variableChartsSubgroups/variableChartsSubgroupsWideFormatDebug.csv",
-                       options)
+# The measurement list only takes scale variables with at least one numeric value, so JASP
+# does not let an all-missing variable in: neither may the tests.
+test_that("WF17. Measurements with all values missing are rejected, like in JASP", {
+  options <- analysisOptions("variablesChartsSubgroups")
+  options$testSet <- "jaspDefault"
+  options$dataFormat <- "wideFormat"
+  options$chartType <- "xBarAndR"
 
-test_that("WF17. X-bar & R control chart with all but one missing value in measurement", {
-  plotName <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_plot"]][["data"]]
-  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
-  jaspTools::expect_equal_plots(testPlot, "x-bar-r-control-chart24")
-})
+  options$measurementsWideFormat <- list("dm1Missing19", "dm2MissingAll", "dm3MissingAll",
+                                         "dm4MissingAll", "dm5MissingAll")
+  expect_error(runAnalysis("variablesChartsSubgroups",
+                           "datasets/variableChartsSubgroups/variableChartsSubgroupsWideFormatDebug.csv",
+                           options),
+               "Minimum number of numeric values is 1")
 
-##### x-bar & s chart ####
-options <- analysisOptions("variablesChartsSubgroups")
-options$testSet <- "jaspDefault"
-options$dataFormat <- "wideFormat"
-options$measurementsWideFormat <- list("dm1Missing19", "dm2MissingAll", "dm3MissingAll",
-                                       "dm4MissingAll", "dm5MissingAll")
-options$chartType <- "xBarAndS"
-options$xBarAndSUnbiasingConstant <- TRUE
-results <- runAnalysis("variablesChartsSubgroups",
-                       "datasets/variableChartsSubgroups/variableChartsSubgroupsWideFormatDebug.csv",
-                       options)
-
-test_that("WF18. X-bar & s control chart with all but one missing value in measurement", {
-  plotName <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_plot"]][["data"]]
-  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
-  jaspTools::expect_equal_plots(testPlot, "x-bar-s-control-chart24")
-})
-
-#### All values missing ####
-
-##### x-bar & r chart ####
-options <- analysisOptions("variablesChartsSubgroups")
-options$testSet <- "jaspDefault"
-options$dataFormat <- "wideFormat"
-options$measurementsWideFormat <- list("dm1MissingAll", "dm2MissingAll", "dm3MissingAll",
-                                       "dm4MissingAll", "dm5MissingAll")
-options$chartType <- "xBarAndR"
-results <- runAnalysis("variablesChartsSubgroups",
-                       "datasets/variableChartsSubgroups/variableChartsSubgroupsWideFormatDebug.csv",
-                       options)
-
-test_that("WF19. X-bar & R control chart with all values missing in measurement", {
-  plotName <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_plot"]][["data"]]
-  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
-  jaspTools::expect_equal_plots(testPlot, "x-bar-r-control-chart25")
-})
-
-##### x-bar & s chart ####
-options <- analysisOptions("variablesChartsSubgroups")
-options$testSet <- "jaspDefault"
-options$dataFormat <- "wideFormat"
-options$measurementsWideFormat <- list("dm1MissingAll", "dm2MissingAll", "dm3MissingAll",
-                                       "dm4MissingAll", "dm5MissingAll")
-options$chartType <- "xBarAndS"
-options$xBarAndSUnbiasingConstant <- TRUE
-results <- runAnalysis("variablesChartsSubgroups",
-                       "datasets/variableChartsSubgroups/variableChartsSubgroupsWideFormatDebug.csv",
-                       options)
-
-test_that("WF20. X-bar & s control chart with all values missing in measurement", {
-  plotName <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_plot"]][["data"]]
-  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
-  jaspTools::expect_equal_plots(testPlot, "x-bar-s-control-chart25")
+  options$measurementsWideFormat <- list("dm1MissingAll", "dm2MissingAll", "dm3MissingAll",
+                                         "dm4MissingAll", "dm5MissingAll")
+  expect_error(runAnalysis("variablesChartsSubgroups",
+                           "datasets/variableChartsSubgroups/variableChartsSubgroupsWideFormatDebug.csv",
+                           options),
+               "Minimum number of numeric values is 1")
 })
 
 ### Missing values in stages variable ####
@@ -1334,15 +1266,15 @@ options$rule2Value <- 7
 options$rule3 <- TRUE
 options$rule3Value <- 7
 options$rule4 <- TRUE
-options$rule4Value <- 2
+options$rule4Value <- 14
 options$rule5 <- TRUE
-options$rule5Value <- 15
+options$rule5Value <- 2
 options$rule6 <- TRUE
-options$rule6Value <- 8
+options$rule6Value <- 4
 options$rule7 <- TRUE
-options$rule7Value <- 4
+options$rule7Value <- 15
 options$rule8 <- TRUE
-options$rule8Value <- 14
+options$rule8Value <- 8
 results <- runAnalysis("variablesChartsSubgroups",
                        "datasets/controlChartRules/violatingAllSubgroupRules.csv",
                        options)
@@ -1370,50 +1302,51 @@ test_that("WF28.2 Test of all rules for xbar & r chart - r table", {
 test_that("WF28.3 Test of all rules for xbar & r chart - xbar table", {
   table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_xBarTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list("Point 1", "Point 7", "Point 24", "Point 2", "Point 55", "Point 8",
-                                      "Point 4", "Point 37", "Point 2", "Point 8", "", "Point 3",
-                                      "", "Point 9", "Point 5", "Point 38", "Point 3", "Point 9",
-                                      "", "Point 4", "", "Point 10", "Point 6", "Point 39", "Point 4",
-                                      "Point 10", "", "Point 5", "", "Point 11", "Point 7", "Point 40",
-                                      "Point 5", "Point 17", "", "Point 6", "", "Point 12", "Point 8",
-                                      "", "Point 6", "Point 18", "", "Point 7", "", "Point 13", "Point 9",
-                                      "", "Point 7", "Point 19", "", "Point 8", "", "Point 14", "Point 10",
-                                      "", "Point 8", "Point 20", "", "Point 9", "", "Point 15", "Point 14",
-                                      "", "Point 9", "Point 21", "", "Point 10", "", "Point 16", "Point 15",
-                                      "", "Point 10", "Point 22", "", "Point 12", "", "Point 17",
-                                      "Point 16", "", "Point 11", "Point 23", "", "Point 13", "",
-                                      "Point 18", "Point 17", "", "Point 12", "Point 24", "", "Point 14",
-                                      "", "Point 19", "Point 18", "", "Point 13", "Point 25", "",
-                                      "Point 15", "", "Point 20", "Point 19", "", "Point 14", "Point 26",
-                                      "", "Point 16", "", "Point 21", "Point 20", "", "Point 15",
-                                      "Point 27", "", "Point 17", "", "Point 22", "Point 21", "",
-                                      "Point 16", "Point 28", "", "Point 18", "", "Point 23", "Point 22",
-                                      "", "Point 17", "Point 29", "", "Point 19", "", "Point 24",
-                                      "Point 23", "", "Point 18", "Point 30", "", "Point 20", "",
-                                      "Point 25", "Point 24", "", "Point 19", "Point 31", "", "Point 21",
-                                      "", "Point 26", "Point 25", "", "Point 20", "Point 32", "",
-                                      "Point 22", "", "Point 27", "Point 26", "", "Point 21", "Point 33",
-                                      "", "Point 23", "", "Point 28", "Point 27", "", "Point 22",
-                                      "Point 34", "", "Point 24", "", "Point 29", "Point 28", "",
-                                      "Point 23", "Point 35", "", "Point 25", "", "Point 30", "Point 29",
-                                      "", "Point 24", "Point 36", "", "Point 26", "", "Point 31",
-                                      "Point 30", "", "Point 25", "Point 37", "", "Point 27", "",
-                                      "Point 32", "Point 31", "", "Point 26", "Point 38", "", "Point 28",
-                                      "", "Point 33", "Point 32", "", "Point 27", "Point 39", "",
-                                      "Point 29", "", "Point 34", "Point 33", "", "Point 28", "Point 40",
-                                      "", "Point 30", "", "Point 35", "Point 34", "", "Point 29",
-                                      "Point 47", "", "Point 31", "", "Point 36", "Point 35", "",
-                                      "Point 30", "Point 48", "", "Point 32", "", "Point 37", "Point 36",
-                                      "", "Point 31", "Point 49", "", "Point 33", "", "Point 38",
-                                      "Point 37", "", "Point 32", "Point 50", "", "Point 34", "",
-                                      "Point 39", "Point 38", "", "Point 33", "Point 51", "", "Point 35",
-                                      "", "Point 40", "Point 39", "", "Point 34", "Point 52", "",
-                                      "Point 36", "", "", "Point 40", "", "Point 35", "Point 53",
-                                      "", "Point 37", "", "", "", "", "Point 36", "Point 54", "",
-                                      "Point 38", "", "", "", "", "Point 37", "Point 55", "", "Point 39",
-                                      "", "", "", "", "Point 38", "", "", "Point 40", "", "", "",
-                                      "", "Point 39", "", "", "", "", "", "", "", "Point 40", "",
-                                      "", "", "", "", "", ""))
+                                 list("Point 1", "Point 7", "Point 23", "Point 36", "Point 2", "Point 4",
+                                      "Point 55", "Point 8", "Point 2", "Point 8", "Point 24", "Point 37",
+                                      "Point 3", "Point 5", "", "Point 9", "Point 3", "Point 9", "",
+                                      "Point 38", "Point 4", "Point 6", "", "Point 10", "Point 4",
+                                      "Point 10", "", "Point 39", "Point 5", "Point 7", "", "Point 11",
+                                      "Point 5", "Point 17", "", "Point 40", "Point 6", "Point 8",
+                                      "", "Point 12", "Point 6", "Point 18", "", "", "Point 7", "Point 9",
+                                      "", "Point 13", "Point 7", "Point 19", "", "", "Point 8", "Point 10",
+                                      "", "Point 14", "Point 8", "Point 20", "", "", "Point 9", "Point 14",
+                                      "", "Point 15", "Point 9", "Point 21", "", "", "Point 10", "Point 15",
+                                      "", "Point 16", "Point 10", "Point 22", "", "", "Point 12",
+                                      "Point 16", "", "Point 17", "Point 11", "Point 23", "", "",
+                                      "Point 13", "Point 17", "", "Point 18", "Point 12", "Point 24",
+                                      "", "", "Point 14", "Point 18", "", "Point 19", "Point 13",
+                                      "Point 25", "", "", "Point 15", "Point 19", "", "Point 20",
+                                      "Point 14", "Point 26", "", "", "Point 16", "Point 20", "",
+                                      "Point 21", "Point 15", "Point 27", "", "", "Point 17", "Point 21",
+                                      "", "Point 22", "Point 16", "Point 28", "", "", "Point 18",
+                                      "Point 22", "", "Point 23", "Point 17", "Point 29", "", "",
+                                      "Point 19", "Point 23", "", "Point 24", "Point 18", "Point 30",
+                                      "", "", "Point 20", "Point 24", "", "Point 25", "Point 19",
+                                      "Point 31", "", "", "Point 21", "Point 25", "", "Point 26",
+                                      "Point 20", "Point 32", "", "", "Point 22", "Point 26", "",
+                                      "Point 27", "Point 21", "Point 33", "", "", "Point 23", "Point 27",
+                                      "", "Point 28", "Point 22", "Point 34", "", "", "Point 24",
+                                      "Point 28", "", "Point 29", "Point 23", "Point 35", "", "",
+                                      "Point 25", "Point 29", "", "Point 30", "Point 24", "Point 36",
+                                      "", "", "Point 26", "Point 30", "", "Point 31", "Point 25",
+                                      "Point 37", "", "", "Point 27", "Point 31", "", "Point 32",
+                                      "Point 26", "Point 38", "", "", "Point 28", "Point 32", "",
+                                      "Point 33", "Point 27", "Point 39", "", "", "Point 29", "Point 33",
+                                      "", "Point 34", "Point 28", "Point 40", "", "", "Point 30",
+                                      "Point 34", "", "Point 35", "Point 29", "Point 47", "", "",
+                                      "Point 31", "Point 35", "", "Point 36", "Point 30", "Point 48",
+                                      "", "", "Point 32", "Point 36", "", "Point 37", "Point 31",
+                                      "Point 49", "", "", "Point 33", "Point 37", "", "Point 38",
+                                      "Point 32", "Point 50", "", "", "Point 34", "Point 38", "",
+                                      "Point 39", "Point 33", "Point 51", "", "", "Point 35", "Point 39",
+                                      "", "Point 40", "Point 34", "Point 52", "", "", "Point 36",
+                                      "Point 40", "", "", "Point 35", "Point 53", "", "", "Point 37",
+                                      "", "", "", "Point 36", "Point 54", "", "", "Point 38", "",
+                                      "", "", "Point 37", "Point 55", "", "", "Point 39", "", "",
+                                      "", "Point 38", "", "", "", "Point 40", "", "", "", "Point 39",
+                                      "", "", "", "", "", "", "", "Point 40", "", "", "", "", "",
+                                      "", ""))
 })
 
 ## Real data example 1 ####
@@ -1433,15 +1366,15 @@ options$rule2Value <- 9
 options$rule3 <- TRUE
 options$rule3Value <- 6
 options$rule4 <- TRUE
-options$rule4Value <- 2
+options$rule4Value <- 14
 options$rule5 <- TRUE
-options$rule5Value <- 15
+options$rule5Value <- 2
 options$rule6 <- TRUE
-options$rule6Value <- 8
+options$rule6Value <- 4
 options$rule7 <- TRUE
-options$rule7Value <- 4
+options$rule7Value <- 15
 options$rule8 <- TRUE
-options$rule8Value <- 14
+options$rule8Value <- 8
 results <- runAnalysis("variablesChartsSubgroups",
                        "datasets/controlChartRules/controlChartRulesRealDataExample1.csv",
                        options)
@@ -1462,5 +1395,71 @@ test_that("29.2 Test of all rules for xbar & r chart - Test results for range ch
 test_that("29.3 Test of all rules for xbar & r chart - Test results for x-bar chart table results match", {
   table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_xBarTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list("No test violations occurred."))
+                                 list("Point 10 (11:00)"))
 })
+
+# Recurring stage (A, B, A): test results use the label of the flagged subgroup (jasp-issues#4672) ####
+# A new stage starts at each change of the stage value, so the chart shows the rows in their order: A (R1-R3),
+# B (R4-R9), A (R10-R12). In stage B, R4 is above and R5, R7-R9 are below the limits.
+interleavedStagesDataset <- data.frame(
+  Stage = rep(c("A", "B", "A"), c(3, 6, 3)),
+  Label = paste0("R", 1:12),
+  M1    = c(10, 8, 10, 40, 10, 9, 10, 8, 10, 9, 10, 8),
+  M2    = c(11, 13, 11, 41, 11, 14, 11, 13, 11, 14, 11, 13)
+)
+options <- analysisOptions("variablesChartsSubgroups")
+options$dataFormat <- "wideFormat"
+options$measurementsWideFormat <- c("M1", "M2")
+options$stagesWideFormat <- "Stage"
+options$axisLabels <- "Label"
+options$chartType <- "xBarAndR"
+options$testSet <- "custom"
+options$rule1 <- TRUE
+options$rule2 <- FALSE
+options$rule3 <- FALSE
+options$rule4 <- FALSE
+options$rule5 <- FALSE
+options$rule6 <- FALSE
+options$rule7 <- FALSE
+options$rule8 <- FALSE
+results <- runAnalysis("variablesChartsSubgroups", interleavedStagesDataset, options)
+
+test_that("WF recurring stage - x-bar chart test results use the flagged subgroup's label", {
+  table <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_xBarTable"]][["data"]]
+  jaspTools::expect_equal_tables(table, list("B", "Point 4 (R4)", "", "Point 5 (R5)", "", "Point 7 (R7)", "",
+                                        "Point 8 (R8)", "", "Point 9 (R9)"))
+})
+
+### Rows without observations carry the previous limits, they do not get infinite limits (jasp-issues#4673) ####
+.emptyRowsData <- data.frame(First  = c(1.1, NA, 3.2, NA, 5.3, NA),
+                             Second = c(2.1, NA, 4.2, NA, 6.3, NA))
+
+# y values of the center line and the control limits, and the labels, of one chart of a drawn plot
+.emptyRowsChart <- function(results, subplot) {
+  plotName <- results[["results"]][["controlCharts"]][["collection"]][["controlCharts_plot"]][["data"]]
+  plotObj  <- results[["state"]][["figures"]][[plotName]][["obj"]]$subplots[[subplot]]
+  isStep   <- vapply(plotObj$layers, function(layer) inherits(layer$geom, "GeomStep"), logical(1))
+  list(lines  = lapply(which(isStep), function(i) ggplot2::layer_data(plotObj, i)[["y"]]),
+       labels = unlist(lapply(seq_along(plotObj$layers), function(i) as.character(ggplot2::layer_data(plotObj, i)[["label"]]))))
+}
+
+for (chartType in c("xBarAndR", "xBarAndS", "xBarAndSNoUnbiasing")) {
+  options <- analysisOptions("variablesChartsSubgroups")
+  options$dataFormat <- "wideFormat"
+  options$measurementsWideFormat <- list("First", "Second")
+  options$chartType <- sub("NoUnbiasing", "", chartType)
+  options$xBarAndSUnbiasingConstant <- chartType != "xBarAndSNoUnbiasing" # the s chart center is then a single value
+  results <- runAnalysis("variablesChartsSubgroups", .emptyRowsData, options)
+
+  test_that(sprintf("WF30 %s chart: rows without observations keep finite limits", chartType), {
+    xBar <- .emptyRowsChart(results, 1)
+    # the first five rows (and the closing point of the step line) all have the limits of the rows with observations;
+    # the empty last row is not a subgroup, as it comes after the last measurement and carries no label
+    expect_true(all(vapply(xBar$lines, function(y) length(y) == 6 && length(unique(y)) == 1 && is.finite(y[1]), logical(1))))
+    expect_true("CL = 3.7" %in% xBar$labels)
+    expect_true(any(startsWith(xBar$labels, "LCL = ")) && any(startsWith(xBar$labels, "UCL = ")))
+    secondChart <- .emptyRowsChart(results, 2)
+    expect_true(all(is.finite(unlist(secondChart$lines))))
+    expect_false(any(grepl("Inf|NaN|NA", c(xBar$labels, secondChart$labels))))
+  })
+}

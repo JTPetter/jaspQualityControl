@@ -1,5 +1,4 @@
 context("[Quality Control] Process Capability Study")
-.numDecimals <- 2
 
 # Long / Column format ####
 
@@ -38,7 +37,8 @@ test_that("LF1.1 (Normal) Basic tests of process capability plot with subgroup v
 test_that("LF1.2 (Normal) Basic tests of Process performance (total) table with subgroup variable and no stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.93, 0.83, 1.04, 1.08, 0.88, 0.77, 1, 1.27, 0.95, 0.88, 1.2, 2.65))
+                                 list(0.935, 0.829, 1.039, 1.077, 0.883, 0.767, 1, 1.271, 0.95, 0.883,
+                                      1.202, 2.65))
 })
 
 test_that("LF1.3 (Normal) Basic tests of Non-conformance statistics table with subgroup variable and no stages", {
@@ -51,7 +51,7 @@ test_that("LF1.3 (Normal) Basic tests of Non-conformance statistics table with s
 test_that("LF1.4 (Normal) Basic tests of Process capability (within) table with subgroup variable and no stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.13, 0.93, 0.8, 1.06, 1.34, 0.99, 0.93, 1.28, 2.79))
+                                 list(1.135, 0.93, 0.792, 1.069, 1.339, 0.978, 0.93, 1.288, 2.791))
 })
 
 test_that("LF1.5 (Normal) Basic tests of Process summary table with subgroup variable and no stages", {
@@ -75,7 +75,7 @@ test_that("LF1.7 (Normal) Basic tests of Probability plot against normal distrib
 test_that("LF1.8 (Normal) Basic tests of Summary of test against the normal distribution table with subgroup variable and no stages", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.43, 7.08, 100, 0.3, 1.85635681000733))
+                                 list(0.431, 7.08, 100, 0.301, 1.85635681000733))
 })
 
 test_that("LF1.9 (Normal) Basic tests of X-bar & R control chart with subgroup variable and no stages", {
@@ -114,28 +114,28 @@ test_that("LF2.1 (Normal) Basic tests of process capability plot with subgroup v
 test_that("LF2.2 (Normal) Basic tests of Process performance (total) table with subgroup variable and stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.89, 0.73, 1.05, 1, 0.82, 0.65, 1, 1.18, 0.81, 0.82, 1.19, "1 (BL)",
-                                      2.46, 0.97, "-", "-", 1.13, 0.92, 0.77, 1.08, 1.33, 0.95, 0.92,
-                                      1.29, 2, 2.77, 0.08, 0.1, 0.06, 0.13, 0.1, "-", "-", 0.15, "-",
-                                      0.1, "-", "Change (2 vs. BL)", 0.31))
+                                 list(0.89, 0.729, 1.046, 1.003, 0.822, 0.646, 0.998, 1.183, 0.814, 0.822,
+                                      1.186, "1 (BL)", 2.465, 0.969, 0.827, 1.107, 1.127, 0.924, 0.767,
+                                      1.081, 1.329, 0.954, 0.924, 1.295, 2, 2.772, 0.079, "-", "-", 0.124,
+                                      0.102, "-", "-", 0.146, "-", 0.102, "-", "Change (2 vs. BL)", 0.307))
 })
 
 test_that("LF2.3 (Normal) Basic tests of Non-conformance statistics table with subgroup variable and stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTablePerformance"]][["data"]]
   jaspTools::expect_equal_tables(table,
                                  list(192.5, 33.43, -159.07, 76.21, 14.21, -62, 0, 0, 0, "ppm &lt; LSL",
-                                      6851.85, 2782.57, -4069.28, 4276.16, 1804.5, -2471.66, 0, 16666.67,
-                                      16666.67, "ppm &gt; USL", 7044.35, 2816, -4228.35, 4352.37,
-                                      1818.71, -2533.66, 0, 16666.67, 16666.67, "ppm total"))
+                                      6851.85, 2782.57, -4069.28, 4276.16, 1804.504, -2471.66, 0,
+                                      16666.67, 16666.67, "ppm &gt; USL", 7044.35, 2816, -4228.35,
+                                      4352.37, 1818.71, -2533.66, 0, 16666.67, 16666.67, "ppm total"))
 })
 
 test_that("LF2.4 (Normal) Basic tests of Process capability (within) table with subgroup variable and stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.07, 0.88, 0.68, 1.08, 1.26, 0.85, 0.88, 1.29, "1 (BL)", 2.63,
-                                      1.18, 0.97, 0.79, 1.15, 1.4, 0.99, 0.97, 1.38, 2, 2.91, 0.11,
-                                      0.09, "-", "-", 0.14, "-", 0.09, "-", "Change (2 vs. BL)", 0.28
-                                 ))
+                                 list(1.069, 0.876, 0.668, 1.085, 1.262, 0.835, 0.876, 1.296, "1 (BL)",
+                                      2.629, 1.183, 0.97, 0.784, 1.156, 1.395, 0.971, 0.97, 1.388, 2, 2.91,
+                                      0.113, 0.094, "-", "-", 0.133, "-", 0.094, "-", "Change (2 vs. BL)",
+                                      0.281))
 })
 
 test_that("LF2.5 (Normal) Basic tests of Process summary table with subgroup variable and stages", {
@@ -162,9 +162,10 @@ test_that("LF2.7 (Normal) Basic tests of Probability plot against normal distrib
 test_that("LF2.8 (Normal) Basic tests of Summary of test against the normal distribution table with subgroup variable and stages", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.31, 7.0825, 40, 0.54, 1.9949792750032, "1 (BL)", 0.51, 7.07833333333333,
-                                      60, 0.19, 1.77526237417885, 2, "-", -0.00416666666666643, 20,
-                                      "-", -0.21971690082435, "Change (2 vs. BL)"))
+                                 list(0.308, 7.0825, 40, 0.545, 1.9949792750032, "1 (BL)", 0.505,
+                                      7.07833333333333, 60, 0.195, 1.77526237417885, 2, "-",
+                                      -0.00416666666666643, 20, "-", -0.21971690082435,
+                                      "Change (2 vs. BL)"))
 })
 
 test_that("LF2.9 (Normal) Basic tests of Summary of X-bar & R control chart with subgroup variable and stages", {
@@ -203,8 +204,8 @@ test_that("LF3.1 (Normal) Basic tests of process capability plot with manual sub
 test_that("LF3.2 (Normal) Basic tests of Process performance (total) table with manual subgroups and no stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.93, 0.83, 1.04, 1.08, 0.88, 0.77, 1, 1.27, 0.95, 0.88, 1.2
-                                 ))
+                                 list(0.935, 0.829, 1.039, 1.077, 0.883, 0.767, 1, 1.271, 0.95, 0.883,
+                                      1.202))
 })
 
 test_that("LF3.3 (Normal) Basic tests of Non-conformance statistics table with manual subgroups and no stages", {
@@ -217,7 +218,7 @@ test_that("LF3.3 (Normal) Basic tests of Non-conformance statistics table with m
 test_that("LF3.4 (Normal) Basic tests of Process capability (within) table with manual subgroups and no stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.13, 0.93, 0.8, 1.06, 1.34, 0.99, 0.93, 1.28))
+                                 list(1.135, 0.93, 0.792, 1.069, 1.339, 0.978, 0.93, 1.288))
 })
 
 test_that("LF3.5 (Normal) Basic tests of Process summary table with manual subgroups and no stages", {
@@ -241,7 +242,7 @@ test_that("LF3.7 (Normal) Basic tests of Probability plot against normal distrib
 test_that("LF3.8 (Normal) Basic tests of Summary of test against the normal distribution table with manual subgroups and no stages", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.43, 7.08, 100, 0.3, 1.85635681000733))
+                                 list(0.431, 7.08, 100, 0.301, 1.85635681000733))
 })
 
 test_that("LF3.9 (Normal) Basic tests of X-bar & R control chart with manual subgroups and no stages", {
@@ -279,27 +280,27 @@ test_that("LF4.1 (Normal) Basic tests of process capability plot with manual sub
 test_that("LF4.2 (Normal) Basic tests of Process performance (total) table with manual subgroups and stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.89, 0.73, 1.05, 1, 0.82, 0.65, 1, 1.18, 0.81, 0.82, 1.19, "1 (BL)",
-                                      0.97, "-", "-", 1.13, 0.92, 0.77, 1.08, 1.33, 0.95, 0.92, 1.29,
-                                      2, 0.08, 0.1, 0.06, 0.13, 0.1, "-", "-", 0.15, "-", 0.1, "-",
-                                      "Change (2 vs. BL)"))
+                                 list(0.89, 0.729, 1.046, 1.003, 0.822, 0.646, 0.998, 1.183, 0.814, 0.822,
+                                      1.186, "1 (BL)", 0.969, 0.827, 1.107, 1.127, 0.924, 0.767, 1.081,
+                                      1.329, 0.954, 0.924, 1.295, 2, 0.079, "-", "-", 0.124, 0.102, "-", "-",
+                                      0.146, "-", 0.102, "-", "Change (2 vs. BL)"))
 })
 
 test_that("LF4.3 (Normal) Basic tests of Non-conformance statistics table with manual subgroups and stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTablePerformance"]][["data"]]
   jaspTools::expect_equal_tables(table,
                                  list(192.5, 33.43, -159.07, 76.21, 14.21, -62, 0, 0, 0, "ppm &lt; LSL",
-                                      6851.85, 2782.57, -4069.28, 4276.16, 1804.5, -2471.66, 0, 16666.67,
-                                      16666.67, "ppm &gt; USL", 7044.35, 2816, -4228.35, 4352.37,
-                                      1818.71, -2533.66, 0, 16666.67, 16666.67, "ppm total"))
+                                      6851.85, 2782.57, -4069.28, 4276.16, 1804.504, -2471.66, 0,
+                                      16666.67, 16666.67, "ppm &gt; USL", 7044.35, 2816, -4228.35,
+                                      4352.37, 1818.71, -2533.66, 0, 16666.67, 16666.67, "ppm total"))
 })
 
 test_that("LF4.4 (Normal) Basic tests of Process capability (within) table with manual subgroups and stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.07, 0.88, 0.68, 1.08, 1.26, 0.85, 0.88, 1.29, "1 (BL)", 1.18,
-                                      0.97, 0.79, 1.15, 1.4, 0.99, 0.97, 1.38, 2, 0.11, 0.09, "-",
-                                      "-", 0.14, "-", 0.09, "-", "Change (2 vs. BL)"))
+                                 list(1.069, 0.876, 0.668, 1.085, 1.262, 0.835, 0.876, 1.296, "1 (BL)",
+                                      1.183, 0.97, 0.784, 1.156, 1.395, 0.971, 0.97, 1.388, 2, 0.113, 0.094,
+                                      "-", "-", 0.133, "-", 0.094, "-", "Change (2 vs. BL)"))
 })
 
 test_that("LF4.5 (Normal) Basic tests of Process summary table with manual subgroups and stages", {
@@ -326,9 +327,10 @@ test_that("LF4.7 (Normal) Basic tests of Probability plot against normal distrib
 test_that("LF4.8 (Normal) Basic tests of Summary of test against the normal distribution table with manual subgroups and stages", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.31, 7.0825, 40, 0.54, 1.9949792750032, "1 (BL)", 0.51, 7.07833333333333,
-                                      60, 0.19, 1.77526237417885, 2, "-", -0.00416666666666643, 20,
-                                      "-", -0.21971690082435, "Change (2 vs. BL)"))
+                                 list(0.308, 7.0825, 40, 0.545, 1.9949792750032, "1 (BL)", 0.505,
+                                      7.07833333333333, 60, 0.195, 1.77526237417885, 2, "-",
+                                      -0.00416666666666643, 20, "-", -0.21971690082435,
+                                      "Change (2 vs. BL)"))
 })
 
 test_that("LF4.9 (Normal) Basic tests of X-bar & R control chart with manual subgroups and stages", {
@@ -365,8 +367,8 @@ results <- runAnalysis("processCapabilityStudies",
 test_that("LF5.1 (Weibull) Basic tests of non-conformance statistics table with manual subgroups and stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_PerformanceNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0, 0, 0, 0, 0, 0, "ppm &lt; LSL", 3563.27, 2041.66, -1521.61,
-                                      0, 16666.67, 16666.67, "ppm &gt; USL", 3563.27, 2041.66, -1521.61,
+                                 list(0, 0, 0, 0, 0, 0, "ppm &lt; LSL", 3561.71, 2044.21, -1517.499,
+                                      0, 16666.67, 16666.67, "ppm &gt; USL", 3561.71, 2044.21, -1517.499,
                                       0, 16666.67, 16666.67, "Total ppm"))
 })
 
@@ -379,18 +381,18 @@ test_that("LF5.2 (Weibull) Basic tests of process capability plot with manual su
 test_that("LF5.3 (Weibull) Basic tests of process performance (total) table with manual subgroups and stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.1, 0.91, 1.27, 0.91, "1 (BL)", 1.13, 0.96, 1.29, 0.96, 2, 0.03,
-                                      0.05, 0.02, 0.05, "Change (2 vs. BL)"))
+                                 list(1.095, 0.91, 1.271, 0.91, "1 (BL)", 1.134, 0.963, 1.291, 0.963, 2,
+                                      0.038, 0.053, 0.019, 0.053, "Change (2 vs. BL)"))
 })
 
 test_that("LF5.4 (Weibull) Basic tests of process summary table with manual subgroups and stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_summaryTableNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(4.04074076167675, 0, 7.0825, 40, 1.9949792750032, "1 (BL)", 6,
+                                 list(4.04049730144013, 0, 7.0825, 40, 1.9949792750032, "1 (BL)", 6,
                                       7.82155648030048, 12, 4.18662734025142, 0, 7.07833333333333,
                                       60, 1.77526237417885, 2, 6, 7.76307853935701, 12, 0.146094153376669,
                                       "-", -0.00416666666666643, 20, -0.21971690082435, "Change (2 vs. BL)",
-                                      "-", -0.0589775986021728, "-"))
+                                      "-", -0.0584586031029692, "-"))
 })
 
 test_that("LF5.5 (Weibull) Basic tests of distribution histogram with manual subgroups and stages", {
@@ -408,10 +410,10 @@ test_that("LF5.6 (Weibull) Basic tests of probability plot against Weibull distr
 test_that("LF5.7 (Weibull) Basic tests of summary of test against the Weibull distribution table with manual subgroups and stages", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.32, 4.04074076167675, 40, 0.52, 7.82187513782923, "1 (BL)",
-                                      0.79, 4.18683491505342, 60, 0.04, 7.76289753922706, 2, "-",
-                                      0.146094153376669, 20, "-", -0.0589775986021728, "Change (2 vs. BL)"
-                                 ))
+                                 list(0.318, 4.04049730144013, 40, 0.567, 7.82187513782923, "1 (BL)",
+                                      0.792, 4.18683491505342, 60, 0.04, 7.76289753922706, 2, "-",
+                                      0.146094153376669, 20, "-", -0.0584586031029692,
+                                      "Change (2 vs. BL)"))
 })
 
 test_that("LF5.8 (Weibull) Basic tests of X-bar & R control chart with manual subgroups and stages", {
@@ -459,8 +461,8 @@ test_that("LF6.2 (Lognormal) Basic tests of Capability of the process plot with 
 test_that("LF6.3 (Lognormal) Basic tests of Process performance (total) table with manual subgroups and stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.85, 0.52, 1.68, 0.52, "1 (BL)", 1.04, 0.66, 1.87, 0.66, 2, 0.19,
-                                      0.14, 0.19, 0.14, "Change (2 vs. BL)"))
+                                 list(0.852, 0.519, 1.677, 0.519, "1 (BL)", 1.043, 0.655, 1.875, 0.655,
+                                      2, 0.191, 0.136, 0.198, 0.136, "Change (2 vs. BL)"))
 })
 
 test_that("LF6.4 (Lognormal) Basic tests of Process summary table with manual subgroups and stages", {
@@ -488,10 +490,10 @@ test_that("LF6.6 (Lognormal) Basic tests of Probability plot against lognormal d
 test_that("LF6.7 (Lognormal) Basic tests of Summary of test against the lognormal distribution table with manual subgroups and stages", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.4, 1.91547396579744, 40, 0.34, 0.302420475915792, "1 (BL)",
-                                      0.47, 1.92589790251696, 60, 0.25, 0.254122719576421, 2, "-",
-                                      0.0104239367195216, 20, "-", -0.0482977563393712, "Change (2 vs. BL)"
-                                 ))
+                                 list(0.402, 1.91547396579744, 40, 0.343, 0.302420475915792, "1 (BL)",
+                                      0.465, 1.92589790251696, 60, 0.245, 0.254122719576421, 2, "-",
+                                      0.0104239367195216, 20, "-", -0.0482977563393712,
+                                      "Change (2 vs. BL)"))
 })
 
 test_that("LF6.8 (Lognormal) Basic tests of X-bar & R control chart with manual subgroups and stages", {
@@ -525,8 +527,8 @@ results <- runAnalysis("processCapabilityStudies",
 test_that("LF7.1 (3-parameter-Weibull) Basic tests of non-conformance statistics table with manual subgroups and stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_PerformanceNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0, 0, 0, 0, 0, 0, "ppm &lt; LSL", 6970.32, 5985.64, -984.68, 0,
-                                      16666.67, 16666.67, "ppm &gt; USL", 6970.32, 5985.64, -984.68,
+                                 list(0, 0, 0, 0, 0, 0, "ppm &lt; LSL", 6971.5, 5985.64, -985.74, 0,
+                                      16666.67, 16666.67, "ppm &gt; USL", 6971.5, 5985.64, -985.74,
                                       0, 16666.67, 16666.67, "Total ppm"))
 })
 
@@ -539,8 +541,8 @@ test_that("LF7.2 (3-parameter-Weibull) Basic tests of Capability of the process 
 test_that("LF7.3 (3-parameter-Weibull) Basic tests of Process performance (total) table with manual subgroups and stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.14, 0.83, 1.55, 0.83, "1 (BL)", 1.25, 0.83, 1.96, 0.83, 2, 0.11,
-                                      0, 0.41, 0, "Change (2 vs. BL)"))
+                                 list(1.137, 0.827, 1.547, 0.827, "1 (BL)", 1.248, 0.834, 1.958, 0.834,
+                                      2, 0.111, 0.007, 0.411, 0.007, "Change (2 vs. BL)"))
 })
 
 test_that("LF7.4 (3-parameter-Weibull) Basic tests of Process summary table with manual subgroups and stages", {
@@ -593,9 +595,9 @@ results <- runAnalysis("processCapabilityStudies",
 test_that("LF8.1 (3-parameter-lognormal) Basic tests of non-conformance statistics table with manual subgroups and stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_PerformanceNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(71.05, 0, -71.05, 0, 0, 0, "ppm &lt; LSL", 7827.89, 8631.81, 803.93,
-                                      0, 16666.67, 16666.67, "ppm &gt; USL", 7898.93, 8631.81, 732.88,
-                                      0, 16666.67, 16666.67, "Total ppm"))
+                                 list(71.045, 0, -71.045, 0, 0, 0, "ppm &lt; LSL", 7827.89, 8631.81,
+                                      803.93, 0, 16666.67, 16666.67, "ppm &gt; USL", 7898.93, 8631.81,
+                                      732.88, 0, 16666.67, 16666.67, "Total ppm"))
 })
 
 test_that("LF8.2 (3-parameter-lognormal) Basic tests of Capability of the process plot with manual subgroups and stages", {
@@ -607,8 +609,8 @@ test_that("LF8.2 (3-parameter-lognormal) Basic tests of Capability of the proces
 test_that("LF8.3 (3-parameter-lognormal) Basic tests of Process performance (total) table with manual subgroups and stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.01, 0.8, 1.25, 0.8, "1 (BL)", 1.11, 0.75, 1.72, 0.75, 2, 0.1,
-                                      -0.05, 0.47, -0.05, "Change (2 vs. BL)"))
+                                 list(1.014, 0.798, 1.252, 0.798, "1 (BL)", 1.111, 0.749, 1.72, 0.749, 2,
+                                      0.097, -0.049, 0.468, -0.049, "Change (2 vs. BL)"))
 })
 
 test_that("LF8.4 (3-parameter-lognormal) Basic tests of Process summary table with manual subgroups and stages", {
@@ -667,27 +669,28 @@ test_that("LF9.1 (Normal) Missing value test of Capability of the process plot w
 test_that("LF9.2 (Normal) Missing value test of Process performance (total) table with single missing value in measurement", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.94, 0.76, 1.1, 1.04, 0.87, 0.68, 1.06, 1.21, 0.84, 0.87, 1.23,
-                                      "1 (BL)", 0.97, "-", "-", 1.13, 0.92, 0.77, 1.08, 1.33, 0.95,
-                                      0.92, 1.29, 2, 0.03, 0.07, 0.01, 0.09, 0.05, "-", "-", 0.12,
-                                      "-", 0.05, "-", "Change (2 vs. BL)"))
+                                 list(0.936, 0.764, 1.103, 1.041, 0.87, 0.684, 1.056, 1.212, 0.842, 0.87,
+                                      1.234, "1 (BL)", 0.969, 0.827, 1.107, 1.127, 0.924, 0.767, 1.081,
+                                      1.329, 0.954, 0.924, 1.295, 2, 0.033, "-", "-", 0.086, 0.054, "-", "-",
+                                      0.117, "-", 0.054, "-", "Change (2 vs. BL)"))
 })
 
 test_that("LF9.3 (Normal) Missing value test of Non-conformance statistics table with single missing value in measurement", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTablePerformance"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(138.78, 33.43, -105.35, 81.93, 14.21, -67.72, 0, 0, 0, "ppm &lt; LSL",
-                                      4521.39, 2782.57, -1738.82, 3400.68, 1804.5, -1596.18, 0, 16666.67,
-                                      16666.67, "ppm &gt; USL", 4660.17, 2816, -1844.17, 3482.61,
-                                      1818.71, -1663.9, 0, 16666.67, 16666.67, "ppm total"))
+                                 list(138.78, 33.43, -105.35, 81.93, 14.21, -67.72, 0, 0, 0,
+                                      "ppm &lt; LSL", 4521.39, 2782.57, -1738.82, 3400.68, 1804.504,
+                                      -1596.18, 0, 16666.67, 16666.67, "ppm &gt; USL", 4660.17, 2816,
+                                      -1844.17, 3482.61, 1818.71, -1663.9, 0, 16666.67, 16666.67,
+                                      "ppm total"))
 })
 
 test_that("LF9.4 (Normal) Missing value test of Process capability (within) table with single missing value in measurement", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.08, 0.9, 0.69, 1.11, 1.26, 0.85, 0.9, 1.3, "1 (BL)", 1.18, 0.97,
-                                      0.79, 1.15, 1.4, 0.99, 0.97, 1.38, 2, 0.1, 0.07, "-", "-", 0.14,
-                                      "-", 0.07, "-", "Change (2 vs. BL)"))
+                                 list(1.079, 0.902, 0.685, 1.119, 1.256, 0.839, 0.902, 1.312, "1 (BL)", 1.183,
+                                      0.97, 0.784, 1.156, 1.395, 0.971, 0.97, 1.388, 2, 0.103, 0.068, "-",
+                                      "-", 0.139, "-", 0.068, "-", "Change (2 vs. BL)"))
 })
 
 test_that("LF9.5 (Normal) Missing value test of Process summary table with single missing value in measurement", {
@@ -714,10 +717,10 @@ test_that("LF9.7 (Normal) Missing value test of Probability plot against normal 
 test_that("LF9.8 (Normal) Missing value test of Summary of test against the normal distribution table with single missing value in measurement", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.32, 6.98461538461538, 39, 0.52, 1.92128499509799, "1 (BL)",
-                                      0.51, 7.07833333333333, 60, 0.19, 1.77526237417885, 2, "-",
-                                      0.0937179487179485, 21, "-", -0.146022620919131, "Change (2 vs. BL)"
-                                 ))
+                                 list(0.322, 6.98461538461538, 39, 0.516, 1.92128499509799, "1 (BL)",
+                                      0.505, 7.07833333333333, 60, 0.195, 1.77526237417885, 2, "-",
+                                      0.0937179487179485, 21, "-", -0.146022620919131,
+                                      "Change (2 vs. BL)"))
 })
 
 test_that("LF9.9 (Normal) Missing value test of X-bar & R control chart with single missing value in measurement", {
@@ -751,26 +754,26 @@ test_that("LF10.1 (Normal) Missing value test of Process performance (total) tab
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
   testthat::skip_on_os("mac")
   jaspTools::expect_equal_tables(table,
-                                 list(0.41, "", "", "*", "<unicode>", "NaN", Inf, "*", "", "*", "",
-                                      "1 (BL)", "NaN", "-", "-", "*", "<unicode>", "NaN", "NaN", "*",
-                                      "", "*", "", 2, "NaN", "NaN", "NaN", "*", "NaN", "-", "-", "*",
-                                      "-", "*", "-", "Change (2 vs. BL)"))
+                                 list(0.408, "", "", "*", "<unicode>", "NaN", Inf, "*", "", "*", "",
+                                      "1 (BL)", "NaN", "NaN", "NaN", "*", "<unicode>", "NaN", "NaN", "*", "",
+                                      "*", "", 2, "NaN", "-", "-", "*", "NaN", "-", "-", "*", "-", "*", "-",
+                                      "Change (2 vs. BL)"))
 })
 
 test_that("LF10.2 (Normal) Missing value test of Non-conformance statistics table with all but one missing value in measurement", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTablePerformance"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list("*", "*", "*", 0, "*", "*", "*", "*", "*", "ppm &lt; LSL", "*",
-                                      "*", "*", 0, "*", "*", "*", "*", "*", "ppm &gt; USL", "*", "*",
-                                      "*", 0, "*", "*", "*", "*", "*", "ppm total"))
+                                 list("*", "*", "*", 0, "*", "*", 0, "*", "*", "ppm &lt; LSL", "*",
+                                      "*", "*", 0, "*", "*", 0, "*", "*", "ppm &gt; USL", "*", "*",
+                                      "*", 0, "*", "*", 0, "*", "*", "ppm total"))
 })
 
 test_that("LF10.3 (Normal) Missing value test of Process capability (within) with all but one missing value in measurement", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list("<unicode>", "<unicode>", "NaN", "NaN", "<unicode>", "NaN", "<unicode>",
-                                      "NaN", "1 (BL)", "<unicode>", "<unicode>", "NaN", "NaN", "NaN",
-                                      "NaN", "NaN", "NaN", 2, "NaN", "NaN", "-", "-", "NaN", "-",
+                                 list("<unicode>", "<unicode>", "", "", "<unicode>", "", "<unicode>",
+                                      "", "1 (BL)", "<unicode>", "<unicode>", "", "", "NaN",
+                                      "", "NaN", "", 2, "NaN", "NaN", "-", "-", "NaN", "-",
                                       "NaN", "-", "Change (2 vs. BL)"))
 })
 
@@ -804,47 +807,11 @@ options$upperSpecificationLimit <- TRUE
 options$lowerSpecificationLimitValue <- 0
 options$targetValue <- 6
 options$upperSpecificationLimitValue <- 12
-set.seed(1)
-results <- runAnalysis("processCapabilityStudies",
-                       "datasets/processCapabilityStudy/processCapabilityAnalysisLongFormatDebug.csv", options)
-
-test_that("LF11.1 (Normal) Missing value test of Process performance (total) table with all missing values in measurement", {
-  table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("*", "NaN", "NaN", "*", "<unicode>", "NaN", "NaN", "*", "", "*",
-                                      "", "1 (BL)", "*", "-", "-", "*", "<unicode>", "NaN", "NaN",
-                                      "*", "", "*", "", 2, "*", "NaN", "NaN", "*", "NaN", "-", "-",
-                                      "*", "-", "*", "-", "Change (2 vs. BL)"))
-})
-
-test_that("LF11.2 (Normal) Missing value test of Non-conformance statistics table with all missing values in measurement", {
-  table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTablePerformance"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("*", "*", "*", "*", "*", "*", "*", "*", "*", "ppm &lt; LSL", "*",
-                                      "*", "*", "*", "*", "*", "*", "*", "*", "ppm &gt; USL", "*",
-                                      "*", "*", "*", "*", "*", "*", "*", "*", "ppm total"))
-})
-
-test_that("LF11.3 (Normal) Missing value test of Process capability (within) table with all missing values in measurement", {
-  table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("<unicode>", "<unicode>", "NaN", "NaN", "*", "NaN", "*", "NaN",
-                                      "1 (BL)", "<unicode>", "<unicode>", "NaN", "NaN", "*", "NaN",
-                                      "*", "NaN", 2, "NaN", "NaN", "-", "-", "*", "-", "*", "-", "Change (2 vs. BL)"
-                                 ))
-})
-
-test_that("LF11.4 (Normal) Missing value test of Process summary table with all missing values in measurement", {
-  table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_processSummaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0, "NaN", 0, "", 0, "1 (BL)", 6, 12, 0, "NaN", 0, "", 0, 2, 6,
-                                      12, "-", "NaN", 0, "", 0, "Change (2 vs. BL)", "-", "-"))
-})
-
-test_that("LF11.5 (Normal) Missing value test of X-bar & R control chart with all missing values in measurement", {
-  plotName <- results[["results"]][["xBar"]][["collection"]][["xBar_plot"]][["data"]]
-  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
-  jaspTools::expect_equal_plots(testPlot, "x-bar-r-control-chart11")
+test_that("LF11 (Normal) A measurement with all values missing is rejected, like in JASP", {
+  # The measurement list only takes scale variables with at least one numeric value
+  expect_error(runAnalysis("processCapabilityStudies",
+                           "datasets/processCapabilityStudy/processCapabilityAnalysisLongFormatDebug.csv", options),
+               "Minimum number of numeric values is 1")
 })
 
 ### Missing values in stages ####
@@ -877,45 +844,46 @@ test_that("LF12.1 (Normal) Missing value test of Capability of the process plot 
 test_that("LF12.2 (Normal) Missing value test of Process performance (total) table with missing values in stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.73, 0.54, 0.92, 0.8, 0.64, 0.43, 0.85, 0.97, 0.59, 0.64, 1.01,
-                                      "1 (BL)", 0.95, "-", "-", 1.09, 0.9, 0.68, 1.11, 1.28, 0.85,
-                                      0.9, 1.32, 2, 0.22, 0.22, 0.23, 0.29, 0.26, "-", "-", 0.31,
-                                      "-", 0.26, "-", "Change (2 vs. BL)", 1.01, "-", "-", 1.15, 0.96,
-                                      0.75, 1.18, 1.34, 0.92, 0.96, 1.37, 3, 0.28, 0.28, 0.28, 0.35,
-                                      0.32, "-", "-", 0.37, "-", 0.32, "-", "Change (3 vs. BL)"))
+                                 list(0.707, 0.516, 0.891, 0.783, 0.606, 0.392, 0.821, 0.96, 0.559,
+                                      0.606, 0.998, "1 (BL)", 1.133, 0.886, 1.372, 1.247, 1.081, 0.818,
+                                      1.345, 1.412, 0.964, 1.081, 1.52, 2, 0.426, "-", "-", 0.464,
+                                      0.475, "-", "-", 0.452, "-", 0.475, "-", "Change (2 vs. BL)",
+                                      0.917, 0.751, 1.079, 1.06, 0.86, 0.675, 1.044, 1.261, 0.858,
+                                      0.86, 1.257, 3, 0.21, "-", "-", 0.277, 0.253, "-", "-", 0.301,
+                                      "-", 0.253, "-", "Change (3 vs. BL)"))
 })
 
 test_that("LF12.3 (Normal) Missing value test of Non-conformance statistics table with missing values in stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTablePerformance"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1768.49, 61.64, 30.29, -1706.85, -1738.21, 1749.67, 55.8, 29.82,
-                                      -1693.87, -1719.85, 0, 0, 0, 0, 0, "ppm &lt; LSL", 28003.94,
-                                      3609.52, 1943.35, -24394.42, -26060.59, 27863.78, 3429.3, 1927.26,
-                                      -24434.47, -25936.52, 0, 0, 28571.43, 0, 28571.43, "ppm &gt; USL",
-                                      29772.43, 3671.16, 1973.64, -26101.27, -27798.8, 29613.45, 3485.1,
-                                      1957.08, -26128.35, -27656.36, 0, 0, 28571.43, 0, 28571.43,
-                                      "ppm total"))
+                                 list(1987.868, 11.323, 77.475, -1976.545, -1910.394, 2124.837, 2.776,
+                                      36.187, -2122.061, -2088.651, 0, 0, 0, 0, 0, "ppm &lt; LSL",
+                                      34490.799, 589.241, 4959.521, -33901.558, -29531.279, 35518.963,
+                                      252.518, 3415.452, -35266.445, -32103.511, 0, 0, 25641.026,
+                                      0, 25641.026, "ppm &gt; USL", 36478.668, 600.564, 5036.995,
+                                      -35878.103, -31441.672, 37643.8, 255.294, 3451.639, -37388.506,
+                                      -34192.162, 0, 0, 25641.026, 0, 25641.026, "ppm total"))
 })
 
 test_that("LF12.4 (Normal) Missing value test of Process capability (within) table with missing values in stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.81, 0.64, 0.4, 0.87, 0.97, 0.55, 0.64, 1.05, "1 (BL)", 1.09,
-                                      0.9, 0.66, 1.14, 1.29, 0.82, 0.9, 1.36, 2, 0.28, 0.26, "-",
-                                      "-", 0.32, "-", 0.26, "-", "Change (2 vs. BL)", 1.15, 0.96,
-                                      0.73, 1.2, 1.34, 0.89, 0.96, 1.4, 3, 0.34, 0.32, "-", "-", 0.37,
-                                      "-", 0.32, "-", "Change (3 vs. BL)"))
+                                 list(0.777, 0.602, 0.366, 0.837, 0.953, 0.519, 0.602, 1.023, "1 (BL)",
+                                      1.337, 1.159, 0.832, 1.486, 1.514, 0.975, 1.159, 1.685, 2, 0.559,
+                                      0.558, "-", "-", 0.561, "-", 0.558, "-", "Change (2 vs. BL)",
+                                      1.112, 0.902, 0.682, 1.122, 1.323, 0.86, 0.902, 1.356, 3, 0.335,
+                                      0.3, "-", "-", 0.37, "-", 0.3, "-", "Change (3 vs. BL)"))
 })
 
 test_that("LF12.5 (Normal) Missing value test of Process summary table with missing values in stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_processSummaryTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0, 7.25, 20, 2.48564298575471, 2.48280309544282, "1 (BL)", 6,
-                                      12, 0, 7.06, 30, 1.83877770496487, 1.82717110920034, 2, 6, 12,
-                                      "-", -0.19, 10, -0.646865280789841, -0.655631986242477, "Change (2 vs. BL)",
-                                      "-", "-", 0, 6.97714285714286, 35, 1.73968991731382, 1.73811571060066,
-                                      3, 6, 12, "-", -0.272857142857143, 15, -0.745953068440889, -0.744687384842157,
-                                      "Change (3 vs. BL)", "-", "-"))
+                                 list(0, 7.35555555555556, 18, 2.55394095058695, 2.57276454409441, "1 (BL)",
+                                      6, 12, 0, 6.79642857142857, 28, 1.60404168756605, 1.49610834301589,
+                                      2, 6, 12, "-", -0.559126984126984, 10, -0.949899263020901, -1.07665620107852,
+                                      "Change (2 vs. BL)", "-", "-", 0, 7.13589743589744, 39, 1.88630621774369,
+                                      1.79820452795275, 3, 6, 12, "-", -0.21965811965812, 21, -0.667634732843256,
+                                      -0.77456001614166, "Change (3 vs. BL)", "-", "-"))
 })
 
 test_that("LF12.6 (Normal) Missing value test of distribution histogram with missing values in stages", {
@@ -933,11 +901,11 @@ test_that("LF12.7 (Normal) Missing value test of Probability plot against normal
 test_that("LF12.8 (Normal) Missing value test of Summary of test against the normal distribution table with missing values in stages", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.51, 7.25, 20, 0.17, 2.48564298575471, "1 (BL)", 0.32, 7.06,
-                                      30, 0.52, 1.83877770496487, 2, "-", -0.19, 10, "-", -0.646865280789841,
-                                      "Change (2 vs. BL)", 0.56, 6.97714285714286, 35, 0.14, 1.73968991731382,
-                                      3, "-", -0.272857142857143, 15, "-", -0.745953068440889, "Change (3 vs. BL)"
-                                 ))
+                                 list(0.564, 7.35555555555556, 18, 0.123, 2.55394095058695, "1 (BL)",
+                                      0.17, 6.79642857142857, 28, 0.925, 1.60404168756605, 2, "-",
+                                      -0.559126984126984, 10, "-", -0.949899263020901, "Change (2 vs. BL)",
+                                      0.747, 7.13589743589744, 39, 0.047, 1.88630621774369, 3, "-",
+                                      -0.21965811965812, 21, "-", -0.667634732843256, "Change (3 vs. BL)"))
 })
 
 test_that("LF12.9 (Normal) Missing value test of X-bar & R control chart with missing values in stages", {
@@ -975,10 +943,10 @@ test_that("LF13.1 (Normal) Missing value test of Capability of the process plot 
 test_that("LF13.2 (Normal) Missing value test of Process performance (total) table with missing values in subgroups variable", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.87, 0.7, 1.03, 1, 0.8, 0.61, 0.99, 1.2, 0.79, 0.8, 1.2, "1 (BL)",
-                                      0.93, "-", "-", 1.08, 0.87, 0.71, 1.04, 1.28, 0.9, 0.87, 1.25,
-                                      2, 0.06, 0.08, 0.04, 0.08, 0.07, "-", "-", 0.08, "-", 0.07,
-                                      "-", "Change (2 vs. BL)"))
+                                 list(0.869, 0.7, 1.033, 1, 0.802, 0.614, 0.989, 1.198, 0.795, 0.802, 1.198,
+                                      "1 (BL)", 0.927, 0.78, 1.07, 1.076, 0.874, 0.711, 1.037, 1.279, 0.898,
+                                      0.874, 1.251, 2, 0.058, "-", "-", 0.077, 0.072, "-", "-", 0.082, "-",
+                                      0.072, "-", "Change (2 vs. BL)"))
 })
 
 test_that("LF13.3 (Normal) Missing value test of Non-conformance statistics table with missing values in subgroups variable", {
@@ -993,9 +961,9 @@ test_that("LF13.3 (Normal) Missing value test of Non-conformance statistics tabl
 test_that("LF13.4 (Normal) Missing value test of Process capability (within) table with missing values in subgroups variable", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.06, 0.85, 0.63, 1.06, 1.27, 0.81, 0.85, 1.29, "1 (BL)", 1.1,
-                                      0.89, 0.71, 1.07, 1.31, 0.9, 0.89, 1.29, 2, 0.04, 0.04, "-",
-                                      "-", 0.04, "-", 0.04, "-", "Change (2 vs. BL)"))
+                                 list(1.057, 0.848, 0.623, 1.072, 1.267, 0.8, 0.848, 1.305, "1 (BL)", 1.1,
+                                      0.893, 0.701, 1.084, 1.307, 0.881, 0.893, 1.311, 2, 0.042, 0.045, "-",
+                                      "-", 0.04, "-", 0.045, "-", "Change (2 vs. BL)"))
 })
 
 test_that("LF13.5 (Normal) Missing value test of Process summary table with missing values in subgroups variable", {
@@ -1022,9 +990,10 @@ test_that("LF13.7 (Normal) Missing value test of Probability plot against normal
 test_that("LF13.8 (Normal) Missing value test of Summary of test against the normal distribution table with missing values in subgroups variable", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.2, 7.18823529411765, 34, 0.88, 2.00072179488673, "1 (BL)", 0.54,
-                                      7.12941176470588, 51, 0.16, 1.85787987960977, 2, "-", -0.0588235294117645,
-                                      17, "-", -0.142841915276952, "Change (2 vs. BL)"))
+                                 list(0.199, 7.18823529411765, 34, 0.877, 2.00072179488673, "1 (BL)",
+                                      0.536, 7.12941176470588, 51, 0.162, 1.85787987960977, 2, "-",
+                                      -0.0588235294117645, 17, "-", -0.142841915276952,
+                                      "Change (2 vs. BL)"))
 })
 
 test_that("LF13.9 (Normal) Missing value test of X-bar & R control chart with missing values in subgroups variable", {
@@ -1063,8 +1032,8 @@ test_that("LF14.1 (Normal) Option test of Capability of the process plot with ch
 test_that("LF14.2 (Normal) Option test of Process performance (total) table with changed manual subgroup size", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.93, 0.83, 1.04, 1.08, 0.88, 0.77, 1, 1.27, 0.95, 0.88, 1.2
-                                 ))
+                                 list(0.935, 0.829, 1.039, 1.077, 0.883, 0.767, 1, 1.271, 0.95, 0.883,
+                                      1.202))
 })
 
 test_that("LF14.3 (Normal) Option test of Non-conformance statistics table with changed manual subgroup size", {
@@ -1077,7 +1046,7 @@ test_that("LF14.3 (Normal) Option test of Non-conformance statistics table with 
 test_that("LF14.4 (Normal) Option test of Process capability (within) table with changed manual subgroup size", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.07, 0.88, 0.75, 1, 1.26, 0.93, 0.88, 1.21))
+                                 list(1.071, 0.878, 0.749, 1.007, 1.263, 0.927, 0.878, 1.211))
 })
 
 test_that("LF14.5 (Normal) Option test of Process summary table with changed manual subgroup size", {
@@ -1101,7 +1070,7 @@ test_that("LF14.7 (Normal) Option test of Probability plot against normal distri
 test_that("LF14.8 (Normal) Option test of Summary of test against the normal distribution table with changed manual subgroup size", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.43, 7.08, 100, 0.3, 1.85635681000733))
+                                 list(0.431, 7.08, 100, 0.301, 1.85635681000733))
 })
 
 test_that("LF14.9 (Normal) Option test of X-bar & R control chart with changed manual subgroup size", {
@@ -1170,8 +1139,8 @@ test_that("LF16.1 (Normal) Option test of Capability of the process plot with s-
 test_that("LF16.2 (Normal) Option test of Process performance (total) table with s-bar calculation method", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.93, 0.83, 1.04, 1.08, 0.88, 0.77, 1, 1.27, 0.95, 0.88, 1.2
-                                 ))
+                                 list(0.935, 0.829, 1.039, 1.077, 0.883, 0.767, 1, 1.271, 0.95, 0.883,
+                                      1.202))
 })
 
 test_that("LF16.3 (Normal) Option test of Non-conformance statistics table with s-bar calculation method", {
@@ -1184,7 +1153,7 @@ test_that("LF16.3 (Normal) Option test of Non-conformance statistics table with 
 test_that("LF16.4 (Normal) Option test of Process capability (within) table with s-bar calculation method", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.08, 0.89, 0.76, 1.01, 1.28, 0.94, 0.89, 1.22))
+                                 list(1.082, 0.887, 0.757, 1.017, 1.276, 0.936, 0.887, 1.224))
 })
 
 test_that("LF16.5 (Normal) Option test of Process summary table with s-bar calculation method", {
@@ -1208,7 +1177,7 @@ test_that("LF16.7 (Normal) Option test of Probability plot against normal distri
 test_that("LF16.8 (Normal) Option test of Summary of test against the normal distribution table with s-bar calculation method", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.43, 7.08, 100, 0.3, 1.85635681000733))
+                                 list(0.431, 7.08, 100, 0.301, 1.85635681000733))
 })
 
 test_that("LF16.9 (Normal) Option test of X-bar & s control chart with s-bar calculation method", {
@@ -1248,8 +1217,8 @@ test_that("LF17.1 (Normal) Option test of Capability of the process plot with x-
 test_that("LF17.2 (Normal) Option test of Process performance (total) table with x-mR calculation method", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.93, 0.83, 1.04, 1.08, 0.88, 0.77, 1, 1.27, 0.95, 0.88, 1.2
-                                 ))
+                                 list(0.935, 0.829, 1.039, 1.077, 0.883, 0.767, 1, 1.271, 0.95, 0.883,
+                                      1.202))
 })
 
 test_that("LF17.3 (Normal) Option test of Non-conformance statistics table with x-mR calculation method", {
@@ -1262,7 +1231,7 @@ test_that("LF17.3 (Normal) Option test of Non-conformance statistics table with 
 test_that("LF17.4 (Normal) Option test of Process capability (within) table with x-mR calculation method", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.07, 0.88, 0.76, 1, 1.27, 0.94, 0.88, 1.2))
+                                 list(1.073, 0.88, 0.763, 0.997, 1.266, 0.947, 0.88, 1.197))
 })
 
 test_that("LF17.5 (Normal) Option test of Process summary table with x-mR calculation method", {
@@ -1286,7 +1255,7 @@ test_that("LF17.7 (Normal) Option test of Probability plot against normal distri
 test_that("LF17.8 (Normal) Option test of Summary of test against the normal distribution table with x-mR calculation method", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.43, 7.08, 100, 0.3, 1.85635681000733))
+                                 list(0.431, 7.08, 100, 0.301, 1.85635681000733))
 })
 
 test_that("LF17.9 (Normal) Option test of X-mR control chart with x-mR calculation method", {
@@ -1377,7 +1346,7 @@ test_that("LF18.7 (Normal) Option test of Probability plot against normal distri
 test_that("LF18.8 (Normal) Option test of Summary of test against the normal distribution table with boundaries", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.43, 7.08, 100, 0.3, 1.85635681000733))
+                                 list(0.431, 7.08, 100, 0.301, 1.85635681000733))
 })
 
 test_that("LF18.9 (Normal) Option test of X-bar & R control chart with boundaries", {
@@ -1420,8 +1389,8 @@ test_that("LF19.1 (Normal) Option test of Capability of the process plot with s-
 test_that("LF19.2 (Normal) Option test of Process performance (total) table with s-bar calculation method without unbiasing constant", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.93, 0.83, 1.04, 1.08, 0.88, 0.77, 1, 1.27, 0.95, 0.88, 1.2
-                                 ))
+                                 list(0.935, 0.829, 1.039, 1.077, 0.883, 0.767, 1, 1.271, 0.95, 0.883,
+                                      1.202))
 })
 
 test_that("LF19.3 (Normal) Option test of Non-conformance statistics table with s-bar calculation method without unbiasing constant", {
@@ -1434,7 +1403,7 @@ test_that("LF19.3 (Normal) Option test of Non-conformance statistics table with 
 test_that("LF19.4 (Normal) Option test of Process capability (within) table with s-bar calculation method without unbiasing constant", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.15, 0.94, 0.81, 1.07, 1.36, 1, 0.94, 1.29))
+                                 list(1.151, 0.944, 0.806, 1.081, 1.358, 0.996, 0.944, 1.303))
 })
 
 test_that("LF19.5 (Normal) Option test of Process summary table with s-bar calculation method without unbiasing constant", {
@@ -1458,7 +1427,7 @@ test_that("LF19.7 (Normal) Option test of Probability plot against normal distri
 test_that("LF19.8 (Normal) Option test of Summary of test against the normal distribution table with s-bar calculation method without unbiasing constant", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.43, 7.08, 100, 0.3, 1.85635681000733))
+                                 list(0.431, 7.08, 100, 0.301, 1.85635681000733))
 })
 
 test_that("LF19.9 (Normal) Option test of X-bar & s control chart with s-bar calculation method without unbiasing constant", {
@@ -1498,18 +1467,18 @@ test_that("LF20.1 (Normal) Edge case test of Capability of the process plot with
 test_that("LF20.2 (Normal) Edge case test of Process performance (total) table with multiple stages assigned per subgroup", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.73, 0.54, 0.91, 0.82, 0.64, 0.43, 0.84, 1.01, 0.6, 0.64, 1.04,
-                                      "1 (BL)", 1.16, "-", "-", 1.3, 1.12, 0.88, 1.36, 1.49, 1.04,
-                                      1.12, 1.56, 2, 0.43, 0.39, 0.46, 0.48, 0.48, "-", "-", 0.48,
-                                      "-", 0.48, "-", "Change (2 vs. BL)", 0.94, "-", "-", 1.1, 0.89,
-                                      0.72, 1.07, 1.31, 0.9, 0.89, 1.29, 3, 0.21, 0.24, 0.18, 0.28,
-                                      0.25, "-", "-", 0.3, "-", 0.25, "-", "Change (3 vs. BL)"))
+                                 list(0.731, 0.544, 0.91, 0.825, 0.635, 0.426, 0.844, 1.015, 0.602, 0.635,
+                                      1.039, "1 (BL)", 1.158, 0.934, 1.375, 1.304, 1.122, 0.88, 1.364, 1.486,
+                                      1.041, 1.122, 1.559, 2, 0.427, "-", "-", 0.479, 0.487, "-", "-", 0.472,
+                                      "-", 0.487, "-", "Change (2 vs. BL)", 0.94, 0.782, 1.095, 1.1, 0.892,
+                                      0.715, 1.068, 1.308, 0.905, 0.892, 1.29, 3, 0.21, "-", "-", 0.275,
+                                      0.257, "-", "-", 0.294, "-", 0.257, "-", "Change (3 vs. BL)"))
 })
 
 test_that("LF20.3 (Normal) Edge case test of Non-conformance statistics table with multiple stages assigned per subgroup", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTablePerformance"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1168.95, 4.13, 43.51, -1164.82, -1125.43, 1356.97, 0.65, 17.53,
+                                 list(1168.95, 4.13, 43.515, -1164.82, -1125.43, 1356.97, 0.649, 17.53,
                                       -1356.33, -1339.44, 0, 0, 0, 0, 0, "ppm &lt; LSL", 28368.98,
                                       380.54, 3734.44, -27988.44, -24634.54, 30255.52, 128.66, 2394.91,
                                       -30126.85, -27860.6, 0, 0, 22222.22, 0, 22222.22, "ppm &gt; USL",
@@ -1521,11 +1490,11 @@ test_that("LF20.3 (Normal) Edge case test of Non-conformance statistics table wi
 test_that("LF20.4 (Normal) Edge case test of Process capability (within) table with multiple stages assigned per subgroup", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.81, 0.63, 0.39, 0.86, 1, 0.55, 0.63, 1.06, "1 (BL)", 1.42, 1.22,
-                                      0.93, 1.51, 1.61, 1.1, 1.22, 1.73, 2, 0.61, 0.59, "-", "-",
-                                      0.61, "-", 0.59, "-", "Change (2 vs. BL)", 1.16, 0.94, 0.74,
-                                      1.14, 1.38, 0.93, 0.94, 1.38, 3, 0.35, 0.31, "-", "-", 0.38,
-                                      "-", 0.31, "-", "Change (3 vs. BL)"))
+                                 list(0.813, 0.626, 0.398, 0.853, 0.999, 0.56, 0.626, 1.054, "1 (BL)",
+                                      1.416, 1.218, 0.921, 1.515, 1.613, 1.084, 1.218, 1.736, 2, 0.603, 0.593,
+                                      "-", "-", 0.614, "-", 0.593, "-", "Change (2 vs. BL)", 1.16, 0.94,
+                                      0.731, 1.149, 1.379, 0.92, 0.94, 1.392, 3, 0.347, 0.315, "-", "-", 0.38,
+                                      "-", 0.315, "-", "Change (3 vs. BL)"))
 })
 
 test_that("LF20.5 (Normal) Edge case test of Process summary table with multiple stages assigned per subgroup", {
@@ -1554,11 +1523,12 @@ test_that("LF20.7 (Normal) Edge case test of Probability plot against normal dis
 test_that("LF20.8 (Normal) Edge case test of Summary of test against the normal distribution table with multiple stages assigned per subgroup", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.41, 7.38, 20, 0.31, 2.42478430945279, "1 (BL)", 0.21, 6.83714285714286,
-                                      35, 0.86, 1.53356288623924, 2, "-", -0.542857142857143, 15,
-                                      "-", -0.891221423213548, "Change (2 vs. BL)", 0.61, 7.13555555555556,
-                                      45, 0.11, 1.81836034477062, 3, "-", -0.244444444444444, 25,
-                                      "-", -0.606423964682161, "Change (3 vs. BL)"))
+                                 list(0.411, 7.38, 20, 0.31, 2.42478430945279, "1 (BL)", 0.207,
+                                      6.83714285714286, 35, 0.858, 1.53356288623924, 2, "-",
+                                      -0.542857142857143, 15, "-", -0.891221423213548,
+                                      "Change (2 vs. BL)", 0.605, 7.13555555555556, 45, 0.109,
+                                      1.81836034477062, 3, "-", -0.244444444444444, 25, "-",
+                                      -0.606423964682161, "Change (3 vs. BL)"))
 })
 
 test_that("LF20.9 (Normal) Edge case test of X-bar & R control chart with multiple stages assigned per subgroup", {
@@ -1748,8 +1718,8 @@ test_that("LF25.1 Normal distribution with one historical param. - Capability of
 test_that("LF25.2 Normal distribution with one historical param. - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.93, 0.83, 1.04, 1.08, 1.08, 0.94, 1.21, 1.08, 0.95, 1.08, 1.2
-                                 ))
+                                 list(0.935, 0.825, 1.042, 1.077, 1.077, 0.94, 1.215, 1.077, 0.95, 1.077,
+                                      1.202))
 })
 
 test_that("LF25.3 Normal distribution with one historical param. - Non-conformance statistics table results match", {
@@ -1762,7 +1732,7 @@ test_that("LF25.3 Normal distribution with one historical param. - Non-conforman
 test_that("LF25.4 Normal distribution with one historical param. - Process capability (within) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.08, 1.08, 0.94, 1.23, 1.08, 0.94, 1.08, 1.22))
+                                 list(1.082, 1.082, 0.927, 1.236, 1.082, 0.936, 1.082, 1.224))
 })
 
 test_that("LF25.5 Normal distribution with one historical param. - Process summary table results match", {
@@ -1804,8 +1774,8 @@ test_that("LF26.1 Normal distribution with all historical param. - Capability of
 test_that("LF26.2 Normal distribution with all historical param. - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.93, 0.83, 1.04, 1.08, 1.08, 0.94, 1.21, 1.08, 0.95, 1.08, 1.2
-                                 ))
+                                 list(0.935, 0.825, 1.042, 1.077, 1.077, 0.94, 1.215, 1.077, 0.95, 1.077,
+                                      1.202))
 })
 
 test_that("LF26.3 Normal distribution with all historical param. - Non-conformance statistics table results match", {
@@ -1818,7 +1788,7 @@ test_that("LF26.3 Normal distribution with all historical param. - Non-conforman
 test_that("LF26.4 Normal distribution with all historical param. - Process capability (within) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.67, 0.67, 0.57, 0.77, 0.67, 0.58, 0.67, 0.75))
+                                 list(0.667, 0.667, "*", "*", 0.667, "*", 0.667, "*"))
 })
 
 test_that("LF26.5 Normal distribution with all historical param. - Process summary table results match", {
@@ -1860,8 +1830,8 @@ test_that("LF27.1 Normal distribution with mismatching historical dist. - Capabi
 test_that("LF27.2 Normal distribution with mismatching historical dist. - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.93, 0.93, 0.94, 1.08, -5.03, -5.62, -4.44, 7.18, 0.95, -5.03,
-                                      1.2))
+                                 list(0.935, 0.926, 0.943, 1.077, -5.028, -5.618, -4.437, 7.183, 0.95,
+                                      -5.028, 1.202))
 })
 
 test_that("LF27.3 Normal distribution with mismatching historical dist. - Non-conformance statistics table results match", {
@@ -1874,7 +1844,7 @@ test_that("LF27.3 Normal distribution with mismatching historical dist. - Non-co
 test_that("LF27.4 Normal distribution with mismatching historical dist. - Process capability (within) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.13, -0.62, -0.72, -0.53, 0.89, 0.12, -0.62, 0.15))
+                                 list(0.133, -0.622, "*", "*", 0.889, "*", -0.622, "*"))
 })
 
 test_that("LF27.5 Normal distribution with mismatching historical dist. - Process summary table results match", {
@@ -1923,7 +1893,7 @@ test_that("LF28.2 Weibull distribution with one historical param. - Capability o
 test_that("LF28.3 Weibull distribution with one historical param. - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list("<unicode>", 1.31, "<unicode>", 1.31))
+                                 list("<unicode>", 1.313, "<unicode>", 1.313))
 })
 
 test_that("LF28.4 Weibull distribution with one historical param. - Process summary table results match", {
@@ -1974,7 +1944,7 @@ test_that("LF29.2 Weibull distribution with all historical param. - Capability o
 test_that("LF29.3 Weibull distribution with all historical param. - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list("<unicode>", 0.55, "<unicode>", 0.55))
+                                 list("<unicode>", 0.547, "<unicode>", 0.547))
 })
 
 test_that("LF29.4 Weibull distribution with all historical param. - Process summary table results match", {
@@ -2025,7 +1995,7 @@ test_that("LF30.2 Weibull distribution with mismatching historical dist. - Capab
 test_that("LF30.3 Weibull distribution with mismatching historical dist. - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list("<unicode>", -1.22, "<unicode>", -1.22))
+                                 list("<unicode>", -1.216, "<unicode>", -1.216))
 })
 
 test_that("LF30.4 Weibull distribution with mismatching historical dist. - Process summary table results match", {
@@ -2074,7 +2044,7 @@ test_that("LF31.2 Lognormal distribution with one historical param. - Capability
 test_that("LF31.3 Lognormal distribution with one historical param. - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list("<unicode>", 0.57, "<unicode>", 0.57))
+                                 list("<unicode>", 0.572, "<unicode>", 0.572))
 })
 
 test_that("LF31.4 Lognormal distribution with one historical param. - Process summary table results match", {
@@ -2125,7 +2095,7 @@ test_that("LF32.2 Lognormal distribution with all historical param. - Capability
 test_that("LF32.3 Lognormal distribution with all historical param. - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list("<unicode>", 0.54, "<unicode>", 0.54))
+                                 list("<unicode>", 0.539, "<unicode>", 0.539))
 })
 
 test_that("LF32.4 Lognormal distribution with all historical param. - Process summary table results match", {
@@ -2212,7 +2182,7 @@ results <- runAnalysis("processCapabilityStudies",
 test_that("LF34.1 3ParameterWeibull distribution with one historical param. - Non-conformance statistics table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_PerformanceNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0, 0, "ppm &lt; LSL", 8933.26, 10000, "ppm &gt; USL", 8933.26,
+                                 list(0, 0, "ppm &lt; LSL", 8929.31, 10000, "ppm &gt; USL", 8929.31,
                                       10000, "Total ppm"))
 })
 
@@ -2279,7 +2249,7 @@ test_that("LF35.2 3ParameterWeibull distribution with all historical param. - Ca
 test_that("LF35.3 3ParameterWeibull distribution with all historical param. - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list("<unicode>", 0.74, "<unicode>", 0.74))
+                                 list("<unicode>", 0.743, "<unicode>", 0.743))
 })
 
 test_that("LF35.4 3ParameterWeibull distribution with all historical param. - Process summary table results match", {
@@ -2332,7 +2302,7 @@ test_that("LF36.2 3ParameterWeibull distribution with mismatching historical dis
 test_that("LF36.3 3ParameterWeibull distribution with mismatching historical dist. - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list("<unicode>", -1.15, "<unicode>", -1.15))
+                                 list("<unicode>", -1.149, "<unicode>", -1.149))
 })
 
 test_that("LF36.4 3ParameterWeibull distribution with mismatching historical dist. - Process summary table results match", {
@@ -2381,7 +2351,7 @@ test_that("LF37.2 3ParameterLognormal distribution with one historical param. - 
 test_that("LF37.3 3ParameterLognormal distribution with one historical param. - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.25, 0.79, 1.71, 0.79))
+                                 list(1.249, 0.79, 1.708, 0.79))
 })
 
 test_that("LF37.4 3ParameterLognormal distribution with one historical param. - Process summary table results match", {
@@ -2422,7 +2392,7 @@ results <- runAnalysis("processCapabilityStudies",
 test_that("LF38.1 3ParameterLognormal distribution with all historical param. - Non-conformance statistics table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_PerformanceNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.12, 0, "ppm &lt; LSL", 6861.46, 10000, "ppm &gt; USL", 6861.58,
+                                 list(0.116, 0, "ppm &lt; LSL", 6861.46, 10000, "ppm &gt; USL", 6861.58,
                                       10000, "Total ppm"))
 })
 
@@ -2435,7 +2405,7 @@ test_that("LF38.2 3ParameterLognormal distribution with all historical param. - 
 test_that("LF38.3 3ParameterLognormal distribution with all historical param. - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.27, 0.82, 1.72, 0.82))
+                                 list(1.273, 0.821, 1.724, 0.821))
 })
 
 test_that("LF38.4 3ParameterLognormal distribution with all historical param. - Process summary table results match", {
@@ -2488,7 +2458,7 @@ test_that("LF39.2 3ParameterLognormal distribution with mismatching historical d
 test_that("LF39.3 3ParameterLognormal distribution with mismatching historical dist. - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.27, -2.79, 5.33, -2.79))
+                                 list(1.273, -2.79, 5.335, -2.79))
 })
 
 test_that("LF39.4 3ParameterLognormal distribution with mismatching historical dist. - Process summary table results match", {
@@ -2526,8 +2496,8 @@ results <- runAnalysis("processCapabilityStudies",
 test_that("LF40.1 Gamma distribution basic test - Non-conformance statistics table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_PerformanceNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(30443.64, 40000, "ppm &lt; LSL", 11716.86, 10000, "ppm &gt; USL",
-                                      42161.6, 50000, "Total ppm"))
+                                 list(30404.434, 40000, "ppm &lt; LSL", 11716.845, 10000, "ppm &gt; USL",
+                                      42121.279, 50000, "Total ppm"))
 })
 
 test_that("LF40.2 Gamma distribution basic test - Capability of the process plot matches", {
@@ -2539,13 +2509,13 @@ test_that("LF40.2 Gamma distribution basic test - Capability of the process plot
 test_that("LF40.3 Gamma distribution basic test - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.69, 0.62, 0.62, 0.76))
+                                 list(0.69, 0.625, 0.625, 0.755))
 })
 
 test_that("LF40.4 Gamma distribution basic test - Process summary table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_summaryTableNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(14.2311221847139, 4, 7.08, 100, 1.85635681000733, 6, 0.497635133384866,
+                                 list(14.2311221847139, 4, 7.08, 100, 1.85635681000733, 6, 0.49750499145822,
                                       12))
 })
 
@@ -2587,7 +2557,7 @@ test_that("LF41.2 Exponential distribution basic test - Capability of the proces
 test_that("LF41.3 Exponential distribution basic test - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.18, 0.06, 0.06, 0.3))
+                                 list(0.179, 0.057, 0.057, 0.301))
 })
 
 test_that("LF41.4 Exponential distribution basic test - Process summary table results match", {
@@ -2621,7 +2591,7 @@ results <- runAnalysis("processCapabilityStudies",
 test_that("LF42.1 Logistic distribution basic test - Non-conformance statistics table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_PerformanceNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(54517.88, 40000, "ppm &lt; LSL", 9151.9, 10000, "ppm &gt; USL",
+                                 list(54513.52, 40000, "ppm &lt; LSL", 9151.9, 10000, "ppm &gt; USL",
                                       63669.78, 50000, "Total ppm"))
 })
 
@@ -2634,7 +2604,7 @@ test_that("LF42.2 Logistic distribution basic test - Capability of the process p
 test_that("LF42.3 Logistic distribution basic test - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.66, 0.53, 0.53, 0.79))
+                                 list(0.66, 0.534, 0.534, 0.786))
 })
 
 test_that("LF42.4 Logistic distribution basic test - Process summary table results match", {
@@ -2669,8 +2639,8 @@ results <- runAnalysis("processCapabilityStudies",
 test_that("LF43.1 Log-logistic distribution basic test - Non-conformance statistics table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_PerformanceNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(28611.73, 40000, "ppm &lt; LSL", 27725.49, 10000, "ppm &gt; USL",
-                                      56336.21, 50000, "Total ppm"))
+                                 list(28604.73, 40000, "ppm &lt; LSL", 27704.79, 10000, "ppm &gt; USL",
+                                      56309.52, 50000, "Total ppm"))
 })
 
 test_that("LF43.2 Log-logistic distribution basic test - Capability of the process plot matches", {
@@ -2682,7 +2652,7 @@ test_that("LF43.2 Log-logistic distribution basic test - Capability of the proce
 test_that("LF43.3 Log-logistic distribution basic test - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.64, 0.63, 0.63, 0.64))
+                                 list(0.636, 0.634, 0.634, 0.639))
 })
 
 test_that("LF43.4 Log-logistic distribution basic test - Process summary table results match", {
@@ -2736,7 +2706,7 @@ test_that("LF44.2 Gamma distribution single hist. param. test - Capability of th
 test_that("LF44.3 Gamma distribution single hist. param. test - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.68, 0.62, 0.62, 0.75))
+                                 list(0.685, 0.619, 0.619, 0.75))
 })
 
 test_that("LF44.4 Gamma distribution single hist. param. test - Process summary table results match", {
@@ -2788,7 +2758,7 @@ test_that("LF45.2 Gamma distribution all hist. param. test - Capability of the p
 test_that("LF45.3 Gamma distribution all hist. param. test - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.69, 0.61, 0.61, 0.77))
+                                 list(0.687, 0.608, 0.608, 0.767))
 })
 
 test_that("LF45.4 Gamma distribution all hist. param. test - Process summary table results match", {
@@ -2839,7 +2809,7 @@ test_that("LF46.2 Gamma distribution extreme hist. param. test - Capability of t
 test_that("LF46.3 Gamma distribution extreme hist. param. test - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.48, -5.77, 6.73, -5.77))
+                                 list(0.482, -5.766, 6.729, -5.766))
 })
 
 test_that("LF46.4 Gamma distribution extreme hist. param. test - Process summary table results match", {
@@ -2890,7 +2860,7 @@ test_that("LF47.2 Exponential distribution single hist. param. test - Capability
 test_that("LF47.3 Exponential distribution single hist. param. test - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.17, 0.09, 0.09, 0.25))
+                                 list(0.172, 0.09, 0.09, 0.254))
 })
 
 test_that("LF47.4 Exponential distribution single hist. param. test - Process summary table results match", {
@@ -2939,7 +2909,7 @@ test_that("LF48.2 Exponential distribution extreme hist. param. test - Capabilit
 test_that("LF48.3 Exponential distribution extreme hist. param. test - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.09, -0.4, 0.59, -0.4))
+                                 list(0.092, -0.402, 0.585, -0.402))
 })
 
 test_that("LF48.4 Exponential distribution extreme hist. param. test - Process summary table results match", {
@@ -2990,7 +2960,7 @@ test_that("LF49.2 Logistic distribution single hist. param. test - Capability of
 test_that("LF49.3 Logistic distribution single hist. param. test - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.69, 0.56, 0.56, 0.82))
+                                 list(0.691, 0.561, 0.561, 0.821))
 })
 
 test_that("LF49.4 Logistic distribution single hist. param. test - Process summary table results match", {
@@ -3041,7 +3011,7 @@ test_that("LF50.2 Logistic distribution all hist. param. test - Capability of th
 test_that("LF50.3 Logistic distribution all hist. param. test - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.69, 0.56, 0.56, 0.82))
+                                 list(0.691, 0.557, 0.557, 0.824))
 })
 
 test_that("LF50.4 Logistic distribution all hist. param. test - Process summary table results match", {
@@ -3092,7 +3062,7 @@ test_that("LF51.2 Logistic distribution extreme hist. param. test - Capability o
 test_that("LF51.3 Logistic distribution extreme hist. param. test - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.04, -0.92, 1, -0.92))
+                                 list(0.042, -0.915, 0.999, -0.915))
 })
 
 test_that("LF51.4 Logistic distribution extreme hist. param. test - Process summary table results match", {
@@ -3130,7 +3100,7 @@ results <- runAnalysis("processCapabilityStudies",
 test_that("LF52.1 Log-logistic distribution single hist. param. test - Non-conformance statistics table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_PerformanceNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(31824.38, 40000, "ppm &lt; LSL", 30734.71, 10000, "ppm &gt; USL",
+                                 list(31824.38, 40000, "ppm &lt; LSL", 30735.63, 10000, "ppm &gt; USL",
                                       62559.08, 50000, "Total ppm"))
 })
 
@@ -3143,7 +3113,7 @@ test_that("LF52.2 Log-logistic distribution single hist. param. test - Capabilit
 test_that("LF52.3 Log-logistic distribution single hist. param. test - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.62, 0.62, 0.62, 0.62))
+                                 list(0.621, 0.618, 0.618, 0.623))
 })
 
 test_that("LF52.4 Log-logistic distribution single hist. param. test - Process summary table results match", {
@@ -3195,7 +3165,7 @@ test_that("LF53.2 Log-logistic distribution all hist. param. test - Capability o
 test_that("LF53.3 Log-logistic distribution all hist. param. test - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.62, 0.56, 0.68, 0.56))
+                                 list(0.619, 0.561, 0.677, 0.561))
 })
 
 test_that("LF53.4 Log-logistic distribution all hist. param. test - Process summary table results match", {
@@ -3246,7 +3216,7 @@ test_that("LF54.2 Log-logistic distribution extreme hist. param. test - Capabili
 test_that("LF54.3 Log-logistic distribution extreme hist. param. test - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.01, -0.24, 0.25, -0.24))
+                                 list(0.007, -0.238, 0.253, -0.238))
 })
 
 test_that("LF54.4 Log-logistic distribution extreme hist. param. test - Process summary table results match", {
@@ -3293,7 +3263,7 @@ test_that("LF55.2 Additional 3-paraneter Weibull verification - Capability of th
 test_that("LF55.3 Additional 3-paraneter Weibull verification - Process performance (total) table results match", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list("<unicode>", 0.65, "<unicode>", 0.65))
+                                 list("<unicode>", 0.652, "<unicode>", 0.652))
 })
 
 test_that("LF55.4 Additional 3-paraneter Weibull verification - Process summary table results match", {
@@ -3337,8 +3307,8 @@ test_that("WF1.1 (Normal) Basic tests of process capability plot without stages"
 test_that("WF1.2 (Normal) Basic tests of Process performance (total) table without stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.93, 0.83, 1.04, 1.08, 0.88, 0.77, 1, 1.27, 0.95, 0.88, 1.2
-                                 ))
+                                 list(0.935, 0.829, 1.039, 1.077, 0.883, 0.767, 1, 1.271, 0.95, 0.883,
+                                      1.202))
 })
 
 test_that("WF1.3 (Normal) Basic tests of Non-conformance statistics table without stages", {
@@ -3351,7 +3321,7 @@ test_that("WF1.3 (Normal) Basic tests of Non-conformance statistics table withou
 test_that("WF1.4 (Normal) Basic tests of Process capability (within) table without stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.13, 0.93, 0.8, 1.06, 1.34, 0.99, 0.93, 1.28))
+                                 list(1.135, 0.93, 0.792, 1.069, 1.339, 0.978, 0.93, 1.288))
 })
 
 test_that("WF1.5 (Normal) Basic tests of Process summary table without stages", {
@@ -3375,7 +3345,7 @@ test_that("WF1.7 (Normal) Basic tests of Probability plot against normal distrib
 test_that("WF1.8 (Normal) Basic tests of Summary of test against the normal distribution table without stages", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.43, 7.08, 100, 0.3, 1.85635681000733))
+                                 list(0.431, 7.08, 100, 0.301, 1.85635681000733))
 })
 
 test_that("WF1.9 (Normal) Basic tests of X-bar & R control chart without stages", {
@@ -3413,27 +3383,27 @@ test_that("WF2.1 (Normal) Basic tests of process capability plot with stages", {
 test_that("WF2.2 (Normal) Basic tests of Process performance (total) table with stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.9, 0.75, 1.04, 1.02, 0.83, 0.67, 0.99, 1.21, 0.85, 0.83, 1.19,
-                                      "1 (BL)", 0.98, "-", "-", 1.13, 0.93, 0.76, 1.11, 1.33, 0.94,
-                                      0.93, 1.31, 2, 0.08, 0.07, 0.09, 0.11, 0.1, "-", "-", 0.12,
+                                 list(0.895, 0.751, 1.036, 1.023, 0.833, 0.674, 0.991, 1.212, 0.851, 0.833,
+                                      1.19, "1 (BL)", 0.98, 0.823, 1.133, 1.13, 0.933, 0.759, 1.106, 1.327,
+                                      0.94, 0.933, 1.314, 2, 0.085, "-", "-", 0.107, 0.1, "-", "-", 0.114,
                                       "-", 0.1, "-", "Change (2 vs. BL)"))
 })
 
 test_that("WF2.3 (Normal) Basic tests of Non-conformance statistics table with stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTablePerformance"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(137.75, 34.52, -103.23, 63.98, 12, -51.98, 0, 0, 0, "ppm &lt; LSL",
-                                      6242, 2570.76, -3671.24, 4259.85, 1489.74, -2770.1, 0, 20000,
-                                      20000, "ppm &gt; USL", 6379.75, 2605.28, -3774.48, 4323.82,
-                                      1501.75, -2822.08, 0, 20000, 20000, "ppm total"))
+                                 list(137.749, 34.52, -103.23, 63.98, 12, -51.98, 0, 0, 0,
+                                      "ppm &lt; LSL", 6242, 2570.76, -3671.24, 4259.85, 1489.74, -2770.1,
+                                      0, 20000, 20000, "ppm &gt; USL", 6379.75, 2605.28, -3774.48,
+                                      4323.82, 1501.75, -2822.08, 0, 20000, 20000, "ppm total"))
 })
 
 test_that("WF2.4 (Normal) Basic tests of Process capability (within) table with stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.08, 0.88, 0.7, 1.05, 1.28, 0.88, 0.88, 1.27, "1 (BL)", 1.2,
-                                      0.99, 0.79, 1.19, 1.41, 0.98, 0.99, 1.41, 2, 0.12, 0.11, "-",
-                                      "-", 0.13, "-", 0.11, "-", "Change (2 vs. BL)"))
+                                 list(1.077, 0.877, 0.69, 1.064, 1.277, 0.866, 0.877, 1.282, "1 (BL)",
+                                      1.199, 0.99, 0.783, 1.197, 1.408, 0.964, 0.99, 1.427, 2, 0.122,
+                                      0.113, "-", "-", 0.131, "-", 0.113, "-", "Change (2 vs. BL)"))
 })
 
 test_that("WF2.5 (Normal) Basic tests of Process summary table with stages", {
@@ -3460,9 +3430,9 @@ test_that("WF2.7 (Normal) Basic tests of Probability plot against normal distrib
 test_that("WF2.8 (Normal) Basic tests of Summary of test against the normal distribution table with stages", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.24, 7.114, 50, 0.77, 1.9558400251763, "1 (BL)", 0.64, 7.046,
-                                      50, 0.09, 1.77053087853241, 2, "-", -0.0679999999999996, 0,
-                                      "-", -0.185309146643895, "Change (2 vs. BL)"))
+                                 list(0.24, 7.114, 50, 0.766, 1.9558400251763, "1 (BL)", 0.643, 7.046,
+                                      50, 0.088, 1.77053087853241, 2, "-", -0.0679999999999996, 0, "-",
+                                      -0.185309146643895, "Change (2 vs. BL)"))
 })
 
 test_that("WF2.9 (Normal) Basic tests of X-bar & R control chart with stages", {
@@ -3510,13 +3480,13 @@ test_that("WF3.2 (Weibull) Basic tests of Capability of the process plot", {
 test_that("WF3.3 (Weibull) Basic tests of Process performance (total) table", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.12, 0.94, 1.28, 0.94))
+                                 list(1.119, 0.942, 1.283, 0.942))
 })
 
 test_that("WF3.4 (Weibull) Basic tests of Process summary table", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_summaryTableNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(4.13179160447975, 0, 7.08, 100, 1.85635681000733, 6, 7.78757547787008,
+                                 list(4.13179160447975, 0, 7.08, 100, 1.85635681000733, 6, 7.78734253885561,
                                       12))
 })
 
@@ -3535,7 +3505,7 @@ test_that("WF3.6 (Weibull) Basic tests of Probability plot against Weibull distr
 test_that("WF3.7 (Weibull) Basic tests of Summary of test against the Weibull distribution table", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.6, 4.13213439552013, 100, 0.12, 7.78757547787008))
+                                 list(0.6, 4.13213439552013, 100, 0.124, 7.78734253885561))
 })
 
 test_that("WF3.8 (Weibull) Basic tests of X-bar & R control chart", {
@@ -3582,7 +3552,7 @@ test_that("WF4.2 (Lognormal) Basic tests of Capability of the process plot", {
 test_that("WF4.3 (Lognormal) Basic tests of Process performance (total) table", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.96, 0.6, 1.79, 0.6))
+                                 list(0.961, 0.596, 1.788, 0.596))
 })
 
 test_that("WF4.4 (Lognormal) Basic tests of Process summary table", {
@@ -3607,7 +3577,7 @@ test_that("WF4.6 (Lognormal) Basic tests of Probability plot against lognormal d
 test_that("WF4.7 (Lognormal) Basic tests of Summary of test against the lognormal distribution table", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.56, 1.92172832782915, 100, 0.14, 0.273022707246043))
+                                 list(0.564, 1.92172832782915, 100, 0.141, 0.273022707246043))
 })
 
 test_that("WF4.8 (Lognormal) Basic tests of X-bar & R control chart", {
@@ -3653,7 +3623,7 @@ test_that("WF5.2 (3-parameter-Weibull) Basic tests of Capability of the process 
 test_that("WF5.3 (3-parameter-Weibull) Basic tests of Process performance (total) table", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.2, 0.84, 1.73, 0.84))
+                                 list(1.197, 0.837, 1.73, 0.837))
 })
 
 test_that("WF5.4 (3-parameter-Weibull) Basic tests of Process summary table", {
@@ -3678,7 +3648,7 @@ test_that("WF5.6 (3-parameter-Weibull) Basic tests of Probability plot against W
 test_that("WF5.7 (3-parameter-Weibull) Basic tests of Summary of test against the Weibull distribution table", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.6, 4.13213439552013, 100, 0.12, 7.78757547787008))
+                                 list(0.6, 4.13213439552013, 100, 0.124, 7.78734253885561))
 })
 
 test_that("WF5.8 (3-parameter-Weibull) Basic tests of X-bar & R control chart", {
@@ -3711,7 +3681,7 @@ results <- runAnalysis("processCapabilityStudies",
 test_that("WF6.1 (3-parameter-lognormal) Basic tests of Non-conformance statistics table", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_PerformanceNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.16, 0, "ppm &lt; LSL", 8869.72, 10000, "ppm &gt; USL", 8869.88,
+                                 list(0.156, 0, "ppm &lt; LSL", 8869.72, 10000, "ppm &gt; USL", 8869.88,
                                       10000, "Total ppm"))
 })
 
@@ -3724,7 +3694,7 @@ test_that("WF6.2 (3-parameter-lognormal) Basic tests of Capability of the proces
 test_that("WF6.3 (3-parameter-lognormal) Basic tests of Process performance (total) table", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.07, 0.76, 1.52, 0.76))
+                                 list(1.069, 0.759, 1.515, 0.759))
 })
 
 test_that("WF6.4 (3-parameter-lognormal) Basic tests of Process summary table", {
@@ -3749,7 +3719,7 @@ test_that("WF6.6 (3-parameter-lognormal) Basic tests of Probability plot against
 test_that("WF6.7 (3-parameter-lognormal) Basic tests of Summary of test against the lognormal distribution table", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.56, 1.92172832782915, 100, 0.14, 0.273022707246043))
+                                 list(0.564, 1.92172832782915, 100, 0.141, 0.273022707246043))
 })
 
 test_that("WF6.8 (3-parameter-lognormal) Basic tests of X-bar & R control chart", {
@@ -3790,8 +3760,8 @@ test_that("WF7.1 (Normal) Missing value test of Capability of the process plot w
 test_that("WF7.2 (Normal) Missing value test of Process performance (total) table with single missing value in measurement", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.96, 0.85, 1.06, 1.1, 0.91, 0.79, 1.03, 1.29, 0.97, 0.91, 1.22
-                                 ))
+                                 list(0.955, 0.846, 1.063, 1.096, 0.906, 0.786, 1.025, 1.286, 0.966,
+                                      0.906, 1.223))
 })
 
 test_that("WF7.3 (Normal) Missing value test of Non-conformance statistics table with single missing value in measurement", {
@@ -3804,7 +3774,7 @@ test_that("WF7.3 (Normal) Missing value test of Non-conformance statistics table
 test_that("WF7.4 (Normal) Missing value test of Process capability (within) table with single missing value in measurement", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.14, 0.94, 0.81, 1.07, 1.34, 0.99, 0.94, 1.28))
+                                 list(1.14, 0.942, 0.801, 1.083, 1.338, 0.981, 0.942, 1.295))
 })
 
 test_that("WF7.5 (Normal) Missing value test of Process summary table with single missing value in measurement", {
@@ -3829,7 +3799,7 @@ test_that("WF7.7 (Normal) Missing value test of Probability plot against normal 
 test_that("WF7.8 (Normal) Missing value test of Summary of test against the normal distribution table with single missing value in measurement", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.4, 7.04141414141414, 99, 0.36, 1.82505298223401))
+                                 list(0.398, 7.04141414141414, 99, 0.36, 1.82505298223401))
 })
 
 test_that("WF7.9 (Normal) Missing value test of X-bar & R control chart with single missing value in measurement", {
@@ -3838,107 +3808,34 @@ test_that("WF7.9 (Normal) Missing value test of X-bar & R control chart with sin
   jaspTools::expect_equal_plots(testPlot, "x-bar-r-control-chartW7")
 })
 
-#### All but one missing ####
-options <- analysisOptions("processCapabilityStudies")
-options$testSet <- "jaspDefault"
-options$dataFormat <- "wideFormat"
-options$measurementsWideFormat <- c("dm1Missing19", "dm2MissingAll", "dm3MissingAll", "dm4MissingAll", "dm5MissingAll")
-options$axisLabels <- "Time"
-options$probabilityPlotRankMethod <- "bernard"
-options$capabilityStudyType <- "normalCapabilityAnalysis"
-options$controlChartType <- "xBarR"
-options$lowerSpecificationLimit <- TRUE
-options$target <- TRUE
-options$upperSpecificationLimit <- TRUE
-options$lowerSpecificationLimitValue <- 0
-options$targetValue <- 6
-options$upperSpecificationLimitValue <- 12
-set.seed(1)
-results <- runAnalysis("processCapabilityStudies",
-                       "datasets/processCapabilityStudy/processCapabilityAnalysisWideFormatDebug.csv", options)
+#### All values missing in some or all measurements ####
 
-test_that("WF8.1 (Normal) Missing value test of Process performance (total) table with all but one missing value in measurement", {
-  table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(1, "*", "*", "*", "<unicode>", "*", "<unicode>", "*", "*", "*",
-                                      "*"))
-})
+# The measurement list only takes scale variables with at least one numeric value, so JASP
+# does not let an all-missing variable in: neither may the tests.
+test_that("WF8 (Normal) Measurements with all values missing are rejected, like in JASP", {
+  options <- analysisOptions("processCapabilityStudies")
+  options$testSet <- "jaspDefault"
+  options$dataFormat <- "wideFormat"
+  options$measurementsWideFormat <- c("dm1Missing19", "dm2MissingAll", "dm3MissingAll", "dm4MissingAll", "dm5MissingAll")
+  options$axisLabels <- "Time"
+  options$probabilityPlotRankMethod <- "bernard"
+  options$capabilityStudyType <- "normalCapabilityAnalysis"
+  options$controlChartType <- "xBarR"
+  options$lowerSpecificationLimit <- TRUE
+  options$target <- TRUE
+  options$upperSpecificationLimit <- TRUE
+  options$lowerSpecificationLimitValue <- 0
+  options$targetValue <- 6
+  options$upperSpecificationLimitValue <- 12
 
-test_that("WF8.2 (Normal) Missing value test of Non-conformance statistics table with all but one missing value in measurement", {
-  table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTablePerformance"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("*", 0, 0, "ppm &lt; LSL", "*", 0, 0, "ppm &gt; USL", "*", 0,
-                                      0, "ppm total"))
-})
+  expect_error(runAnalysis("processCapabilityStudies",
+                           "datasets/processCapabilityStudy/processCapabilityAnalysisWideFormatDebug.csv", options),
+               "Minimum number of numeric values is 1")
 
-test_that("WF8.3 (Normal) Missing value test of Process capability (within) table with all but one missing value in measurement", {
-  table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("<unicode>", "<unicode>", "*", "*", "<unicode>", "*", "<unicode>",
-                                      "*"))
-})
-
-test_that("WF8.4 (Normal) Missing value test of Process summary table with all but one missing value in measurement", {
-  table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_processSummaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0, 8, 1, "", 0, 6, 12))
-})
-
-test_that("WF8.5 (Normal) Missing value test of X-bar & R control chart with all but one missing value in measurement", {
-  plotName <- results[["results"]][["xBar"]][["collection"]][["xBar_plot"]][["data"]]
-  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
-  jaspTools::expect_equal_plots(testPlot, "x-bar-r-control-chartW8")
-})
-
-#### All missing ####
-options <- analysisOptions("processCapabilityStudies")
-options$testSet <- "jaspDefault"
-options$dataFormat <- "wideFormat"
-options$measurementsWideFormat <- c("dm1MissingAll", "dm2MissingAll", "dm3MissingAll", "dm4MissingAll", "dm5MissingAll")
-options$axisLabels <- "Time"
-options$probabilityPlotRankMethod <- "bernard"
-options$capabilityStudyType <- "normalCapabilityAnalysis"
-options$controlChartType <- "xBarR"
-options$lowerSpecificationLimit <- TRUE
-options$target <- TRUE
-options$upperSpecificationLimit <- TRUE
-options$lowerSpecificationLimitValue <- 0
-options$targetValue <- 6
-options$upperSpecificationLimitValue <- 12
-set.seed(1)
-results <- runAnalysis("processCapabilityStudies",
-                       "datasets/processCapabilityStudy/processCapabilityAnalysisWideFormatDebug.csv", options)
-
-test_that("WF9.1 (Normal) Missing value test of Process performance (total) table with all missing values in measurement", {
-  table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("*", "*", "*", "*", "<unicode>", "*", "*", "*", "*", "*", "*"
-                                 ))
-})
-
-test_that("WF9.2 (Normal) Missing value test of Non-conformance statistics table with all missing values in measurement", {
-  table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTablePerformance"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("*", "*", "*", "ppm &lt; LSL", "*", "*", "*", "ppm &gt; USL",
-                                      "*", "*", "*", "ppm total"))
-})
-
-test_that("WF9.3 (Normal) Missing value test of Process capability (within) table with all missing values in measurement", {
-  table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("<unicode>", "<unicode>", "*", "*", "*", "*", "*", "*"))
-})
-
-test_that("WF9.4 (Normal) Missing value test of Process summary table with all missing values in measurement", {
-  table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_processSummaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0, "NaN", 0, "", 0, 6, 12))
-})
-
-test_that("WF9.5 (Normal) Missing value test of X-bar & R control chart with all missing values in measurement", {
-  plotName <- results[["results"]][["xBar"]][["collection"]][["xBar_plot"]][["data"]]
-  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
-  jaspTools::expect_equal_plots(testPlot, "x-bar-r-control-chartW9")
+  options$measurementsWideFormat <- c("dm1MissingAll", "dm2MissingAll", "dm3MissingAll", "dm4MissingAll", "dm5MissingAll")
+  expect_error(runAnalysis("processCapabilityStudies",
+                           "datasets/processCapabilityStudy/processCapabilityAnalysisWideFormatDebug.csv", options),
+               "Minimum number of numeric values is 1")
 })
 
 ### Missing values in stages ####
@@ -3970,33 +3867,33 @@ test_that("WF10.1 (Normal) Missing value test of Capability of the process plot 
 test_that("WF10.2 (Normal) Missing value test of Process performance (total) table with missing values in stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.77, 0.6, 0.93, 0.98, 0.71, 0.51, 0.91, 1.25, 0.74, 0.71, 1.21,
-                                      "1 (BL)", 0.87, "-", "-", 0.97, 0.79, 0.54, 1.03, 1.16, 0.71,
-                                      0.79, 1.23, 2, 0.1, 0.04, 0.15, -0.01, 0.08, "-", "-", -0.09,
-                                      "-", 0.08, "-", "Change (2 vs. BL)", 1.18, "-", "-", 1.3, 1.13,
-                                      0.81, 1.46, 1.46, 0.95, 1.13, 1.63, 3, 0.41, 0.28, 0.55, 0.32,
-                                      0.42, "-", "-", 0.21, "-", 0.42, "-", "Change (3 vs. BL)"))
+                                 list(0.772, 0.605, 0.933, 0.98, 0.711, 0.51, 0.912, 1.249, 0.745, 0.711,
+                                      1.207, "1 (BL)", 0.865, 0.644, 1.078, 0.975, 0.786, 0.543, 1.029,
+                                      1.163, 0.711, 0.786, 1.228, 2, 0.093, "-", "-", -0.005, 0.075, "-",
+                                      "-", -0.086, "-", 0.075, "-", "Change (2 vs. BL)", 1.185, 0.879, 1.479,
+                                      1.298, 1.131, 0.805, 1.457, 1.464, 0.947, 1.131, 1.634, 3, 0.413, "-",
+                                      "-", 0.317, 0.42, "-", "-", 0.215, "-", 0.42, "-", "Change (3 vs. BL)"))
 })
 
 test_that("WF10.3 (Normal) Missing value test of Non-conformance statistics table with missing values in stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTablePerformance"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(89.06, 241.46, 5.61, 152.41, -83.44, 55.04, 170.79, 0.23, 115.75,
-                                      -54.81, 0, 0, 0, 0, 0, "ppm &lt; LSL", 16467.96, 9157.29, 345.62,
-                                      -7310.67, -16122.34, 13882.24, 7738.07, 49.55, -6144.17, -13832.69,
-                                      0, 0, 0, 0, 0, "ppm &gt; USL", 16557.02, 9398.75, 351.23, -7158.26,
-                                      -16205.79, 13937.28, 7908.86, 49.78, -6028.42, -13887.5, 0,
-                                      0, 0, 0, 0, "ppm total"))
+                                 list(89.06, 241.46, 5.612, 152.41, -83.44, 55.04, 170.79, 0.234,
+                                      115.748, -54.81, 0, 0, 0, 0, 0, "ppm &lt; LSL", 16467.96, 9157.29,
+                                      345.62, -7310.67, -16122.34, 13882.24, 7738.07, 49.55, -6144.17,
+                                      -13832.69, 0, 0, 0, 0, 0, "ppm &gt; USL", 16557.02, 9398.75,
+                                      351.23, -7158.26, -16205.79, 13937.28, 7908.86, 49.78, -6028.42,
+                                      -13887.5, 0, 0, 0, 0, 0, "ppm total"))
 })
 
 test_that("WF10.4 (Normal) Missing value test of Process capability (within) table with missing values in stages", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.01, 0.73, 0.5, 0.96, 1.29, 0.73, 0.73, 1.28, "1 (BL)", 1, 0.81,
-                                      0.52, 1.09, 1.19, 0.68, 0.81, 1.31, 2, -0.01, 0.08, "-", "-",
-                                      -0.1, "-", 0.08, "-", "Change (2 vs. BL)", 1.49, 1.3, 0.87,
-                                      1.73, 1.68, 1.01, 1.3, 1.94, 3, 0.48, 0.57, "-", "-", 0.39,
-                                      "-", 0.57, "-", "Change (3 vs. BL)"))
+                                 list(1.011, 0.734, 0.504, 0.963, 1.289, 0.73, 0.734, 1.281, "1 (BL)", 1,
+                                      0.807, 0.531, 1.083, 1.194, 0.69, 0.807, 1.297, 2, -0.011, 0.073, "-",
+                                      "-", -0.095, "-", 0.073, "-", "Change (2 vs. BL)", 1.489, 1.298, 0.881,
+                                      1.714, 1.68, 1.026, 1.298, 1.93, 3, 0.477, 0.564, "-", "-", 0.391,
+                                      "-", 0.564, "-", "Change (3 vs. BL)"))
 })
 
 test_that("WF10.5 (Normal) Missing value test of Process summary table with missing values in stages", {
@@ -4025,11 +3922,11 @@ test_that("WF10.7 (Normal) Missing value test of Probability plot against normal
 test_that("WF10.8 (Normal) Missing value test of Summary of test against the normal distribution table with missing values in stages", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.31, 7.648, 25, 0.54, 2.04044929692784, "1 (BL)", 0.67, 7.16,
-                                      20, 0.07, 2.05154627178213, 2, "-", -0.488, -5, "-", 0.011096974854286,
-                                      "Change (2 vs. BL)", 0.52, 6.77, 20, 0.16, 1.5413937643711,
-                                      3, "-", -0.878, -5, "-", -0.499055532556746, "Change (3 vs. BL)"
-                                 ))
+                                 list(0.308, 7.648, 25, 0.535, 2.04044929692784, "1 (BL)", 0.666, 7.16,
+                                      20, 0.07, 2.05154627178213, 2, "-", -0.488, -5, "-",
+                                      0.011096974854286, "Change (2 vs. BL)", 0.52, 6.77, 20, 0.164,
+                                      1.5413937643711, 3, "-", -0.878, -5, "-", -0.499055532556746,
+                                      "Change (3 vs. BL)"))
 })
 
 test_that("WF10.9 (Normal) Missing value test of X-bar & R control chart with missing values in stages", {
@@ -4098,8 +3995,8 @@ test_that("WF12.1 (Normal) Option test of Capability of the process plot with s-
 test_that("WF12.2 (Normal) Option test of Process performance (total) table with s-bar calculation method", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.93, 0.83, 1.04, 1.08, 0.88, 0.77, 1, 1.27, 0.95, 0.88, 1.2
-                                 ))
+                                 list(0.935, 0.829, 1.039, 1.077, 0.883, 0.767, 1, 1.271, 0.95, 0.883,
+                                      1.202))
 })
 
 test_that("WF12.3 (Normal) Option test of Non-conformance statistics table with s-bar calculation method", {
@@ -4112,7 +4009,7 @@ test_that("WF12.3 (Normal) Option test of Non-conformance statistics table with 
 test_that("WF12.4 (Normal) Option test of Process capability (within) table with s-bar calculation method", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.08, 0.89, 0.76, 1.01, 1.28, 0.94, 0.89, 1.22))
+                                 list(1.082, 0.887, 0.757, 1.017, 1.276, 0.936, 0.887, 1.224))
 })
 
 test_that("WF12.5 (Normal) Option test of Process summary table with s-bar calculation method", {
@@ -4136,7 +4033,7 @@ test_that("WF12.7 (Normal) Option test of Probability plot against normal distri
 test_that("WF12.8 (Normal) Option test of Summary of test against the normal distribution table with s-bar calculation method", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.43, 7.08, 100, 0.3, 1.85635681000733))
+                                 list(0.431, 7.08, 100, 0.301, 1.85635681000733))
 })
 
 test_that("WF12.9 (Normal) Option test of X-bar & s control chart with s-bar calculation method", {
@@ -4240,7 +4137,7 @@ test_that("WF14.7 (Normal) Option test of Probability plot against normal distri
 test_that("WF14.8 (Normal) Option test of Summary of test against the normal distribution table with boundaries", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.43, 7.08, 100, 0.3, 1.85635681000733))
+                                 list(0.431, 7.08, 100, 0.301, 1.85635681000733))
 })
 
 test_that("WF14.9 (Normal) Option test of X-bar & R control chart with boundaries", {
@@ -4281,8 +4178,8 @@ test_that("WF15.1 (Normal) Option test of Capability of the process plot with s-
 test_that("WF15.2 (Normal) Option test of Process performance (total) table with s-bar method and no unbiasing constant", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableOverall"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.93, 0.83, 1.04, 1.08, 0.88, 0.77, 1, 1.27, 0.95, 0.88, 1.2
-                                 ))
+                                 list(0.935, 0.829, 1.039, 1.077, 0.883, 0.767, 1, 1.271, 0.95, 0.883,
+                                      1.202))
 })
 
 test_that("WF15.3 (Normal) Option test of Non-conformance statistics table with s-bar method and no unbiasing constant", {
@@ -4295,7 +4192,7 @@ test_that("WF15.3 (Normal) Option test of Non-conformance statistics table with 
 test_that("WF15.4 (Normal) Option test of Process capability (within) table with s-bar method and no unbiasing constant", {
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityTableWithin"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(1.15, 0.94, 0.81, 1.07, 1.36, 1, 0.94, 1.29))
+                                 list(1.151, 0.944, 0.806, 1.081, 1.358, 0.996, 0.944, 1.303))
 })
 
 test_that("WF15.5 (Normal) Option test of Process summary table with s-bar method and no unbiasing constant", {
@@ -4319,7 +4216,7 @@ test_that("WF15.7 (Normal) Option test of Probability plot against normal distri
 test_that("WF15.8 (Normal) Option test of Summary of test against the normal distribution table with s-bar method and no unbiasing constant", {
   table <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_probabilityTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
-                                 list(0.43, 7.08, 100, 0.3, 1.85635681000733))
+                                 list(0.431, 7.08, 100, 0.301, 1.85635681000733))
 })
 
 test_that("WF15.9 (Normal) Option test of X-bar & s control chart with s-bar method and no unbiasing constant", {
@@ -4497,8 +4394,9 @@ test_that("BoxCox works", {
                          "datasets/processCapabilityStudy/processCapabilityAnalysisLongFormatDebug.csv", options)
 
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_processSummaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table, list(0.69, 2.18504961157134, 100, 0.207821225306874, 0.198250378571927,
-                                             2.08, 2.64))
+  # the summary table shows the transformed limits unrounded: LSL = log(0 + 2)
+  jaspTools::expect_equal_tables(table, list(0.693147180559945, 2.18504961157134, 100, 0.207821225306874,
+                                             0.198250378571927, 2.079, 2.639))
 })
 
 test_that("BoxCox (Auto) works", {
@@ -4510,8 +4408,9 @@ test_that("BoxCox (Auto) works", {
                          "datasets/processCapabilityStudy/processCapabilityAnalysisLongFormatDebug.csv", options)
 
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_processSummaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table, list(1, 2.69160828615533, 100, 0.298231720046251, 0.284621111299297,
-                                             2.53, 3.4))
+  # lambda = car::powerTransform(Diameter + 1 ~ Time) = 0.505 (by subgroup)
+  jaspTools::expect_equal_tables(table, list(1, 2.85324632792781, 100, 0.334400897906984,
+                                             0.31910839319546, 2.67146147569135, 3.652))
 })
 
 test_that("Yeo-Johnson works", {
@@ -4534,7 +4433,7 @@ test_that("Yeo-Johnson (Auto) works", {
                          "datasets/processCapabilityStudy/processCapabilityAnalysisLongFormatDebug.csv", options)
 
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_processSummaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table, list(0, 3.5581989329033, 100, 0.628787240665193, 3.22, 5.05))
+  jaspTools::expect_equal_tables(table, list(0, 3.5581989329033, 100, 0.628787240665193, 3.218, 5.052))
 })
 
 test_that("Johnson works", {
@@ -4546,7 +4445,162 @@ test_that("Johnson works", {
                          "datasets/processCapabilityStudy/processCapabilityAnalysisLongFormatDebug.csv", options)
 
   table <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_processSummaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table, list(-6.1, 0.0370948315811945, 100, 0.974770462374867, -0.47, 2.47))
+  jaspTools::expect_equal_tables(table, list(-6.103, 0.0370948315811945, 100, 0.974770462374867, -0.472522961601607,
+                                             2.467))
+})
+
+# The overlaid normal curve of the capability plot: the total curve exists for every transformation, the within curve only
+# for transformations with fixed parameters (#3195)
+.capabilityPlotCurves <- function(results) {
+  plotName <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis_capabilityPlot"]][["data"]]
+  plot <- results[["state"]][["figures"]][[plotName]][["obj"]]$subplots[[1]]
+  lineLayers <- Filter(function(layer) inherits(layer[["geom"]], "GeomLine"), plot[["layers"]])
+  unique(unlist(lapply(lineLayers, function(layer) as.character(layer[["data"]][["curve"]]))))
+}
+
+test_that("Capability plot overlays the normal distribution for every transformation (#3195)", {
+  options$lowerSpecificationLimitValue <- 1
+  options$processCapabilityPlotDistributions <- TRUE
+  for (axisModification in c("none", "compress")) {
+    options$processCapabilityPlotXAxisModification <- axisModification
+    for (transformation in c("none", "yeoJohnson", "yeoJohnsonAuto", "johnson")) {
+      options$dataTransformation <- transformation
+      options$dataTransformationLambda <- 2
+      set.seed(1)
+      results <- runAnalysis("processCapabilityStudies",
+                             "datasets/processCapabilityStudy/processCapabilityAnalysisLongFormatDebug.csv", options)
+      expected <- if (transformation %in% c("yeoJohnsonAuto", "johnson")) "sdoDist" else c("sdoDist", "sdwDist")
+      expect_equal(.capabilityPlotCurves(results), expected,
+                   label = paste("curves:", transformation, axisModification))
+    }
+  }
+})
+
+# Box-Cox with negative lambda: x^lambda is decreasing, so it is negated to keep LSL below USL
+.boxCoxNegativeLambdaOptions <- function(dataset, transformation, continuityAdjustment) {
+  options <- analysisOptions("processCapabilityStudies")
+  options$testSet <- "jaspDefault"
+  options$dataFormat <- "wideFormat"
+  options$measurementsWideFormat <- names(dataset)
+  options$axisLabels <- ""
+  options$capabilityStudyType <- "normalCapabilityAnalysis"
+  options$controlChartType <- "xBarR"
+  options$controlChart <- FALSE
+  options$histogram <- FALSE
+  options$probabilityPlot <- FALSE
+  options$dataTransformation <- transformation
+  options$dataTransformationLambda <- -1
+  options$dataTransformationContinuityAdjustment <- continuityAdjustment
+  options$lowerSpecificationLimit <- TRUE
+  options$lowerSpecificationLimitValue <- 1
+  options$upperSpecificationLimit <- TRUE
+  options$upperSpecificationLimitValue <- 4
+  options$target <- TRUE
+  options$targetValue <- 2
+  return(options)
+}
+
+.boxCoxNegativeLambdaTables <- function(results) {
+  collection <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_normalCapabilityAnalysis"]][["collection"]]
+  tableNames <- paste0("capabilityAnalysis_normalCapabilityAnalysis_",
+                       c("processSummaryTable", "capabilityTableWithin", "capabilityTableOverall", "capabilityTablePerformance"))
+  tables <- lapply(collection[tableNames], function(x) x[["data"]])
+  names(tables) <- c("summary", "within", "overall", "performance")
+  return(tables)
+}
+
+test_that("Box-Cox with negative lambda keeps specification limits in order", {
+  dataset <- data.frame(x = c(1.5, 2, 2.5, 3))
+  options <- .boxCoxNegativeLambdaOptions(dataset, "boxCox", continuityAdjustment = FALSE)
+  results <- runAnalysis("processCapabilityStudies", dataset, options)
+  tables  <- .boxCoxNegativeLambdaTables(results)
+
+  # LSL = -1^-1, target = -2^-1, USL = -4^-1; mean = -mean(1/x)
+  jaspTools::expect_equal_tables(tables[["summary"]],
+                                 list(-1, -0.475, 4, 0.14497764834111, 0.0985027580772262, -0.5, -0.25))
+  # CIs use the moving range df = 3: Cp CI = Cp * sqrt(qchisq(c(0.05, 0.95), 3) / 3), Cpk CI = Cpk +- z * sqrt(1 / (9 * 4) + Cpk^2 / (2 * 3))
+  jaspTools::expect_equal_tables(tables[["within"]],
+                                 list(1.269, 0.761, 0.181, 1.342, 1.777, 0.435, 0.761, 2.048))
+  jaspTools::expect_equal_tables(tables[["overall"]],
+                                 list(0.651, 0.275, 1.002, 0.862, 0.517, 0.075, 0.96, 1.207, 0.295, 0.517, 1.392))
+  jaspTools::expect_equal_tables(tables[["performance"]],
+                                 list(146.593, 0.049, 0, "ppm &lt; LSL", 60335.494, 11179.89, 0, "ppm &gt; USL",
+                                      60482.087, 11179.939, 0, "ppm total"))
+
+  formula <- results[["results"]][["dataTransformationContainer"]][["collection"]][["dataTransformationContainer_formula"]][["text"]]
+  expect_true(grepl("y = -x^\\lambda", formula, fixed = TRUE))
+
+  # (x^lambda - 1) / lambda is a positive affine map of -x^lambda, so capability results must be identical
+  optionsAdjusted <- .boxCoxNegativeLambdaOptions(dataset, "boxCox", continuityAdjustment = TRUE)
+  tablesAdjusted  <- .boxCoxNegativeLambdaTables(runAnalysis("processCapabilityStudies", dataset, optionsAdjusted))
+  expect_equal(tables[c("within", "overall", "performance")], tablesAdjusted[c("within", "overall", "performance")])
+})
+
+test_that("Box-Cox with negative lambda and only a lower specification limit", {
+  dataset <- data.frame(x = c(1.5, 2, 2.5, 3))
+  options <- .boxCoxNegativeLambdaOptions(dataset, "boxCox", continuityAdjustment = FALSE)
+  options$upperSpecificationLimit <- FALSE
+  options$target <- FALSE
+  tables <- .boxCoxNegativeLambdaTables(runAnalysis("processCapabilityStudies", dataset, options))
+
+  # all observations conform to LSL = 1
+  jaspTools::expect_equal_tables(tables[["overall"]], list(1.207, 0.351, 2.063, 1.207))
+  jaspTools::expect_equal_tables(tables[["within"]], list(1.777, 0.553, 3.001, 1.777))
+  jaspTools::expect_equal_tables(tables[["performance"]],
+                                 list(146.593, 0.049, 0, "ppm &lt; LSL", "*", "*", "*", "ppm &gt; USL",
+                                      146.593, 0.049, 0, "ppm total"))
+})
+
+test_that("Box-Cox (auto) with negative estimated lambda keeps specification limits in order", {
+  dataset <- data.frame(x1 = c(1.1, 1.3, 1.5, 2.0, 3.0), x2 = c(1.2, 1.4, 1.7, 2.4, 4.5))
+  options <- .boxCoxNegativeLambdaOptions(dataset, "boxCoxAuto", continuityAdjustment = FALSE)
+  options$upperSpecificationLimitValue <- 5
+  options$target <- FALSE
+  results <- runAnalysis("processCapabilityStudies", dataset, options)
+  tables  <- .boxCoxNegativeLambdaTables(results)
+
+  lambda <- results[["results"]][["dataTransformationContainer"]][["collection"]][["dataTransformationContainer_table"]][["data"]][[1]][["value"]]
+  # lambda by subgroup (row) = car::powerTransform / MASS::boxcox = -1.408
+  expect_equal(lambda, -1.40817809818093)
+  jaspTools::expect_equal_tables(tables[["summary"]],
+                                 list(-1, -0.500177210010711, 10, 0.248728228973728, 0.0777554521491026, -0.103687343676668))
+  jaspTools::expect_equal_tables(tables[["overall"]], list(0.601, 0.531, 0.262, 0.801, 0.67, 0.365, 0.531, 0.823))
+  jaspTools::expect_equal_tables(tables[["performance"]],
+                                 list(22241.34, 0, 0, "ppm &lt; LSL", 55460.332, 0.171, 0, "ppm &gt; USL",
+                                      77701.673, 0.171, 0, "ppm total"))
+
+  optionsAdjusted <- options
+  optionsAdjusted$dataTransformationContinuityAdjustment <- TRUE
+  tablesAdjusted  <- .boxCoxNegativeLambdaTables(runAnalysis("processCapabilityStudies", dataset, optionsAdjusted))
+  expect_equal(tables[c("within", "overall", "performance")], tablesAdjusted[c("within", "overall", "performance")])
+})
+
+test_that("Box-Cox with negative lambda, shift and only an upper specification limit", {
+  dataset <- data.frame(x = c(1.5, 2, 2.5, 3))
+  options <- .boxCoxNegativeLambdaOptions(dataset, "boxCox", continuityAdjustment = FALSE)
+  options$dataTransformationShift <- 1
+  options$lowerSpecificationLimit <- FALSE
+  options$upperSpecificationLimitValue <- 3.5
+  options$target <- FALSE
+  results <- runAnalysis("processCapabilityStudies", dataset, options)
+  tables  <- .boxCoxNegativeLambdaTables(results)
+
+  # USL = -(3.5 + 1)^-1; PpU = (USL - mean) / (3 * sd) with mean = -mean(1 / (x + 1))
+  jaspTools::expect_equal_tables(tables[["summary"]],
+                                 list(-0.317261904761905, 4, 0.0648672986944061, 0.0443262411347518, -0.222222222222222))
+  jaspTools::expect_equal_tables(tables[["overall"]], list(0.488, 0.061, 0.916, 0.488))
+  jaspTools::expect_equal_tables(tables[["within"]], list(0.715, 0.162, 1.267, 0.715))
+  jaspTools::expect_equal_tables(tables[["performance"]],
+                                 list("*", "*", "*", "ppm &lt; LSL", 71441.345, 16012.628, 0, "ppm &gt; USL",
+                                      71441.345, 16012.628, 0, "ppm total"))
+
+  formula <- results[["results"]][["dataTransformationContainer"]][["collection"]][["dataTransformationContainer_formula"]][["text"]]
+  expect_true(grepl("y = -(x+\\text{shift})^\\lambda", formula, fixed = TRUE))
+
+  optionsAdjusted <- options
+  optionsAdjusted$dataTransformationContinuityAdjustment <- TRUE
+  tablesAdjusted  <- .boxCoxNegativeLambdaTables(runAnalysis("processCapabilityStudies", dataset, optionsAdjusted))
+  expect_equal(tables[c("within", "overall", "performance")], tablesAdjusted[c("within", "overall", "performance")])
 })
 
 test_that("Thin x-axis labels snapshot matches", {
@@ -4650,4 +4704,196 @@ test_that("Pooled standard deviation matches the textbook pooled-SD formula", {
                          sqrt(2.5))
   testthat::expect_equal(jaspQualityControl:::.sdXbar(df, type = "pooled", unbiasingConstantUsed = TRUE),
                          sqrt(2.5) / c4)
+})
+
+##### X-axis limits of non-normal capability plot ####
+# Without historical params, the axis must not be stretched towards the (default) historical value.
+# The near-normal columns lie far from zero, where the stretching squeezed histogram and density into a thin strip.
+xAxisCases <- data.frame(column = c("weibull", "nearNormal100", "nearNormal1000", "nearNormal10000"),
+                         lsl    = c(5, 80, 980, 9900),
+                         usl    = c(150, 120, 1020, 10100))
+xAxisData <- read.csv(testthat::test_path("datasets/processCapabilityStudy/processCapabilityWeibullAxisDebug.csv"))
+for (distribution in c("weibull", "lognormal")) {
+  for (i in seq_len(nrow(xAxisCases))) {
+    column <- xAxisCases$column[i]
+    options <- analysisOptions("processCapabilityStudies")
+    options$testSet <- "jaspDefault"
+    options$measurementLongFormat <- column
+    options$subgroupSizeType <- "manual"
+    options$manualSubgroupSizeValue <- 5
+    options$probabilityPlotRankMethod <- "bernard"
+    options$controlChartType <- "xBarR"
+    options$capabilityStudyType <- "nonNormalCapabilityAnalysis"
+    options$nonNormalDistribution <- distribution
+    options$lowerSpecificationLimit <- TRUE
+    options$upperSpecificationLimit <- TRUE
+    options$lowerSpecificationLimitValue <- xAxisCases$lsl[i]
+    options$upperSpecificationLimitValue <- xAxisCases$usl[i]
+    set.seed(1)
+    results <- runAnalysis("processCapabilityStudies",
+                           testthat::test_path("datasets/processCapabilityStudy/processCapabilityWeibullAxisDebug.csv"), options)
+
+    test_that(sprintf("(%s) X-axis of capability plot is not stretched towards zero without historical parameters: %s", distribution, column), {
+      plotName <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis_capabilityPlot"]][["data"]]
+      testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+      xLimits <- testPlot$subplots[[1]]$scales$get_scales("x")$limits
+      values <- xAxisData[[column]]
+      testthat::expect_gt(xLimits[1], min(values, xAxisCases$lsl[i]) - 3 * sd(values))
+    })
+  }
+}
+
+##### X-axis of probability plot on the log scale (Weibull, lognormal) ####
+test_that("Log-scale probability plot axis fits the data and has round ticks on the measurement scale", {
+  dataSets <- list(near100 = qnorm(ppoints(100), mean = 100, sd = 5), near10000 = qnorm(ppoints(100), mean = 10000, sd = 20),
+                   wide = qweibull(ppoints(100), shape = 2, scale = 50), small = qweibull(ppoints(100), shape = 2, scale = 0.2),
+                   report = c(3.6, 4, 5, 6, 7, 8, 12.4), onTicks = c(1, 4, 10), decades = 10^(-3:4),
+                   smallUnits = c(0.00012, 0.0006), largeUnits = c(2.1e5, 9e5))
+  expected <- list(near100 = seq(85, 115, 5), near10000 = seq(9940, 10060, 20), wide = c(5, 10, 20, 50, 100),
+                   small = c(0.01, 0.02, 0.05, 0.1, 0.2, 0.5), report = seq(4, 14, 2), onTicks = c(1, 2, 4, 6, 8, 10),
+                   decades = 10^(-3:4),
+                   # long labels: ticks whose label would touch the previous one are left out
+                   smallUnits = c(1, 2, 3, 5) * 1e-4, largeUnits = c(2, 3, 4, 6, 8) * 1e5)
+  for (name in names(dataSets)) {
+    x <- dataSets[[name]]
+    axis <- jaspQualityControl:::.qcProbabilityPlotXAxis(log(x), logarithmic = TRUE, decimals = 3)
+    # the axis spans the data (no value is dropped); ticks far beyond the data on the log scale are left out
+    testthat::expect_lte(axis$limits[1], min(log(x)), label = name)
+    testthat::expect_gte(axis$limits[2], max(log(x)), label = name)
+    testthat::expect_equal(exp(axis$breaks), expected[[name]], info = name)
+    testthat::expect_identical(axis$labels, jaspQualityControl:::.qcProbabilityTickLabels(expected[[name]], 3), info = name)
+  }
+})
+
+for (distribution in c("weibull", "lognormal")) {
+  options <- analysisOptions("processCapabilityStudies")
+  options$testSet <- "jaspDefault"
+  options$measurementLongFormat <- "x"
+  options$subgroupSizeType <- "manual"
+  options$manualSubgroupSizeValue <- 5
+  options$probabilityPlotRankMethod <- "bernard"
+  options$controlChartType <- "xBarR"
+  options$capabilityStudyType <- "nonNormalCapabilityAnalysis"
+  options$nonNormalDistribution <- distribution
+  options$nullDistribution <- distribution
+  options$lowerSpecificationLimit <- TRUE
+  options$upperSpecificationLimit <- TRUE
+  options$lowerSpecificationLimitValue <- 80
+  options$upperSpecificationLimitValue <- 120
+  dataNearHundred <- data.frame(x = qnorm(ppoints(100), mean = 100, sd = 5))
+  set.seed(1)
+  results <- runAnalysis("processCapabilityStudies", dataNearHundred, options)
+
+  test_that(sprintf("(%s) X-axis of probability plot is not stretched far beyond the data", distribution), {
+    plotName <- results[["results"]][["probabilityContainer"]][["collection"]][["probabilityContainer_ProbabilityPlot"]][["data"]]
+    testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+    xLimits <- testPlot$subplots[[1]]$scales$get_scales("x")$limits
+    testthat::expect_gt(diff(range(log(dataNearHundred$x))) / diff(xLimits), 0.75)
+  })
+}
+
+# Non-normal capability: PpU and Pp stay finite when USL lies far in a tail of the fitted distribution ####
+# Each USL lies about 10 SDs (normal equivalent) from the fitted distribution's centre, where one of P(X <= USL) and P(X > USL)
+# rounds to 1: above the process for the capable cases, below it for the last case.
+# Reference: Z_USL with pnorm(Z_USL) = P(X <= USL) from the smaller tail, Z_LSL = qnorm(P(X < LSL)), PpU = Z_USL/3, PpL = -Z_LSL/3,
+# Pp = (Z_USL - Z_LSL)/6, evaluated at the fitted parameters reported in the summary table.
+farTailCases <- list(
+  list(distribution = "lognormal",           x = qlnorm(ppoints(100), meanlog = 2, sdlog = 0.2),          lsl = 3,    usl = 60),
+  list(distribution = "weibull",             x = qweibull(ppoints(100), shape = 5, scale = 8),            lsl = 3,    usl = 18),
+  list(distribution = "3ParameterLognormal", x = 5 + qlnorm(ppoints(100), meanlog = 1, sdlog = 0.3),      lsl = 6,    usl = 70),
+  list(distribution = "3ParameterWeibull",   x = 5 + qweibull(ppoints(100), shape = 2, scale = 3),        lsl = 5.5,  usl = 27),
+  list(distribution = "gamma",               x = qgamma(ppoints(100), shape = 25, scale = 0.3),           lsl = 3,    usl = 30),
+  list(distribution = "exponential",         x = qexp(ppoints(100), rate = 1/2),                          lsl = 0.01, usl = 110),
+  list(distribution = "logistic",            x = qlogis(ppoints(100), location = 7.5, scale = 0.5),       lsl = 3,    usl = 35),
+  list(distribution = "loglogistic",         x = flexsurv::qllogis(ppoints(100), shape = 8, scale = 7.4), lsl = 3,    usl = 7000),
+  list(distribution = "lognormal",           x = qlnorm(ppoints(100), meanlog = 2, sdlog = 0.2),          lsl = 0.5,  usl = 1)
+)
+farTailCdf <- function(distribution, q, beta, theta, threshold, lower.tail) {
+  switch(distribution,
+         lognormal             = plnorm(q, meanlog = beta, sdlog = theta, lower.tail = lower.tail),
+         weibull               = pweibull(q, shape = beta, scale = theta, lower.tail = lower.tail),
+         "3ParameterLognormal" = plnorm(q - threshold, meanlog = beta, sdlog = theta, lower.tail = lower.tail),
+         "3ParameterWeibull"   = pweibull(q - threshold, shape = beta, scale = theta, lower.tail = lower.tail),
+         gamma                 = pgamma(q, shape = beta, scale = theta, lower.tail = lower.tail),
+         exponential           = pexp(q, rate = 1/theta, lower.tail = lower.tail),
+         logistic              = plogis(q, location = beta, scale = theta, lower.tail = lower.tail),
+         loglogistic           = flexsurv::pllogis(q, shape = 1/theta, scale = exp(beta), lower.tail = lower.tail))
+}
+# table values are rounded to .numDecimals (at least 2) before they are returned
+expectRoundedValue <- function(actual, reference) expect_lt(abs(actual - reference), 0.006)
+for (farTailCase in farTailCases) {
+  distribution <- farTailCase$distribution
+  options <- analysisOptions("processCapabilityStudies")
+  options$testSet <- "jaspDefault"
+  options$measurementLongFormat <- "x"
+  options$subgroupSizeType <- "manual"
+  options$manualSubgroupSizeValue <- 5
+  options$probabilityPlotRankMethod <- "bernard"
+  options$controlChartType <- "xBarR"
+  options$capabilityStudyType <- "nonNormalCapabilityAnalysis"
+  options$nonNormalDistribution <- distribution
+  options$nullDistribution <- if (distribution %in% c("lognormal", "weibull", "3ParameterLognormal", "3ParameterWeibull")) distribution else "normal"
+  options$nonNormalMethod <- "nonConformance"
+  options$lowerSpecificationLimit <- TRUE
+  options$upperSpecificationLimit <- TRUE
+  options$lowerSpecificationLimitValue <- farTailCase$lsl
+  options$upperSpecificationLimitValue <- farTailCase$usl
+  set.seed(1)
+  results <- runAnalysis("processCapabilityStudies", data.frame(x = farTailCase$x), options)
+
+  test_that(sprintf("(%s, USL = %s) PpU and Pp are finite when USL lies far in a tail", distribution, farTailCase$usl), {
+    nonNormalContainer <- results[["results"]][["capabilityAnalysis"]][["collection"]][["capabilityAnalysis_nonNormalCapabilityAnalysis"]][["collection"]]
+    fit         <- nonNormalContainer[["capabilityAnalysis_nonNormalCapabilityAnalysis_summaryTableNonNormal"]][["data"]][[1]]
+    performance <- nonNormalContainer[["capabilityAnalysis_nonNormalCapabilityAnalysis_overallCapabilityNonNormal"]][["data"]][[1]]
+    pBelowUsl <- farTailCdf(distribution, farTailCase$usl, fit[["beta"]], fit[["theta"]], fit[["threshold"]], lower.tail = TRUE)
+    pAboveUsl <- farTailCdf(distribution, farTailCase$usl, fit[["beta"]], fit[["theta"]], fit[["threshold"]], lower.tail = FALSE)
+    pBelowLsl <- farTailCdf(distribution, farTailCase$lsl, fit[["beta"]], fit[["theta"]], fit[["threshold"]], lower.tail = TRUE)
+    zUsl <- if (pAboveUsl < pBelowUsl) qnorm(pAboveUsl, lower.tail = FALSE) else qnorm(pBelowUsl)
+    zLsl <- qnorm(pBelowLsl)
+    expect_gt(abs(zUsl), 8.5)
+    expect_true(is.finite(performance[["ppu"]]))
+    expect_true(is.finite(performance[["pp"]]))
+    expectRoundedValue(performance[["ppu"]], zUsl / 3)
+    expectRoundedValue(performance[["ppl"]], -zLsl / 3)
+    expectRoundedValue(performance[["pp"]],  (zUsl - zLsl) / 6)
+    expectRoundedValue(performance[["ppk"]], min(zUsl, -zLsl) / 3)
+  })
+}
+
+# Recurring stage (A, B, A): test results use the label of the flagged subgroup (jasp-issues#4672) ####
+# A new stage starts at each change of the stage value, so the chart shows the rows in their order: A (R1-R3),
+# B (R4-R9), A (R10-R12). In stage B, R4 is above and R5, R7-R9 are below the limits.
+interleavedStagesDataset <- data.frame(
+  Stage = rep(c("A", "B", "A"), c(3, 6, 3)),
+  Label = paste0("R", 1:12),
+  M1    = c(10, 8, 10, 40, 10, 9, 10, 8, 10, 9, 10, 8),
+  M2    = c(11, 13, 11, 41, 11, 14, 11, 13, 11, 14, 11, 13)
+)
+options <- analysisOptions("processCapabilityStudies")
+options$dataFormat <- "wideFormat"
+options$measurementsWideFormat <- c("M1", "M2")
+options$stagesWideFormat <- "Stage"
+options$axisLabels <- "Label"
+options$capabilityStudyType <- "normalCapabilityAnalysis"
+options$controlChartType <- "xBarR"
+options$lowerSpecificationLimit <- TRUE
+options$upperSpecificationLimit <- TRUE
+options$lowerSpecificationLimitValue <- 0
+options$upperSpecificationLimitValue <- 50
+options$testSet <- "custom"
+options$rule1 <- TRUE
+options$rule2 <- FALSE
+options$rule3 <- FALSE
+options$rule4 <- FALSE
+options$rule5 <- FALSE
+options$rule6 <- FALSE
+options$rule7 <- FALSE
+options$rule8 <- FALSE
+set.seed(1)
+results <- runAnalysis("processCapabilityStudies", interleavedStagesDataset, options)
+
+test_that("WF recurring stage - x-bar chart test results use the flagged subgroup's label", {
+  table <- results[["results"]][["xBar"]][["collection"]][["xBar_tableXBar"]][["data"]]
+  jaspTools::expect_equal_tables(table, list("B", "Point 4 (R4)", "", "Point 5 (R5)", "", "Point 7 (R7)", "",
+                                        "Point 8 (R8)", "", "Point 9 (R9)"))
 })

@@ -69,7 +69,7 @@ msgstr "u 控制图"
 
 msgctxt "attributesCharts|"
 msgid "X-mR chart"
-msgstr "单值移动极差控制图"
+msgstr "单值-移动极差控制图"
 
 msgctxt "doeFactorial|"
 msgid "Name"
@@ -125,7 +125,7 @@ msgstr "偏倚表"
 
 msgctxt "msaGaugeLinearity|"
 msgid "Plots"
-msgstr "图形"
+msgstr "绘图"
 
 msgctxt "msaGaugeLinearity|"
 msgid "Linearity and bias graph"
@@ -261,7 +261,7 @@ msgstr "手动"
 
 msgctxt "msaType1Gauge|"
 msgid "Number of bins"
-msgstr "长条形数量"
+msgstr "箱数"
 
 msgctxt "msaType1Gauge|"
 msgid "Display mean"
@@ -297,7 +297,7 @@ msgstr "过程能力图"
 
 msgctxt "processCapabilityStudies|"
 msgid "Number of bins"
-msgstr "长条型数量"
+msgstr "箱数"
 
 msgctxt "processCapabilityStudies|"
 msgid "Process capability tables"
@@ -433,7 +433,7 @@ msgstr "显示数据"
 
 msgctxt "probabilityOfDetection|"
 msgid "Rugs"
-msgstr "Rugs"
+msgstr "格子"
 
 msgctxt "probabilityOfDetection|"
 msgid "Points"
@@ -573,7 +573,7 @@ msgstr "运行序"
 
 msgctxt "definitiveScreeningAnalysis|"
 msgid "Alpha level:"
-msgstr "Alpha水平:"
+msgstr "Alpha 水平："
 
 msgctxt "definitiveScreeningAnalysis|"
 msgid "Pareto plot of standardized effects"
@@ -811,7 +811,7 @@ msgstr "删除交互用 Alpha"
 
 msgctxt "msaGaugeRR|"
 msgid "Components of variation"
-msgstr "方差分量"
+msgstr "变异分量"
 
 msgctxt "msaGaugeRR|"
 msgid "Title"
@@ -847,7 +847,7 @@ msgstr "极差图"
 
 msgctxt "msaType1Gauge|"
 msgid "Tolerance range"
-msgstr "容差范围"
+msgstr "公差范围"
 
 msgctxt "msaType1Gauge|"
 msgid "Percent of tolerance for Cg"
@@ -895,7 +895,7 @@ msgstr "已知参数"
 
 msgctxt "variablesChartsSubgroups|"
 msgid "Mean"
-msgstr "平均值"
+msgstr "均值"
 
 msgctxt "variablesChartsSubgroups|"
 msgid "Standard deviation"
@@ -951,7 +951,7 @@ msgstr "时间"
 
 msgctxt "attributesCharts|"
 msgid "Frequency"
-msgstr "频次"
+msgstr "频率"
 
 msgctxt "attributesCharts|"
 msgid "Show Report"
@@ -1219,7 +1219,7 @@ msgstr "高"
 
 msgctxt "doeScreening|"
 msgid "Number of factors"
-msgstr "因子数量"
+msgstr "因子数"
 
 msgctxt "doeScreening|"
 msgid "Design Display"
@@ -1239,11 +1239,11 @@ msgstr "类型 3 研究（自动设备）"
 
 msgctxt "msaGaugeRR|"
 msgid "Tolerance width"
-msgstr "容差宽度"
+msgstr "公差宽度"
 
 msgctxt "msaGaugeRR|"
 msgid "Measurements by part plot"
-msgstr "按零件图测量值"
+msgstr "按零件测量值图"
 
 msgctxt "msaGaugeRR|"
 msgid "Measurements by operator plot"
@@ -1267,7 +1267,7 @@ msgstr "按零件测量值图"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Measurements by operator plot"
-msgstr "按零件测量值图"
+msgstr "按操作者测量值图"
 
 msgctxt "msaType1Gauge|"
 msgid "Measurement"
@@ -1299,7 +1299,7 @@ msgstr "选择报告组成部分"
 
 msgctxt "msaGaugeRR|"
 msgid "Show components of variation"
-msgstr "显示变差分量"
+msgstr "显示变异分量"
 
 msgctxt "msaGaugeRR|"
 msgid "Show measurements by part"
@@ -1327,11 +1327,11 @@ msgstr "显示报告元数据"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Select Report Components"
-msgstr "显示报告组成部分"
+msgstr "选择报告组成部分"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Show components of variation"
-msgstr "显示变差分量"
+msgstr "显示变异分量"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Show measurements by operator"
@@ -1339,7 +1339,7 @@ msgstr "显示按操作者的测量值"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Show average chart by operator"
-msgstr "显示按操作者的平均值"
+msgstr "显示按操作者的均值"
 
 msgctxt "processCapabilityStudies|"
 msgid "Moving range length"
@@ -1388,7 +1388,7 @@ msgstr "区组"
 
 msgctxt "doeResponseSurfaceMethodology|"
 msgid "Total"
-msgstr "总合"
+msgstr "总计"
 
 msgctxt "doeResponseSurfaceMethodology|"
 msgid "Cube"
@@ -1400,7 +1400,7 @@ msgstr "轴点"
 
 msgctxt "doeResponseSurfaceMethodology|"
 msgid "Alpha"
-msgstr "Alpha"
+msgstr "Alpha 水平"
 
 msgctxt "doeResponseSurfaceMethodology|"
 msgid "Centre points"
@@ -1428,7 +1428,7 @@ msgstr "面心"
 
 msgctxt "doeResponseSurfaceMethodology|"
 msgid "Custom"
-msgstr "定制"
+msgstr "自定义"
 
 msgctxt "doeResponseSurfaceMethodology|"
 msgid "Cube block"
@@ -1481,7 +1481,7 @@ msgstr "组成部分"
 #, qt-format
 msgctxt "doeFactorial|"
 msgid "Level %1"
-msgstr "水平%1"
+msgstr "水平 %1"
 
 msgctxt "doeFactorial|"
 msgid "Design Table"
@@ -1514,10 +1514,6 @@ msgstr "每个区组的中心点"
 msgctxt "doeFactorial|"
 msgid "Replications"
 msgstr "复制"
-
-msgctxt "doeFactorial|"
-msgid "Repetitions"
-msgstr "重复"
 
 msgctxt "doeFull|"
 msgid "Number of replications"
@@ -1609,7 +1605,7 @@ msgstr "显示回归公式"
 
 msgctxt "doeAnalysis|"
 msgid "Plots"
-msgstr "图形"
+msgstr "绘图"
 
 msgctxt "doeAnalysis|"
 msgid "Contour/surface plots"
@@ -1665,7 +1661,7 @@ msgstr "显示报告元数据"
 
 msgctxt "variablesChartsIndividuals|"
 msgid "Select Report Components"
-msgstr "选择报告内容"
+msgstr "选择报告组成部分"
 
 msgctxt "variablesChartsIndividuals|"
 msgid "Show X-mR chart"
@@ -1677,7 +1673,7 @@ msgstr "显示自相关图"
 
 msgctxt "attributesCharts|"
 msgid "Total"
-msgstr "总合"
+msgstr "总计"
 
 msgctxt "attributesCharts|"
 msgid "Laney p'(p-prime) chart"
@@ -1717,14 +1713,12 @@ msgstr "测量"
 
 msgctxt "msaTestRetest|"
 msgid "Scatter plot measurement"
-msgstr ""
+msgstr "散点图测量"
 
-#, fuzzy
 msgctxt "msaTestRetest|"
 msgid "Fit line"
 msgstr "拟合线"
 
-#, fuzzy
 msgctxt "msaTestRetest|"
 msgid "Display all measurements"
 msgstr "显示所有测量值"
@@ -1736,153 +1730,144 @@ msgstr "红绿灯图"
 
 msgctxt "processCapabilityStudies|"
 msgid "Subgroup"
-msgstr ""
+msgstr "子组"
 
-#, fuzzy
 msgctxt "processCapabilityStudies|"
 msgid "Title"
 msgstr "标题"
 
-#, fuzzy
 msgctxt "processCapabilityStudies|"
 msgid "Reported by"
 msgstr "报告人"
 
 msgctxt "variablesChartsIndividuals|"
 msgid "Stage"
-msgstr ""
+msgstr "阶段"
 
 msgctxt "variablesChartsSubgroups|"
 msgid "Subgroup size"
-msgstr ""
+msgstr "子组大小"
 
 msgctxt "variablesChartsSubgroups|"
 msgid "Stages"
-msgstr ""
+msgstr "阶段"
 
 msgctxt "variablesChartsSubgroups|"
 msgid "Unequal subgroup sizes"
-msgstr ""
+msgstr "不等子组大小"
 
 msgctxt "variablesChartsSubgroups|"
 msgid "Use actual sizes"
-msgstr ""
+msgstr "使用实际大小"
 
 msgctxt "variablesChartsSubgroups|"
 msgid "Use fixed subgroup size"
-msgstr ""
+msgstr "使用固定子组大小"
 
-#, fuzzy
 msgctxt "variablesChartsSubgroups|"
 msgid "Advanced Options"
-msgstr "高级设置"
+msgstr "高级选项"
 
 msgctxt "attributesCharts|"
 msgid "Timestamp (optional)"
 msgstr "时间戳（可选）"
 
-#, fuzzy
 msgctxt "attributesCharts|"
 msgid "Show report metadata"
 msgstr "显示报告元数据"
 
 msgctxt "attributesCharts|"
 msgid "Report for Attribute Control Charts"
-msgstr ""
+msgstr "属性控制图报告"
 
 msgctxt "attributesCharts|"
 msgid "Performed by"
-msgstr ""
+msgstr "执行人"
 
 msgctxt "attributesCharts|"
 msgid "Analyst"
-msgstr ""
+msgstr "分析员"
 
-#, fuzzy
 msgctxt "msaGaugeRR|"
 msgid "Gauge r&R Report"
 msgstr "量具 r&R 报告"
 
 msgctxt "msaGaugeRR|"
 msgid "Part name"
-msgstr ""
+msgstr "零件名称"
 
 msgctxt "msaGaugeRR|"
 msgid "Characteristic"
-msgstr ""
+msgstr "特性"
 
 msgctxt "msaGaugeRR|"
 msgid "Gauge number"
-msgstr ""
+msgstr "量具编号"
 
 msgctxt "msaGaugeRR|"
 msgid "Number"
-msgstr ""
+msgstr "编号"
 
-#, fuzzy
 msgctxt "msaGaugeRR|"
 msgid "Tolerance"
 msgstr "公差"
 
 msgctxt "msaGaugeRR|"
 msgid "Location"
-msgstr ""
+msgstr "地点"
 
 msgctxt "msaGaugeRR|"
 msgid "Performed by"
-msgstr ""
+msgstr "执行人"
 
 msgctxt "msaGaugeRR|"
 msgid "Analyst"
-msgstr ""
+msgstr "分析员"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Part name"
-msgstr ""
+msgstr "零件名称"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Characteristic"
-msgstr ""
+msgstr "特性"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Gauge number"
-msgstr ""
+msgstr "量具编号"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Number"
-msgstr ""
+msgstr "编号"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Location"
-msgstr ""
+msgstr "地点"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Performed by"
-msgstr ""
+msgstr "执行人"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Analyst"
-msgstr ""
+msgstr "分析员"
 
 msgctxt "processCapabilityStudies|"
 msgid "Stages"
-msgstr ""
+msgstr "阶段"
 
-#, fuzzy
 msgctxt "processCapabilityStudies|"
 msgid "Timestamp (optional)"
 msgstr "时间戳（可选）"
 
-#, fuzzy
 msgctxt "processCapabilityStudies|"
 msgid "Specify subgroups"
 msgstr "指定子组"
 
 msgctxt "processCapabilityStudies|"
 msgid "Subgroup size"
-msgstr ""
+msgstr "子组大小"
 
-#, fuzzy
 msgctxt "processCapabilityStudies|"
 msgid "Through grouping variable"
 msgstr "通过分组变量"
@@ -1893,107 +1878,107 @@ msgstr ""
 
 msgctxt "processCapabilityStudies|"
 msgid "Same subgroup value"
-msgstr ""
+msgstr "相同子组值"
 
 msgctxt "processCapabilityStudies|"
 msgid "Unequal subgroup sizes"
-msgstr ""
+msgstr "不等子组大小"
 
 msgctxt "processCapabilityStudies|"
 msgid "Use actual sizes"
-msgstr ""
+msgstr "使用实际大小"
 
 msgctxt "processCapabilityStudies|"
 msgid "Use fixed subgroup size"
-msgstr ""
+msgstr "使用固定子组大小"
 
 msgctxt "processCapabilityStudies|"
 msgid "Process capability options"
-msgstr ""
+msgstr "过程能力选项"
 
 msgctxt "processCapabilityStudies|"
 msgid "Non-normal capability statistics"
-msgstr ""
+msgstr "非正态能力统计量"
 
 msgctxt "processCapabilityStudies|"
 msgid "Capability study"
-msgstr ""
+msgstr "能力研究"
 
 msgctxt "processCapabilityStudies|"
 msgid "Boundary"
-msgstr ""
+msgstr "边界"
 
 msgctxt "processCapabilityStudies|"
 msgid "Overlay distribution"
-msgstr ""
+msgstr "叠加分布"
 
 msgctxt "processCapabilityStudies|"
 msgid "Display specification limits"
-msgstr ""
+msgstr "显示规格限"
 
 msgctxt "processCapabilityStudies|"
 msgid "X-bar & R control chart"
-msgstr ""
+msgstr "X̄ 与 R 控制图"
 
 msgctxt "processCapabilityStudies|"
 msgid "X-bar & s control chart"
-msgstr ""
+msgstr "X̄ 与 s 控制图"
 
 msgctxt "processCapabilityStudies|"
 msgid "X-mR control chart"
-msgstr ""
+msgstr "单值-移动极差控制图"
 
 msgctxt "processCapabilityStudies|"
 msgid "X-bar & mR control chart"
-msgstr ""
+msgstr "X̄ 与 mR 控制图"
 
 msgctxt "processCapabilityStudies|"
 msgid "Process capability report"
-msgstr ""
+msgstr "过程能力报告"
 
 msgctxt "processCapabilityStudies|"
 msgid "Location"
-msgstr ""
+msgstr "地点"
 
 msgctxt "processCapabilityStudies|"
 msgid "Line"
-msgstr ""
+msgstr "线"
 
 msgctxt "processCapabilityStudies|"
 msgid "Machine"
-msgstr ""
+msgstr "机器"
 
 msgctxt "processCapabilityStudies|"
 msgid "Variable"
-msgstr ""
+msgstr "变量"
 
 msgctxt "processCapabilityStudies|"
 msgid "Process"
-msgstr ""
+msgstr "过程"
 
 msgctxt "processCapabilityStudies|"
 msgid "Conclusion"
-msgstr ""
+msgstr "结论"
 
 msgctxt "processCapabilityStudies|"
 msgid "Select report components"
-msgstr ""
+msgstr "选择报告组件"
 
 msgctxt "processCapabilityStudies|"
 msgid "Advanced options"
-msgstr ""
+msgstr "高级选项"
 
 msgctxt "processCapabilityStudies|"
 msgid "Histogram bin boundaries"
-msgstr ""
+msgstr "直方图箱边界"
 
 msgctxt "processCapabilityStudies|"
 msgid "Left open"
-msgstr ""
+msgstr "左开"
 
 msgctxt "processCapabilityStudies|"
 msgid "Right open"
-msgstr ""
+msgstr "右开"
 
 msgctxt "processCapabilityStudies|"
 msgid "Method for estimating within subgroup std. dev. for subgroup size"
@@ -2009,90 +1994,84 @@ msgstr ""
 
 msgctxt "processCapabilityStudies|"
 msgid "R-bar"
-msgstr ""
+msgstr "R 均值"
 
 msgctxt "processCapabilityStudies|"
 msgid "S-bar"
-msgstr ""
+msgstr "S̄"
 
 msgctxt "processCapabilityStudies|"
 msgid "Mean moving range"
-msgstr ""
+msgstr "平均移动极差"
 
 msgctxt "processCapabilityStudies|"
 msgid "Use unbiasing constant"
-msgstr ""
+msgstr "使用无偏常数"
 
 msgctxt "processCapabilityStudies|"
 msgid "Number of std. dev. for calculation of control limits"
-msgstr ""
+msgstr "计算控制限所用的标准差倍数"
 
-#, fuzzy
 msgctxt "variablesChartsIndividuals|"
 msgid "Timestamp (optional)"
 msgstr "时间戳（可选）"
 
-#, fuzzy
 msgctxt "variablesChartsIndividuals|"
 msgid "Variable Charts for Subgroups Report"
 msgstr "子组的变量控制图报告"
 
 msgctxt "variablesChartsIndividuals|"
 msgid "Chart name"
-msgstr ""
+msgstr "图名称"
 
-#, fuzzy
 msgctxt "variablesChartsIndividuals|"
 msgid "Name of the chart"
 msgstr "图表名称"
 
-#, fuzzy
 msgctxt "variablesChartsIndividuals|"
 msgid "Sub-title"
 msgstr "副标题"
 
 msgctxt "variablesChartsIndividuals|"
 msgid "Measurement name"
-msgstr ""
+msgstr "测量名称"
 
 msgctxt "variablesChartsIndividuals|"
 msgid "Footnote"
-msgstr ""
+msgstr "脚注"
 
 msgctxt "variablesChartsIndividuals|"
 msgid "Comment"
-msgstr ""
+msgstr "备注"
 
 msgctxt "variablesChartsIndividuals|"
 msgid "Location"
-msgstr ""
+msgstr "地点"
 
 msgctxt "variablesChartsIndividuals|"
 msgid "Performed by"
-msgstr ""
+msgstr "执行人"
 
 msgctxt "variablesChartsIndividuals|"
 msgid "Analyst"
-msgstr ""
+msgstr "分析员"
 
 msgctxt "variablesChartsIndividuals|"
 msgid "Date printed"
-msgstr ""
+msgstr "打印日期"
 
 msgctxt "variablesChartsIndividuals|"
 msgid "Today"
-msgstr ""
+msgstr "今天"
 
-#, fuzzy
 msgctxt "variablesChartsIndividuals|"
 msgid "Advanced Options"
-msgstr "高级设置"
+msgstr "高级选项"
 
 msgctxt "variablesChartsIndividuals|"
 msgid "Number of std. dev. for calculation of control limits"
-msgstr ""
+msgstr "计算控制限所用的标准差倍数"
 
-#, fuzzy
 msgctxt "variablesChartsSubgroups|"
 msgid "Timestamp (optional)"
 msgstr "时间戳（可选）"
@@ -2103,319 +2082,287 @@ msgstr ""
 
 msgctxt "variablesChartsSubgroups|"
 msgid "Same subgroup value"
-msgstr ""
+msgstr "相同子组值"
 
 msgctxt "variablesChartsSubgroups|"
 msgid "Control charts"
-msgstr ""
+msgstr "控制图"
 
-#, fuzzy
 msgctxt "variablesChartsSubgroups|"
 msgid "Show report metadata"
 msgstr "显示报告元数据"
 
 msgctxt "variablesChartsSubgroups|"
 msgid "Chart name"
-msgstr ""
+msgstr "图名称"
 
 msgctxt "variablesChartsSubgroups|"
 msgid "Measurement name"
-msgstr ""
+msgstr "测量名称"
 
 msgctxt "variablesChartsSubgroups|"
 msgid "Footnote"
-msgstr ""
+msgstr "脚注"
 
 msgctxt "variablesChartsSubgroups|"
 msgid "Comment"
-msgstr ""
+msgstr "备注"
 
 msgctxt "variablesChartsSubgroups|"
 msgid "Location"
-msgstr ""
+msgstr "地点"
 
 msgctxt "variablesChartsSubgroups|"
 msgid "Performed by"
-msgstr ""
+msgstr "执行人"
 
 msgctxt "variablesChartsSubgroups|"
 msgid "Analyst"
-msgstr ""
+msgstr "分析员"
 
 msgctxt "variablesChartsSubgroups|"
 msgid "Date printed"
-msgstr ""
+msgstr "打印日期"
 
 msgctxt "variablesChartsSubgroups|"
 msgid "Today"
-msgstr ""
+msgstr "今天"
 
 msgctxt "variablesChartsSubgroups|"
 msgid "Number of std. dev. for calculation of control limits"
-msgstr ""
+msgstr "计算控制限所用的标准差倍数"
 
-#, fuzzy
 msgctxt "doeAnalysis|"
 msgid "Available variables"
 msgstr "可用变量"
 
-#, fuzzy
 msgctxt "doeAnalysis|"
 msgid "Covariates"
 msgstr "协变量"
 
 msgctxt "doeAnalysis|"
 msgid "Automatically detect low/high"
-msgstr ""
+msgstr "自动检测低/高"
 
 msgctxt "doeAnalysis|"
 msgid "Manually specify low/high"
-msgstr ""
-
-msgctxt "doeAnalysis|"
-msgid "Display results in coded units"
-msgstr ""
+msgstr "手动指定低/高"
 
 msgctxt "doeAnalysis|"
 msgid "Model terms"
-msgstr ""
+msgstr "模型项"
 
 msgctxt "doeAnalysis|"
 msgid "Main and interaction terms"
-msgstr ""
+msgstr "主效应和交互作用项"
 
 msgctxt "doeAnalysis|"
 msgid "Squared terms"
-msgstr ""
+msgstr "平方项"
 
 msgctxt "doeAnalysis|"
 msgid "Pareto plot of effects"
-msgstr ""
+msgstr "效应帕累托图"
 
 msgctxt "doeAnalysis|"
 msgid "Advanced options"
-msgstr ""
+msgstr "高级选项"
 
 msgctxt "doeAnalysis|"
 msgid "Histogram bin width type"
-msgstr ""
+msgstr "直方图箱宽类型"
 
-#, fuzzy
 msgctxt "doeAnalysis|"
 msgid "Sturges"
 msgstr "Sturges"
 
-#, fuzzy
 msgctxt "doeAnalysis|"
 msgid "Scott"
 msgstr "Scott"
 
-#, fuzzy
 msgctxt "doeAnalysis|"
 msgid "Doane"
 msgstr "Doane"
 
-#, fuzzy
 msgctxt "doeAnalysis|"
 msgid "Freedman-Diaconis"
 msgstr "Freedman-Diaconis"
 
-#, fuzzy
 msgctxt "doeAnalysis|"
 msgid "Manual"
 msgstr "手动"
 
 msgctxt "doeAnalysis|"
 msgid "Number of bins"
-msgstr ""
+msgstr "箱数"
 
 msgctxt "doeAnalysis|"
 msgid "Sum of squares type"
-msgstr ""
+msgstr "平方和类型"
 
 msgctxt "doeAnalysis|"
 msgid "Type I"
-msgstr ""
+msgstr "I 型"
 
 msgctxt "doeAnalysis|"
 msgid "Type II"
-msgstr ""
+msgstr "II 型"
 
 msgctxt "doeAnalysis|"
 msgid "Type III"
-msgstr ""
+msgstr "III 型"
 
 msgctxt "doeAnalysis|"
 msgid "Use coded data to calculate squared terms"
-msgstr ""
+msgstr "使用编码数据计算平方项"
 
 msgctxt "doeFactorial|"
 msgid "General full factorial"
-msgstr ""
+msgstr "一般全因子"
 
-#, fuzzy
 msgctxt "doeResponseSurfaceMethodology|"
 msgid "Design type"
 msgstr "设计类型"
 
 msgctxt "doeResponseSurfaceMethodology|"
 msgid "Central composite design"
-msgstr ""
+msgstr "中心复合设计"
 
 msgctxt "doeResponseSurfaceMethodology|"
 msgid "Box-Behnken design"
-msgstr ""
+msgstr "Box-Behnken 设计"
 
 msgctxt "doeResponseSurfaceMethodology|"
 msgid "Maximum discrete levels"
-msgstr ""
+msgstr "最大离散水平数"
 
 msgctxt "doeResponseSurfaceMethodology|"
 msgid "Center points"
-msgstr ""
+msgstr "中心点"
 
 msgctxt "Description|"
 msgid "Analyse Design"
-msgstr ""
+msgstr "分析设计"
 
 msgctxt "doeAnalysis|"
 msgid "Residuals four-in-one plot"
-msgstr ""
+msgstr "残差四合一图"
 
-#, fuzzy
 msgctxt "doeFactorial|"
 msgid "1"
 msgstr "1"
 
-#, fuzzy
 msgctxt "doeFactorial|"
 msgid "2"
 msgstr "2"
 
-#, fuzzy
 msgctxt "doeFactorial|"
 msgid "4"
 msgstr "4"
 
-#, fuzzy
 msgctxt "doeFactorial|"
 msgid "8"
 msgstr "8"
 
 msgctxt "Description|"
 msgid "Type 1 Instrument Capability Study"
-msgstr ""
+msgstr "类型 1 仪器能力研究"
 
 msgctxt "Description|"
 msgid "Gauge r&R Study (Non-replicable Measurements)"
-msgstr ""
+msgstr "量具 r&R 研究（不可重复测量）"
 
 msgctxt "Description|"
 msgid "Type 4 Linearity Study"
-msgstr ""
+msgstr "类型 4 线性研究"
 
 msgctxt "Description|"
 msgid "Capability Analysis"
-msgstr ""
+msgstr "能力分析"
 
 msgctxt "Description|"
 msgid "Design of Experiments"
-msgstr ""
+msgstr "实验设计"
 
 msgctxt "Description|"
 msgid "Create Factorial Worksheet"
-msgstr ""
+msgstr "创建因子工作表"
 
 msgctxt "Description|"
 msgid "Create Response Surface Worksheet"
-msgstr ""
+msgstr "创建响应曲面工作表"
 
 msgctxt "msaAttribute|"
 msgid "Kappa study"
-msgstr ""
+msgstr "Kappa 研究"
 
 msgctxt "msaAttribute|"
 msgid "Tau study"
-msgstr ""
+msgstr "Tau 研究"
 
-#, fuzzy
 msgctxt "msaGaugeRR|"
 msgid "Analysis options"
 msgstr "分析选项"
 
 msgctxt "msaGaugeRR|"
-msgid "r&R ANOVA table"
-msgstr ""
-
-msgctxt "msaGaugeRR|"
 msgid "Study var. multiplier type"
-msgstr ""
+msgstr "研究变异乘数类型"
 
 msgctxt "msaGaugeRR|"
 msgid "Study var. multiplier value"
-msgstr ""
+msgstr "研究变异乘数值"
 
 msgctxt "msaGaugeRR|"
 msgid "Range charts by operator"
-msgstr ""
-
-msgctxt "msaGaugeRR|"
-msgid "Average chart bys operator"
-msgstr ""
+msgstr "按操作者的极差图"
 
 msgctxt "msaGaugeRR|"
 msgid "Report options"
-msgstr ""
+msgstr "报告选项"
 
 msgctxt "msaGaugeRR|"
 msgid "Show gauge evaluation table"
-msgstr ""
+msgstr "显示量具评估表"
 
 msgctxt "msaGaugeRR|"
 msgid "Show range charts by operator"
-msgstr ""
+msgstr "显示按操作者的极差图"
 
 msgctxt "msaGaugeRR|"
 msgid "Show average charts by operator"
-msgstr ""
+msgstr "显示按操作者的均值图"
 
-#, fuzzy
 msgctxt "msaGaugeRRnonrep|"
 msgid "Analysis options"
 msgstr "分析选项"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Study std. dev."
-msgstr ""
+msgstr "研究标准差"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Std. dev. value"
-msgstr ""
+msgstr "标准差数值"
 
-#, fuzzy
 msgctxt "msaGaugeRRnonrep|"
 msgid "Tolerance width"
-msgstr "容差宽度"
-
-msgctxt "msaGaugeRRnonrep|"
-msgid "r&R ANOVA table"
-msgstr ""
+msgstr "公差宽度"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Study var. multiplier type"
-msgstr ""
+msgstr "研究变异乘数类型"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Std. dev."
-msgstr ""
+msgstr "标准差"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Study var. multiplier value"
-msgstr ""
+msgstr "研究变异乘数值"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Range charts by operator"
-msgstr ""
+msgstr "按操作者的极差图"
 
 #, fuzzy
 msgctxt "msaGaugeRRnonrep|"
@@ -2424,19 +2371,19 @@ msgstr "红绿灯图"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Report options"
-msgstr ""
+msgstr "报告选项"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Gauge r&R report"
-msgstr ""
+msgstr "量具 r&R 报告"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Show gauge evaluation table"
-msgstr ""
+msgstr "显示量具评估表"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Show range chart by operator"
-msgstr ""
+msgstr "显示按操作者的极差图"
 
 #, fuzzy
 msgctxt "msaGaugeRRnonrep|"
@@ -2445,136 +2392,135 @@ msgstr "显示红绿灯图"
 
 msgctxt "msaTestRetest|"
 msgid "Operator/Repetition"
-msgstr ""
+msgstr "操作者/重复"
 
-#, fuzzy
 msgctxt "msaTestRetest|"
 msgid "Analysis options"
 msgstr "分析选项"
 
 msgctxt "msaTestRetest|"
 msgid "Process std. dev."
-msgstr ""
+msgstr "过程标准差"
 
 msgctxt "msaType1Gauge|"
 msgid "Reference/master value"
-msgstr ""
+msgstr "参考/标准值"
 
 msgctxt "msaType1Gauge|"
 msgid "Number of std. dev. for instrument variation"
-msgstr ""
+msgstr "仪器变异的标准差倍数"
 
 msgctxt "msaType1Gauge|"
 msgid "Bias study options"
-msgstr ""
+msgstr "偏倚研究选项"
 
 msgctxt "msaType1Gauge|"
 msgid "One sample t-test"
-msgstr ""
+msgstr "单样本 t 检验"
 
 msgctxt "msaType1Gauge|"
 msgid "Display boundaries of the reference interval"
-msgstr ""
+msgstr "显示参考区间的边界"
 
 msgctxt "msaType1Gauge|"
 msgid "Histogram bin boundaries"
-msgstr ""
+msgstr "直方图箱边界"
 
 msgctxt "msaType1Gauge|"
 msgid "Left open"
-msgstr ""
+msgstr "左开"
 
 msgctxt "msaType1Gauge|"
 msgid "Right open"
-msgstr ""
+msgstr "右开"
 
 msgctxt "doeAnalysis|"
 msgid "Normal plot of effects"
-msgstr ""
+msgstr "效应正态图"
 
 msgctxt "Description|"
 msgid "Type 2 and 3 Gauge r&R Study"
-msgstr ""
+msgstr "类型 2 和 3 量具 r&R 研究"
 
 msgctxt "Description|"
 msgid "Rare Event Charts"
-msgstr ""
+msgstr "稀有事件控制图"
 
 msgctxt "rareEventCharts|"
 msgid "Variable"
-msgstr ""
+msgstr "变量"
 
 msgctxt "rareEventCharts|"
 msgid "Stage"
-msgstr ""
+msgstr "阶段"
 
 msgctxt "rareEventCharts|"
 msgid "Data type"
-msgstr ""
+msgstr "数据类型"
 
 msgctxt "rareEventCharts|"
 msgid "Date/time"
-msgstr ""
+msgstr "日期/时间"
 
 msgctxt "rareEventCharts|"
 msgid "Structure"
-msgstr ""
+msgstr "结构"
 
 msgctxt "rareEventCharts|"
 msgid "Date + Time"
-msgstr ""
+msgstr "日期 + 时间"
 
 msgctxt "rareEventCharts|"
 msgid "Time + Date"
-msgstr ""
+msgstr "时间 + 日期"
 
 msgctxt "rareEventCharts|"
 msgid "Date only"
-msgstr ""
+msgstr "仅日期"
 
 msgctxt "rareEventCharts|"
 msgid "Time only"
-msgstr ""
+msgstr "仅时间"
 
 msgctxt "rareEventCharts|"
 msgid "Date format"
-msgstr ""
+msgstr "日期格式"
 
 msgctxt "rareEventCharts|"
 msgid "DMY"
-msgstr ""
+msgstr "日-月-年"
 
 msgctxt "rareEventCharts|"
 msgid "MDY"
-msgstr ""
+msgstr "月-日-年"
 
 msgctxt "rareEventCharts|"
 msgid "YMD"
-msgstr ""
+msgstr "年-月-日"
 
 msgctxt "rareEventCharts|"
 msgid "DM"
-msgstr ""
+msgstr "日-月"
 
 msgctxt "rareEventCharts|"
 msgid "MD"
-msgstr ""
+msgstr "月-日"
 
 msgctxt "rareEventCharts|"
 msgid "Time format"
-msgstr ""
+msgstr "时间格式"
 
 msgctxt "rareEventCharts|"
 msgid "H"
-msgstr ""
+msgstr "时"
 
 msgctxt "rareEventCharts|"
 msgid "HM"
-msgstr ""
+msgstr "时:分"
 
 msgctxt "rareEventCharts|"
 msgid "HMS"
-msgstr ""
+msgstr "时:分:秒"
 
 msgctxt "rareEventCharts|"
 msgid "Ip"
@@ -2586,204 +2532,188 @@ msgstr ""
 
 msgctxt "rareEventCharts|"
 msgid "Interval between events"
-msgstr ""
+msgstr "事件间隔"
 
 msgctxt "rareEventCharts|"
 msgid "Interval type"
-msgstr ""
+msgstr "间隔类型"
 
 msgctxt "rareEventCharts|"
 msgid "Opportunities"
-msgstr ""
+msgstr "机会数"
 
-#, fuzzy
 msgctxt "rareEventCharts|"
 msgid "Time"
 msgstr "时间"
 
 msgctxt "rareEventCharts|"
 msgid "Hours (decimal)"
-msgstr ""
+msgstr "小时（小数）"
 
 msgctxt "rareEventCharts|"
 msgid "Days (decimal)"
-msgstr ""
+msgstr "天（小数）"
 
 msgctxt "rareEventCharts|"
 msgid "G chart"
-msgstr ""
+msgstr "G 控制图"
 
 msgctxt "rareEventCharts|"
 msgid "Proportion"
-msgstr ""
+msgstr "比率"
 
 msgctxt "rareEventCharts|"
 msgid "Estimated from data"
-msgstr ""
+msgstr "从数据估计"
 
 msgctxt "rareEventCharts|"
 msgid "Historical"
-msgstr ""
+msgstr "历史值"
 
 msgctxt "rareEventCharts|"
 msgid "Proportion value"
-msgstr ""
+msgstr "比例值"
 
 msgctxt "rareEventCharts|"
 msgid "T chart"
-msgstr ""
+msgstr "T 控制图"
 
 msgctxt "rareEventCharts|"
 msgid "Based on"
-msgstr ""
+msgstr "基于"
 
 msgctxt "rareEventCharts|"
 msgid "Weibull distribution"
-msgstr ""
+msgstr "Weibull 分布"
 
 msgctxt "rareEventCharts|"
 msgid "Exponential distribution"
-msgstr ""
+msgstr "指数分布"
 
 msgctxt "rareEventCharts|"
 msgid "Distribution parameters"
-msgstr ""
+msgstr "分布参数"
 
 msgctxt "rareEventCharts|"
 msgid "Shape"
-msgstr ""
+msgstr "形状"
 
 msgctxt "rareEventCharts|"
 msgid "Scale"
-msgstr ""
+msgstr "连续"
 
 msgctxt "rareEventCharts|"
 msgid "Rare Event Charts Report"
-msgstr ""
+msgstr "稀有事件控制图报告"
 
-#, fuzzy
 msgctxt "rareEventCharts|"
 msgid "Show Report"
 msgstr "显示报告"
 
-#, fuzzy
 msgctxt "rareEventCharts|"
 msgid "Show report metadata"
 msgstr "显示报告元数据"
 
-#, fuzzy
 msgctxt "rareEventCharts|"
 msgid "Title"
 msgstr "标题"
 
-#, fuzzy
 msgctxt "rareEventCharts|"
 msgid "Variable Charts for Subgroups Report"
 msgstr "子组的变量控制图报告"
 
 msgctxt "rareEventCharts|"
 msgid "Chart name"
-msgstr ""
+msgstr "图名称"
 
-#, fuzzy
 msgctxt "rareEventCharts|"
 msgid "Name of the chart"
 msgstr "图表名称"
 
-#, fuzzy
 msgctxt "rareEventCharts|"
 msgid "Sub-title"
 msgstr "副标题"
 
 msgctxt "rareEventCharts|"
 msgid "Measurement name"
-msgstr ""
+msgstr "测量名称"
 
-#, fuzzy
 msgctxt "rareEventCharts|"
 msgid "Name"
 msgstr "名称"
 
 msgctxt "rareEventCharts|"
 msgid "Footnote"
-msgstr ""
+msgstr "脚注"
 
 msgctxt "rareEventCharts|"
 msgid "Comment"
-msgstr ""
+msgstr "备注"
 
 msgctxt "rareEventCharts|"
 msgid "Location"
-msgstr ""
+msgstr "地点"
 
-#, fuzzy
 msgctxt "rareEventCharts|"
 msgid "Date"
 msgstr "日期"
 
 msgctxt "rareEventCharts|"
 msgid "Performed by"
-msgstr ""
+msgstr "执行人"
 
 msgctxt "rareEventCharts|"
 msgid "Analyst"
-msgstr ""
+msgstr "分析员"
 
 msgctxt "rareEventCharts|"
 msgid "Date printed"
-msgstr ""
+msgstr "打印日期"
 
 msgctxt "rareEventCharts|"
 msgid "Today"
-msgstr ""
+msgstr "今天"
 
-#, fuzzy
 msgctxt "timeWeightedCharts|"
 msgid "Data format"
 msgstr "数据格式"
 
-#, fuzzy
 msgctxt "timeWeightedCharts|"
 msgid "Single column"
 msgstr "单列"
 
-#, fuzzy
 msgctxt "timeWeightedCharts|"
 msgid "Across rows"
 msgstr "跨数行"
 
 msgctxt "timeWeightedCharts|"
 msgid "Measurement"
-msgstr ""
+msgstr "测量值"
 
-#, fuzzy
 msgctxt "timeWeightedCharts|"
 msgid "Timestamp (optional)"
 msgstr "时间戳（可选）"
 
-#, fuzzy
 msgctxt "timeWeightedCharts|"
 msgid "Subgroups"
 msgstr "子组"
 
 msgctxt "timeWeightedCharts|"
 msgid "Stages"
-msgstr ""
+msgstr "阶段"
 
-#, fuzzy
 msgctxt "timeWeightedCharts|"
 msgid "Specify subgroups"
 msgstr "指定子组"
 
 msgctxt "timeWeightedCharts|"
 msgid "No subgroups (n = 1)"
-msgstr ""
+msgstr "无子组（n = 1）"
 
 msgctxt "timeWeightedCharts|"
 msgid "Subgroup size"
-msgstr ""
+msgstr "子组大小"
 
-#, fuzzy
 msgctxt "timeWeightedCharts|"
 msgid "Through grouping variable"
 msgstr "通过分组变量"
@@ -2794,180 +2724,167 @@ msgstr ""
 
 msgctxt "timeWeightedCharts|"
 msgid "Same subgroup value"
-msgstr ""
+msgstr "相同子组值"
 
 msgctxt "timeWeightedCharts|"
 msgid "Number of std. dev. for control limits"
-msgstr ""
+msgstr "控制限的标准差倍数"
 
 msgctxt "timeWeightedCharts|"
 msgid "Target"
-msgstr ""
+msgstr "目标"
 
 msgctxt "timeWeightedCharts|"
 msgid "Std. dev."
-msgstr ""
+msgstr "标准差"
 
 msgctxt "timeWeightedCharts|"
 msgid "Estimated from data"
-msgstr ""
+msgstr "从数据估计"
 
 msgctxt "timeWeightedCharts|"
 msgid "Historical"
-msgstr ""
+msgstr "历史值"
 
 msgctxt "timeWeightedCharts|"
 msgid "Std. dev. estimation method"
-msgstr ""
+msgstr "标准差估计方法"
 
 msgctxt "timeWeightedCharts|"
 msgid "X-mR"
-msgstr ""
+msgstr "X-mR"
 
 msgctxt "timeWeightedCharts|"
 msgid "S-bar"
-msgstr ""
+msgstr "S̄"
 
 msgctxt "timeWeightedCharts|"
 msgid "R-bar"
-msgstr ""
+msgstr "R 均值"
 
 msgctxt "timeWeightedCharts|"
 msgid "Std. dev. value"
-msgstr ""
+msgstr "标准差数值"
 
-#, fuzzy
 msgctxt "timeWeightedCharts|"
 msgid "Moving range length"
 msgstr "移动极差长度"
 
 msgctxt "timeWeightedCharts|"
 msgid "Lambda (smoothing parameter)"
-msgstr ""
+msgstr "Lambda（平滑参数）"
 
 msgctxt "timeWeightedCharts|"
 msgid "In-control std. dev."
-msgstr ""
+msgstr "受控状态标准差"
 
 msgctxt "timeWeightedCharts|"
 msgid "Time Weighted Charts Report"
-msgstr ""
+msgstr "时间加权控制图报告"
 
-#, fuzzy
 msgctxt "timeWeightedCharts|"
 msgid "Show Report"
 msgstr "显示报告"
 
-#, fuzzy
 msgctxt "timeWeightedCharts|"
 msgid "Show report metadata"
 msgstr "显示报告元数据"
 
-#, fuzzy
 msgctxt "timeWeightedCharts|"
 msgid "Title"
 msgstr "标题"
 
-#, fuzzy
 msgctxt "timeWeightedCharts|"
 msgid "Variable Charts for Subgroups Report"
 msgstr "子组的变量控制图报告"
 
 msgctxt "timeWeightedCharts|"
 msgid "Chart name"
-msgstr ""
+msgstr "图名称"
 
-#, fuzzy
 msgctxt "timeWeightedCharts|"
 msgid "Name of the chart"
 msgstr "图表名称"
 
-#, fuzzy
 msgctxt "timeWeightedCharts|"
 msgid "Sub-title"
 msgstr "副标题"
 
 msgctxt "timeWeightedCharts|"
 msgid "Measurement name"
-msgstr ""
+msgstr "测量名称"
 
-#, fuzzy
 msgctxt "timeWeightedCharts|"
 msgid "Name"
 msgstr "名称"
 
 msgctxt "timeWeightedCharts|"
 msgid "Footnote"
-msgstr ""
+msgstr "脚注"
 
 msgctxt "timeWeightedCharts|"
 msgid "Comment"
-msgstr ""
+msgstr "备注"
 
 msgctxt "timeWeightedCharts|"
 msgid "Location"
-msgstr ""
+msgstr "地点"
 
-#, fuzzy
 msgctxt "timeWeightedCharts|"
 msgid "Date"
 msgstr "日期"
 
 msgctxt "timeWeightedCharts|"
 msgid "Performed by"
-msgstr ""
+msgstr "执行人"
 
 msgctxt "timeWeightedCharts|"
 msgid "Analyst"
-msgstr ""
+msgstr "分析员"
 
 msgctxt "timeWeightedCharts|"
 msgid "Date printed"
-msgstr ""
+msgstr "打印日期"
 
 msgctxt "timeWeightedCharts|"
 msgid "Today"
-msgstr ""
+msgstr "今天"
 
 msgctxt "doeAnalysis|"
 msgid "Responses"
-msgstr ""
+msgstr "响应变量"
 
 msgctxt "doeAnalysis|"
 msgid "Response optimizer"
-msgstr ""
+msgstr "响应优化器"
 
 msgctxt "doeAnalysis|"
 msgid "Available responses"
-msgstr ""
+msgstr "可用响应"
 
 msgctxt "doeAnalysis|"
 msgid "Included responses"
-msgstr ""
+msgstr "纳入的响应"
 
 msgctxt "doeAnalysis|"
 msgid "Maximize"
-msgstr ""
+msgstr "最大化"
 
 msgctxt "doeAnalysis|"
 msgid "Minimize"
-msgstr ""
+msgstr "最小化"
 
 msgctxt "doeAnalysis|"
 msgid "Target"
-msgstr ""
-
-msgctxt "doeAnalysis|"
-msgid "Show optimal solution"
-msgstr ""
+msgstr "目标"
 
 msgctxt "doeAnalysis|"
 msgid "Show optimization plot"
-msgstr ""
+msgstr "显示优化图"
 
 msgctxt "doeAnalysis|"
 msgid "Predict"
-msgstr ""
+msgstr "预测"
 
 msgctxt "doeAnalysis|"
 msgid "Individual desirability"
@@ -2975,429 +2892,370 @@ msgstr ""
 
 msgctxt "doeAnalysis|"
 msgid "Set input parameters manually"
-msgstr ""
+msgstr "手动设置输入参数"
 
 msgctxt "doeAnalysis|"
 msgid "Value"
-msgstr ""
+msgstr "值"
 
 msgctxt "doeAnalysis|"
 msgid "Set all bounds manually"
-msgstr ""
+msgstr "手动设置所有边界"
 
 msgctxt "doeAnalysis|"
 msgid "Set all targets manually"
-msgstr ""
+msgstr "手动设置所有目标"
 
 msgctxt "ControlChartTests|"
 msgid "Tests for control charts"
-msgstr ""
+msgstr "控制图检验"
 
 msgctxt "ControlChartTests|"
 msgid "Test set"
-msgstr ""
+msgstr "检验集"
 
 msgctxt "ControlChartTests|"
 msgid "JASP"
-msgstr ""
+msgstr "JASP 主题"
 
 msgctxt "ControlChartTests|"
 msgid "Nelson laws"
-msgstr ""
+msgstr "Nelson 规则"
 
 msgctxt "ControlChartTests|"
 msgid "Western Electric rules"
-msgstr ""
+msgstr "西部电气规则"
 
 msgctxt "ControlChartTests|"
 msgid "Custom selection"
-msgstr ""
+msgstr "自定义选择"
 
 msgctxt "ControlChartTests|"
 msgid "One point outside of control limits - Test 1: Beyond limit"
-msgstr ""
+msgstr "一点位于控制限之外——检验 1：超出控制限"
 
 msgctxt "ControlChartTests|"
 msgid "points in a row, on the same side of center line - Test 2: Shift"
-msgstr ""
+msgstr "连续多个点位于中心线同一侧——检验 2：偏移"
 
 msgctxt "ControlChartTests|"
 msgid "points in a row, all increasing or decreasing - Test 3: Trend"
-msgstr ""
+msgstr "连续多个点全部递增或递减——检验 3：趋势"
 
-msgctxt "ControlChartTests|"
-msgid ""
-"out of k+1 points > 2 std. dev. from center line (same side) - Test 4: "
-"Increasing variation"
-msgstr ""
-
-msgctxt "ControlChartTests|"
-msgid ""
-"points in a row < 1 std. dev from center line (either side) - Test 5: "
-"Reducing variation"
-msgstr ""
-
-msgctxt "ControlChartTests|"
-msgid ""
-"points in a row > 1 std. dev from center line (either side) - Test 6: "
-"Bimodal distribution"
-msgstr ""
-
-msgctxt "ControlChartTests|"
-msgid ""
-"out of k+1 points > 1 std. dev. from center line (same side) - Test 7: "
-"Slightly increasing variation"
-msgstr ""
-
-msgctxt "ControlChartTests|"
-msgid ""
-"points in a row, alternating increase and decrease - Test 8: Oscillation"
-msgstr ""
-
-#, fuzzy
 msgctxt "msaGaugeRR|"
 msgid "Advanced Options"
-msgstr "高级设置"
+msgstr "高级选项"
 
-#, fuzzy
 msgctxt "msaGaugeRRnonrep|"
 msgid "Advanced Options"
-msgstr "高级设置"
+msgstr "高级选项"
 
-#, fuzzy
 msgctxt "rareEventCharts|"
 msgid "Advanced Options"
-msgstr "高级设置"
+msgstr "高级选项"
 
 msgctxt "rareEventCharts|"
 msgid "Tests for control charts"
-msgstr ""
+msgstr "控制图检验"
 
 msgctxt "rareEventCharts|"
 msgid "Test set"
-msgstr ""
+msgstr "检验集"
 
 msgctxt "rareEventCharts|"
 msgid "JASP"
-msgstr ""
+msgstr "JASP 主题"
 
 msgctxt "rareEventCharts|"
 msgid "Custom selection"
-msgstr ""
+msgstr "自定义选择"
 
 msgctxt "rareEventCharts|"
 msgid "One point outside of control limits - Test 1: Beyond limit"
-msgstr ""
+msgstr "一点位于控制限之外——检验 1：超出控制限"
 
 msgctxt "rareEventCharts|"
 msgid "points in a row, on the same side of center line - Test 2: Shift"
-msgstr ""
+msgstr "连续多个点位于中心线同一侧——检验 2：偏移"
 
 msgctxt "rareEventCharts|"
 msgid "points in a row, all increasing or decreasing - Test 3: Trend"
-msgstr ""
-
-msgctxt "rareEventCharts|"
-msgid ""
-"points in a row, alternating increase and decrease - Test 8: Oscillation"
-msgstr ""
+msgstr "连续多个点全部递增或递减——检验 3：趋势"
 
 msgctxt "rareEventCharts|"
 msgid "points in a row, equal to 0 - Test 9: Benneyan test"
-msgstr ""
+msgstr "连续多个点等于 0——检验 9：Benneyan 检验"
 
-#, fuzzy
 msgctxt "timeWeightedCharts|"
 msgid "Advanced Options"
-msgstr "高级设置"
+msgstr "高级选项"
 
 msgctxt "timeWeightedCharts|"
 msgid "Tests for control charts"
-msgstr ""
+msgstr "控制图检验"
 
 msgctxt "timeWeightedCharts|"
 msgid "Points outside of control limits"
-msgstr ""
+msgstr "控制限之外的点"
 
 msgctxt "variablesChartsSubgroups|"
 msgid "Use unbiasing constant for X-bar & s control chart"
-msgstr ""
+msgstr "对 X̄ 与 s 控制图使用无偏常数"
 
 msgctxt "doeAnalysis|"
 msgid "Discrete factors"
-msgstr ""
+msgstr "离散因子"
 
 msgctxt "doeAnalysis|"
 msgid "Continuous factors"
-msgstr ""
+msgstr "连续因子"
 
 msgctxt "doeAnalysis|"
 msgid "Factor levels"
-msgstr ""
+msgstr "因子水平"
 
-#, fuzzy
 msgctxt "doeAnalysis|"
 msgid "Factor"
 msgstr "因子"
 
 msgctxt "doeAnalysis|"
 msgid "Available continuous factors"
-msgstr ""
+msgstr "可用连续因子"
 
 msgctxt "doeFactorial|"
 msgid "Number of factors"
-msgstr ""
+msgstr "因子数"
 
 msgctxt "doeFactorial|"
 msgid "Maximum factor levels"
-msgstr ""
+msgstr "最大因子水平数"
 
-#, fuzzy
 msgctxt "doeFactorial|"
 msgid "Factor"
 msgstr "因子"
 
 msgctxt "doeResponseSurfaceMethodology|"
 msgid "Number of continuous factors"
-msgstr ""
+msgstr "连续因子数"
 
 msgctxt "doeResponseSurfaceMethodology|"
 msgid "Number of discrete factors"
-msgstr ""
+msgstr "离散因子数"
 
-#, fuzzy
 msgctxt "doeResponseSurfaceMethodology|"
 msgid "Factor"
 msgstr "因子"
 
-#, fuzzy
 msgctxt "doeAnalysis|"
 msgid "Low"
 msgstr "低"
 
-#, fuzzy
 msgctxt "doeAnalysis|"
 msgid "High"
 msgstr "高"
 
 msgctxt "doeAnalysis|"
 msgid "Goal"
-msgstr ""
+msgstr "目标"
 
 msgctxt "doeAnalysis|"
 msgid "Lower"
-msgstr ""
+msgstr "下界"
 
 msgctxt "doeAnalysis|"
 msgid "Upper"
-msgstr ""
+msgstr "上界"
 
 msgctxt "doeAnalysis|"
 msgid "Weight"
-msgstr ""
+msgstr "权重"
 
 msgctxt "doeAnalysis|"
 msgid "Importance"
-msgstr ""
+msgstr "重要性"
 
 msgctxt "processCapabilityStudies|"
 msgid "Transform data"
-msgstr ""
+msgstr "变换数据"
 
 msgctxt "processCapabilityStudies|"
 msgid "Type"
-msgstr ""
+msgstr "类型"
 
 msgctxt "processCapabilityStudies|"
 msgid "None"
-msgstr ""
+msgstr "无"
 
 msgctxt "processCapabilityStudies|"
 msgid "Box-Cox"
-msgstr ""
+msgstr "Box-Cox"
 
 msgctxt "processCapabilityStudies|"
 msgid "Box-Cox (auto)"
-msgstr ""
+msgstr "Box-Cox（自动）"
 
 msgctxt "processCapabilityStudies|"
 msgid "Yeo-Johnson"
-msgstr ""
+msgstr "Yeo-Johnson"
 
 msgctxt "processCapabilityStudies|"
 msgid "Yeo-Johnson (auto)"
-msgstr ""
+msgstr "Yeo-Johnson（自动）"
 
 msgctxt "processCapabilityStudies|"
 msgid "Johnson"
-msgstr ""
+msgstr "Johnson"
 
 msgctxt "processCapabilityStudies|"
 msgid "Shift"
-msgstr ""
+msgstr "平移"
 
 msgctxt "processCapabilityStudies|"
 msgid "Lambda"
-msgstr ""
+msgstr "λ（Lambda）"
 
 msgctxt "processCapabilityStudies|"
 msgid "Log. Lik"
-msgstr ""
+msgstr "对数似然"
 
 msgctxt "processCapabilityStudies|"
 msgid "SD"
-msgstr ""
+msgstr "标准差"
 
 msgctxt "processCapabilityStudies|"
 msgid "Average moving range"
-msgstr ""
+msgstr "平均移动极差"
 
 msgctxt "processCapabilityStudies|"
 msgid "Continuity Adjustment"
-msgstr ""
+msgstr "连续性校正"
 
 msgctxt "doeAnalysis|"
 msgid "Method"
-msgstr ""
-
-msgctxt "doeAnalysis|"
-msgid ""
-"Specify the order in which the predictors are entered into the model. A "
-"block of one or more predictors represents one step in the hierarchy. Note "
-"that the present release does not allow for more than one block. The "
-"backward and forward method are based on model AIC."
-msgstr ""
+msgstr "方法"
 
 msgctxt "doeAnalysis|"
 msgid "Enter"
-msgstr ""
+msgstr "进入"
 
 msgctxt "doeAnalysis|"
 msgid "All predictors are entered into the model simultaneously."
-msgstr ""
+msgstr "所有预测变量同时进入模型。"
 
 msgctxt "doeAnalysis|"
 msgid "Backward"
-msgstr ""
+msgstr "后向"
 
 msgctxt "doeAnalysis|"
 msgid ""
 "Starting with the full model, predictors are removed sequentially based on "
 "AIC."
-msgstr ""
+msgstr "从全模型开始，基于 AIC 依次移除预测变量。"
 
 msgctxt "doeAnalysis|"
 msgid "Forward"
-msgstr ""
+msgstr "前向"
 
 msgctxt "doeAnalysis|"
 msgid ""
 "Starting with the intercept-only model, predictors are entered sequentially "
 "based on AIC."
-msgstr ""
-
-msgctxt "doeAnalysis|"
-msgid ""
-"Specify the order in which the predictors are entered into the model. A "
-"block of one or more predictors represents one step in the hierarchy. Note "
-"that the present release does not allow for more than one block."
-msgstr ""
+msgstr "从仅含截距的模型开始，基于 AIC 依次加入预测变量。"
 
 msgctxt "msaGaugeRR|"
 msgid "Std. dev. source"
-msgstr ""
+msgstr "标准差来源"
 
 msgctxt "msaGaugeRR|"
 msgid "Study std. dev."
-msgstr ""
+msgstr "研究标准差"
 
 msgctxt "msaGaugeRR|"
 msgid "Historical std. dev."
-msgstr ""
+msgstr "历史标准差"
 
 msgctxt "msaGaugeRR|"
 msgid "Historical std. dev.:"
-msgstr ""
+msgstr "历史标准差："
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Std. dev. source"
-msgstr ""
+msgstr "标准差来源"
 
 msgctxt "msaGaugeRRnonrep|"
 msgid "Historical std. dev."
-msgstr ""
+msgstr "历史标准差"
 
 msgctxt "processCapabilityStudies|"
 msgid "Historical mean"
-msgstr ""
+msgstr "历史均值"
 
 msgctxt "processCapabilityStudies|"
 msgid "Historical std. dev."
-msgstr ""
+msgstr "历史标准差"
 
 msgctxt "processCapabilityStudies|"
 msgid "Log-normal"
-msgstr ""
+msgstr "对数正态"
 
 msgctxt "processCapabilityStudies|"
 msgid "Gamma"
-msgstr ""
+msgstr "伽马系数"
 
 msgctxt "processCapabilityStudies|"
 msgid "Exponential"
-msgstr ""
+msgstr "指数"
 
 msgctxt "processCapabilityStudies|"
 msgid "Logistic"
-msgstr ""
+msgstr "Logistic"
 
 msgctxt "processCapabilityStudies|"
 msgid "Log-logistic"
-msgstr ""
+msgstr "对数 Logistic"
 
 msgctxt "processCapabilityStudies|"
 msgid "3-parameter log-normal"
-msgstr ""
+msgstr "三参数对数正态"
 
 msgctxt "processCapabilityStudies|"
 msgid "Historical shape"
-msgstr ""
+msgstr "历史形状"
 
 msgctxt "processCapabilityStudies|"
 msgid "Historical location"
-msgstr ""
+msgstr "历史位置"
 
 msgctxt "processCapabilityStudies|"
 msgid "Historical scale"
-msgstr ""
+msgstr "历史尺度"
 
 msgctxt "processCapabilityStudies|"
 msgid "Historical log mean"
-msgstr ""
+msgstr "历史对数均值"
 
 msgctxt "processCapabilityStudies|"
 msgid "Historical log std. dev."
-msgstr ""
+msgstr "历史对数标准差"
 
 msgctxt "processCapabilityStudies|"
 msgid "Historical threshold"
-msgstr ""
+msgstr "历史阈值"
 
 msgctxt "Description|"
 msgid "Multivariate Control Charts"
-msgstr ""
+msgstr "多变量控制图"
 
 msgctxt "multivariateControlCharts|"
 msgid "Variables"
-msgstr ""
+msgstr "变量"
 
 msgctxt "multivariateControlCharts|"
 msgid ""
 "Two or more continuous quality characteristics to monitor jointly using a "
 "Hotelling T² chart."
-msgstr ""
+msgstr "使用 Hotelling T² 控制图联合监控的两个或多个连续质量特性。"
 
-#, fuzzy
 msgctxt "multivariateControlCharts|"
 msgid "Timestamp (optional)"
 msgstr "时间戳（可选）"
@@ -3405,11 +3263,11 @@ msgstr "时间戳（可选）"
 msgctxt "multivariateControlCharts|"
 msgid ""
 "Optional column used as x-axis labels (e.g., a timestamp or row identifier)."
-msgstr ""
+msgstr "可选列，用作 X 轴标签（例如时间戳或行标识符）。"
 
 msgctxt "multivariateControlCharts|"
 msgid "Stage"
-msgstr ""
+msgstr "阶段"
 
 msgctxt "multivariateControlCharts|"
 msgid ""
@@ -3417,10 +3275,12 @@ msgid ""
 "I) and a test phase (Phase II). Control limits are estimated from the "
 "training phase and applied to the test phase for anomaly detection."
 msgstr ""
+"可选的分组变量，将数据分为训练阶段（阶段 I）和测试阶段（阶段 II）。控制限从训"
+"练阶段估计，并应用于测试阶段以进行异常检测。"
 
 msgctxt "multivariateControlCharts|"
 msgid "Training phase level"
-msgstr ""
+msgstr "训练阶段水平"
 
 msgctxt "multivariateControlCharts|"
 msgid ""
@@ -3428,14 +3288,15 @@ msgid ""
 "control) phase. Control limits and the covariance matrix are estimated from "
 "this phase only."
 msgstr ""
+"选择阶段变量中代表训练（受控）阶段的水平。控制限和协方差矩阵仅从该阶段估计。"
 
 msgctxt "multivariateControlCharts|"
 msgid "Control Chart"
-msgstr ""
+msgstr "控制图"
 
 msgctxt "multivariateControlCharts|"
 msgid "Automatic confidence level: (1 - 0.0027)ᵖ"
-msgstr ""
+msgstr "自动置信水平：(1 - 0.0027)ᵖ"
 
 msgctxt "multivariateControlCharts|"
 msgid ""
@@ -3443,89 +3304,90 @@ msgid ""
 "p is the number of variables. This is the standard Bonferroni-adjusted level "
 "for multivariate charts."
 msgstr ""
+"勾选后，置信水平自动设为 (1 - 0.0027)^p，其中 p 为变量数。这是多变量控制图的"
+"标准 Bonferroni 校正水平。"
 
 msgctxt "multivariateControlCharts|"
 msgid "Confidence level"
-msgstr ""
+msgstr "置信水平"
 
 msgctxt "multivariateControlCharts|"
 msgid ""
 "Custom confidence level for the control limits. Only active when automatic "
 "confidence level is unchecked."
-msgstr ""
+msgstr "控制限的自定义置信水平。仅在取消勾选自动置信水平时生效。"
 
 msgctxt "multivariateControlCharts|"
 msgid "Output"
-msgstr ""
+msgstr "输出"
 
 msgctxt "multivariateControlCharts|"
 msgid "Variable centers"
-msgstr ""
+msgstr "变量中心"
 
 msgctxt "multivariateControlCharts|"
 msgid "Show the mean of each variable."
-msgstr ""
+msgstr "显示每个变量的均值。"
 
 msgctxt "multivariateControlCharts|"
 msgid "Covariance matrix"
-msgstr ""
+msgstr "协方差矩阵"
 
 msgctxt "multivariateControlCharts|"
 msgid "Show the sample covariance matrix of the selected variables."
-msgstr ""
+msgstr "显示所选变量的样本协方差矩阵。"
 
 msgctxt "multivariateControlCharts|"
 msgid "T² values table"
-msgstr ""
+msgstr "T² 值表"
 
 msgctxt "multivariateControlCharts|"
 msgid ""
 "Show a table with the T² statistic for each observation, along with the UCL "
 "and in/out-of-control status."
-msgstr ""
+msgstr "显示包含每个观测的 T² 统计量、UCL 以及受控/失控状态的表格。"
 
 msgctxt "multivariateControlCharts|"
 msgid "Add T² values to data"
-msgstr ""
+msgstr "将 T² 值添加到数据"
 
 msgctxt "multivariateControlCharts|"
 msgid "Adds the computed Hotelling T² values as a new column in the dataset."
-msgstr ""
+msgstr "将计算出的 Hotelling T² 值作为新列添加到数据集中。"
 
 msgctxt "multivariateControlCharts|"
 msgid "Column name"
-msgstr ""
+msgstr "列名"
 
 msgctxt "multivariateControlCharts|"
 msgid "e.g., tsq"
-msgstr ""
+msgstr "例如 tsq"
 
-#, fuzzy
 msgctxt "multivariateControlCharts|"
 msgid "Advanced Options"
-msgstr "高级设置"
+msgstr "高级选项"
 
 msgctxt "multivariateControlCharts|"
 msgid "Plot color scheme"
-msgstr ""
+msgstr "绘图配色方案"
 
 msgctxt "multivariateControlCharts|"
 msgid "Standard (red/blue)"
-msgstr ""
+msgstr "标准（红/蓝）"
 
 msgctxt "multivariateControlCharts|"
 msgid "Colorblind-friendly (orange/blue)"
-msgstr ""
+msgstr "色盲友好（橙/蓝）"
 
 msgctxt "multivariateControlCharts|"
 msgid ""
 "Choose colors for limits and out-of-control points. The colorblind-friendly "
 "scheme uses orange instead of red."
-msgstr ""
+msgstr "选择控制限和失控点的颜色。色盲友好方案使用橙色代替红色。"
 
 msgctxt "doeAnalysis|"
 msgid "Stepwise"
-msgstr ""
+msgstr "逐步"
 
 msgctxt "doeAnalysis|"
 msgid ""
@@ -3533,19 +3395,1471 @@ msgid ""
 "sequentially based on AIC, combining both forward addition and backward "
 "elimination at each step."
 msgstr ""
+"从仅含截距的模型开始，基于 AIC 依次加入或移除预测变量，每一步结合前向加入和后"
+"向剔除。"
 
 msgctxt "processCapabilityStudies|"
 msgid "Z (ST) / Z (LT)"
-msgstr ""
+msgstr "Z（短期）/ Z（长期）"
 
 msgctxt "processCapabilityStudies|"
 msgid "Axis modifications"
-msgstr ""
+msgstr "坐标轴修改"
 
 msgctxt "processCapabilityStudies|"
 msgid "Thin x-axis labels"
-msgstr ""
+msgstr "稀疏化 X 轴标签"
 
 msgctxt "processCapabilityStudies|"
 msgid "Compress x-axis"
+msgstr "压缩 X 轴"
+
+msgctxt "msaGaugeRR|"
+msgid "r&R Analysis of Variance table"
+msgstr "r&R 方差分析表"
+
+msgctxt "msaGaugeRR|"
+msgid "Average chart by operator"
+msgstr "按操作者的均值图"
+
+msgctxt "msaGaugeRRnonrep|"
+msgid "r&R Analysis of Variance table"
+msgstr "r&R 方差分析表"
+
+msgctxt "processCapabilityStudies|"
+msgid "Z.bench (ST) / Z.bench (LT)"
+msgstr "Z.bench（短期）/ Z.bench（长期）"
+
+msgctxt "processCapabilityStudies|"
+msgid ""
+"Sigma level based on total defect probability across both specification "
+"limits, as opposed to Z (ST)/Z (LT) which equal 3·Cpk/3·Ppk (distance to the "
+"nearest bound)."
 msgstr ""
+"基于两个规格限的总缺陷概率的 Sigma 水平，而 Z（短期）/Z（长期）等于 3·Cpk/"
+"3·Ppk（到最近界限的距离）。"
+
+msgctxt "processCapabilityStudies|"
+msgid "Pooled"
+msgstr "合并"
+
+msgctxt "ShowAndExportDesign|"
+msgid ""
+"Display the design table in the output. If a design table is shown in the "
+"options, one of its designs needs to be selected first."
+msgstr ""
+
+msgctxt "ShowAndExportDesign|"
+msgid "Display the factor levels in coded units instead of the given units."
+msgstr ""
+
+msgctxt "ShowAndExportDesign|"
+msgid "Sort order"
+msgstr ""
+
+msgctxt "ShowAndExportDesign|"
+msgid "Whether to sort the runs in the design by run order or standard order."
+msgstr ""
+
+msgctxt "ShowAndExportDesign|"
+msgid ""
+"Sort the runs in the randomized order in which they should be carried out."
+msgstr ""
+
+msgctxt "ShowAndExportDesign|"
+msgid "Sort the runs in standard (non-randomized) order."
+msgstr ""
+
+msgctxt "ShowAndExportDesign|"
+msgid ""
+"Option to save the design as a .csv file. Specify a name and path for the "
+"file or use the browse option."
+msgstr ""
+
+msgctxt "ShowAndExportDesign|"
+msgid "Check to save the selected design to the specified file."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"The purpose of analysing factorial and response surface designs is to "
+"identify influential factors and optimal response conditions. The analysis "
+"shows which factors significantly affect the response and how they interact. "
+"This allows to systematically optimize processes and improve product quality."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Analysis of variance table"
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"The analysis of variance (ANOVA) table splits the variation in the response "
+"into the parts explained by the terms of the model and the part the model "
+"does not explain (Error)."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Columns"
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Sum of squares"
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Variation in the response attributed to the source."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Degrees of freedom. For a term, the number of model coefficients it contains "
+"(fewer when some of its contrasts are aliased)."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Mean square"
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Sum of squares divided by df."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Mean square of the source divided by the mean square of Error."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Probability of an F-value at least this large if all coefficients of the "
+"source are zero."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Rows"
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Tests whether the model explains any variation, i.e. whether at least one "
+"coefficient besides the intercept differs from zero. Its sum of squares "
+"equals Total minus Error and is the same for all sums of squares types."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Linear terms, Squared terms, Interaction terms, Covariates"
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Joint test of all terms in the group, e.g. whether all linear effects are "
+"zero. The group is treated as one term and adjusted according to the "
+"selected sums of squares type."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Single terms"
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Test of one term (listed below its group), adjusted according to the "
+"selected sums of squares type."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Block"
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Test of the differences between blocks."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Error"
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Lack of fit, Pure error"
+msgstr ""
+
+#, fuzzy
+msgctxt "doeAnalysis|"
+msgid "Total"
+msgstr "总计"
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Total variation of the response around its mean, with df equal to the number "
+"of runs minus 1. Model plus Error equals Total."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"With type I sums of squares, and in balanced (orthogonal) designs, the term "
+"rows add up to their group row, and the group rows and Block add up to "
+"Model. With type II or III sums of squares in unbalanced designs this is "
+"generally not the case: when terms are correlated, part of the variation can "
+"be explained by several terms, and this shared part is not attributed to any "
+"single term."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "References"
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "R Packages"
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Select the type of experimental design you want to analyse."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"A factorial design is an experimental setup used to study the effects of "
+"multiple factors by varying them simultaneously. Each factor is tested at "
+"different levels and in different combinations with other factors. This "
+"design allows for the examination of both the main effects of each factor "
+"and the interactions between factors."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"A response surface design is an experimental framework used to optimize and "
+"understand the relationships between several explanatory variables and one "
+"or more response variables. Besides main effects and interactions, it allows "
+"to estimate squared terms, which describe the curvature of the response. "
+"This gives a detailed map of the response landscape, which helps to find "
+"optimal conditions."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"The measured outcome variables of the process under investigation. Each "
+"response is analysed separately."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "The columns corresponding to the discrete factors in the design."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "The columns corresponding to the continuous factors in the design."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"The columns corresponding to the covariates in the design. The difference "
+"between a covariate and a continuous factor is that the covariate will not "
+"be analysed for interaction effects and is excluded from effect plots."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"The column corresponding to the blocks in the design. The difference between "
+"a block variable and a discrete factor is that the blocks will not be "
+"analysed for interaction effects and are excluded from effect plots."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"For the ordering of contrasts and to identify the alpha points in a response "
+"surface design, the low and high levels of all factors need to be specified. "
+"There are two options to handle this."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Shows all factors in the analysis to allow for manual specification of the "
+"low and high levels."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Enter the low and high level of each factor. Blocks and discrete factors "
+"with more than two levels are not rescaled to -1/1, so they have no low and "
+"high level (\"Not available\")."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Not available"
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Use alias names"
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Display the regression coefficients as an equation predicting the response."
+msgstr ""
+
+#, fuzzy
+msgctxt "doeAnalysis|"
+msgid "Confidence intervals"
+msgstr "置信区间"
+
+msgctxt "doeAnalysis|"
+msgid "Confidence level of the intervals."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"There are different options available to determine the terms that should be "
+"added to the model."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Include all main effects and all interactions up to the specified order. "
+"Uncheck to define the model terms manually."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"The highest order of the interactions to include. For example, 2 includes "
+"all two-way interactions."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Use one of the predefined models offered for analysing response surface "
+"designs. Uncheck to define the model terms manually."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "The terms of the predefined model."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Main effects only."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Main effects and all two-way interactions."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Main effects and the squared terms of all continuous factors."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Main effects, all two-way interactions and the squared terms of all "
+"continuous factors."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Allows manually defining the main effects and interactions in the model."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"When analysing response surface designs, the continuous factors whose "
+"squared terms are included in the manually defined model."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Show a normal probability plot of the residuals."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Show a histogram of the residuals."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Show a plot of the residuals per fitted value."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Show a plot of the residuals per run order value."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Show all of the above plots in a 2x2 matrix."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Show contour (2D) or surface (3D) plots of the predicted response."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Two-dimensional plot with the predicted response shown as colored regions."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Three-dimensional plot of the predicted response."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"The continuous factors to plot. At least two are needed. A plot is shown for "
+"each pair of factors."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Select the number of divisions of the response in the contour/surface plot."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Rotation of the surface plot in the vertical plane, in degrees."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Rotation of the surface plot in the horizontal plane, in degrees."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"The responses to optimize. For each response, the individual desirability "
+"(between 0 and 1) is set by the goal, bounds, target and weight. The "
+"composite desirability is the weighted geometric mean of the individual "
+"desirabilities, with the importances (normalized to sum to 1) as weights."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Whether to maximize or minimize the response, or to hit a target value."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Response value below which the individual desirability is 0. Used for the "
+"goals maximize and target. Only editable with 'Set all bounds manually'; "
+"otherwise the minimum of the observed response is used."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Response value at which the individual desirability is 1. Always editable "
+"for the goal target. For maximize and minimize only editable with 'Set all "
+"targets manually'; otherwise the maximum or minimum of the observed response "
+"is used."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Response value above which the individual desirability is 0. Used for the "
+"goals minimize and target. Only editable with 'Set all bounds manually'; "
+"otherwise the maximum of the observed response is used."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Shape of the individual desirability between bound and target (0.1 to 10). "
+"With 1 it increases linearly; larger values require the response to be "
+"closer to the target for a high desirability, smaller values are more "
+"lenient."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Relative importance of the response in the composite desirability (0.1 to "
+"10). Only enabled with more than one response."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Confidence and prediction intervals"
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"What the response rows of the optimization plot show: the predicted response "
+"or its individual desirability."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Use the entered lower and upper bounds instead of the minimum and maximum of "
+"the observed responses."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Use the entered targets for the goals maximize and minimize instead of the "
+"maximum or minimum of the observed responses."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Select the method used to calculate the bin widths of the residual "
+"histogram, or specify a manual number of bins."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Number of bins when the bin width type is set to manual."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"How the sum of squares of each term in the ANOVA table is calculated. The "
+"types differ in which other terms a term is adjusted for. In balanced "
+"designs with orthogonal (coded) terms, such as complete two-level factorial "
+"designs, all types give the same result. In unbalanced designs, e.g. with "
+"missing runs, covariates or squared terms, they can differ. The Model, Error "
+"and Total rows are the same for all types. See the description of the ANOVA "
+"table below."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Sequential sums of squares: each term is adjusted only for the terms entered "
+"before it, so the results depend on the order of the terms. The term rows "
+"add up to the Model row."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Each term is adjusted for all other terms, except for higher-order terms "
+"that contain it. For example, A is adjusted for B, but not for A✻B."
+msgstr ""
+
+msgctxt "doeFactorial|"
+msgid ""
+"A factorial design is an experimental setup used to study the effects of "
+"multiple factors by varying them simultaneously. Each factor is tested at "
+"different levels and in different combinations with other factors. This "
+"design allows for the examination of both the main effects of each factor "
+"and the interactions between factors. It provides a systematic approach to "
+"understanding how different variables influence the outcome."
+msgstr ""
+
+msgctxt "doeFactorial|"
+msgid "Set the total number of factors in the design."
+msgstr ""
+
+msgctxt "doeFactorial|"
+msgid ""
+"Set the maximum number of levels for the factors in the design. Only "
+"applicable for general full factorial designs, else factors always have two "
+"levels. If a factor has fewer levels than the maximum number of levels in "
+"the design, leave the remaining level cells empty or add a space."
+msgstr ""
+
+#, fuzzy
+msgctxt "doeFactorial|"
+msgid "Design type"
+msgstr "设计类型"
+
+msgctxt "doeFactorial|"
+msgid "The type of factorial design to generate."
+msgstr ""
+
+msgctxt "doeFactorial|"
+msgid "Generate a two-level factorial design using the default generator."
+msgstr ""
+
+msgctxt "doeFactorial|"
+msgid "Generate a two-level factorial design using a custom generator."
+msgstr ""
+
+msgctxt "doeFactorial|"
+msgid "Specify the generator for the design."
+msgstr ""
+
+msgctxt "doeFactorial|"
+msgid ""
+"Generate a two-level split-plot design containing hard-to-change factors."
+msgstr ""
+
+msgctxt "doeFactorial|"
+msgid "Select the number of hard-to-change factors."
+msgstr ""
+
+msgctxt "doeFactorial|"
+msgid "Generate a general full factorial design."
+msgstr ""
+
+msgctxt "doeFactorial|"
+msgid "Factor names and levels"
+msgstr ""
+
+msgctxt "doeFactorial|"
+msgid "Set the names of the factors and give the values for each level."
+msgstr ""
+
+msgctxt "doeFactorial|"
+msgid "Design table"
+msgstr ""
+
+msgctxt "doeFactorial|"
+msgid "Select one of the pre-set designs by clicking on it in the table."
+msgstr ""
+
+msgctxt "doeFactorial|"
+msgid ""
+"Check to display the alias structure of the generated design. Only available "
+"for two-level factorial designs with the default generator."
+msgstr ""
+
+msgctxt "doeFactorial|"
+msgid ""
+"Select the number of centre points per block to add to the design. Not "
+"available for split-plot and general full factorial designs."
+msgstr ""
+
+msgctxt "doeFactorial|"
+msgid "Select the number of replications of the whole design."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid ""
+"A response surface design is an experimental framework used to optimize and "
+"understand the relationships between several explanatory variables and one "
+"or more response variables. By systematically varying the input variables, "
+"researchers can explore the effects of these variables on the response, "
+"identify optimal conditions, and understand the interactions between "
+"variables. Response surface designs are particularly useful in situations "
+"where the goal is to optimize a process or product, as they provide a "
+"detailed map of the response landscape, enabling precise fine-tuning and "
+"improvement."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Background"
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid ""
+"A response surface experiment extends the screening design to allow "
+"estimation of quadratic effects. After resolving confounding, the screening "
+"experiment allows coefficient estimates for main effects and interactions. "
+"The response surface experiment expands this equation by adding quadratic or "
+"even cubic terms. The form of the empirical model with quadratic terms is:"
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid ""
+"Estimating the coefficients of the model shown in the above equation "
+"requires an experiment with at least three factor levels. A full factorial "
+"experiment with three levels includes enough trials to estimate all "
+"interactions, but quickly becomes large as the number of factors increases."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid ""
+"Full factorial experiments include all interactions. The hierarchical "
+"ordering principle and the effect heredity principle imply that higher order "
+"interactions may be ignored, and that significant interactions usually occur "
+"together with significant corresponding main effects. This allows accurate "
+"predictions with 2nd or 3rd order polynomials which can be created with "
+"significantly less trials than a full factorial experiment."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid ""
+"*Central composite designs* (CCD) were first proposed by Box and Wilson for "
+"building a second order (quadratic) model for the response variable without "
+"needing to use a complete three-level factorial experiment. A central "
+"composite design contains an embedded factorial (or fractional factorial of "
+"resolution V) design with factorial points and centre points, augmented with "
+"a group of star (axial) points that allows estimation of curvature. A "
+"central composite design always contains twice as many star (or axial) "
+"points (2k) as there are factors (k) in the design. These designs are "
+"constructed from three main parts, each of which comprises a set of "
+"experimental points:"
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid ""
+"The 2<sup>k</sup> vertices (±1, ±1, ..., ±1) of a *k*-dimensional \"cube\". "
+"This part is simply a 2<sup>k</sup> factorial design or a fractional "
+"factorial design. The variable coding is chosen so that the two levels (low "
+"and high) are -1 or +1."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid ""
+"The 2k vertices (±α, 0, ..., 0), (0, ±α, 0, ..., 0), ..., (0, ..., 0, ±α) of "
+"a *k*-dimensional \"star\". These are pairs of experimental points on the "
+"coordinate axes, all at a distance α from the origin. The quantity α is "
+"often a value between 1.4 and 2, but depends on the number of variables and "
+"the properties of the design under study. This part is often referred to as "
+"\"star\" or \"axial\"."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "A number of centre points (0, 0, ..., 0)."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "The design shapes: cube, star, and cube plus star"
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "There are three general types of central composite designs:"
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Central composite circumscribed (CCC)"
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid ""
+"CCC designs are the original form of the central composite design. The star "
+"(or axial) points are located on a circle encompassing the screening design. "
+"These designs have circular, spherical, or hyper-spherical symmetry and "
+"require five levels for each factor. It may not be possible to augment a "
+"screening design, represented by the corners of the square, if the levels of "
+"the screening design are absolute minimum and maximum, as the star (or "
+"axial) points exceed these values."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Face centred central composite (CCF)"
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid ""
+"In the CCF design the star points are located at the centre of each face, "
+"i.e. at the middle lines of the square (for two factor designs) or at the "
+"centre of the square of the cube (for three factors) formed by the screening "
+"design. This variety requires three levels of each factor. This design is "
+"not rotatable, and has slightly less precision for coefficient estimation. "
+"Its advantage is that star (or axial) points can be added to prior screening "
+"designs."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Central composite inscribed (CCI)"
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid ""
+"For those situations in which the limits specified for factor settings are "
+"truly limits, the CCI design uses star (or axial) points which are set at "
+"the minimum and maximum levels. If augmenting a screening design, the levels "
+"of the screening design will be within the absolute limits to allow the "
+"expanded settings for the star (or axial) points. This design also requires "
+"five levels of each factor."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid ""
+"The types of central composite designs: circumscribed, face centred, and "
+"inscribed"
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid ""
+"A *Box-Behnken design* (BBD) is an independent quadratic design in that it "
+"does not contain an embedded factorial (or fractional factorial) design, "
+"i.e. all factors are never set at their high levels simultaneously. In this "
+"design the treatment combinations are at the midpoints of edges of the "
+"process space and at the centre. These designs are rotatable (or near "
+"rotatable) and require three levels of each factor. The designs have limited "
+"capability for orthogonal blocking compared to the central composite designs."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "A Box-Behnken design"
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid ""
+"The Box-Behnken set-up consists of twelve \"edge\" points (shown as red "
+"dots) all lying on a single sphere about the centre of the experimental "
+"region (shown as a blue dot), plus a few replicates of the centre point, "
+"e.g., three (blue) centre points."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "References"
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid ""
+"Select the type of response surface design to generate. See the background "
+"section below."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Generate a central composite design."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Generate a Box-Behnken design."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Set the total number of continuous factors in the design."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Set the total number of discrete factors in the design."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid ""
+"Set the maximum number of levels for the discrete factors in the design. "
+"Continuous factors always have two defined levels (low/high). If a discrete "
+"factor has fewer levels than the maximum number of levels in the design, "
+"leave the remaining level cells empty or add a space."
+msgstr ""
+
+#, fuzzy
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Continuous factors"
+msgstr "连续因子"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Set the names and the low and high levels of the continuous factors."
+msgstr ""
+
+#, fuzzy
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Discrete factors"
+msgstr "离散因子"
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid ""
+"Set the names of the discrete factors and give the values for each level."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Design table"
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Select one of the pre-set designs by clicking on it in the table."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid ""
+"Select how the alpha value (distance of the axial points from the centre) in "
+"the design is determined."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Use the default alpha value displayed in the design table."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid ""
+"Use a face centred alpha value, i.e. the axial points lie on the faces of "
+"the cube."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Enter a custom alpha value."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Select how the number of centre points in the design is determined."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Use the default number of centre points displayed in the design table."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Enter a custom number of centre points."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Enter the number of cube centre points."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Enter the number of centre points."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Enter the number of axial centre points."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Set a seed to reproduce a certain random order."
+msgstr ""
+
+msgctxt "doeResponseSurfaceMethodology|"
+msgid "Select the number of replications of the whole design."
+msgstr ""
+
+msgctxt "ControlChartTests|"
+msgid ""
+"points in a row, alternating increase and decrease - Test 4: Oscillation"
+msgstr ""
+
+msgctxt "ControlChartTests|"
+msgid ""
+"out of k+1 points > 2 std. dev. from center line (same side) - Test 5: "
+"Beyond 2 sigma, same side"
+msgstr ""
+
+msgctxt "ControlChartTests|"
+msgid ""
+"out of k+1 points > 1 std. dev. from center line (same side) - Test 6: "
+"Beyond 1 sigma, same side"
+msgstr ""
+
+msgctxt "ControlChartTests|"
+msgid ""
+"points in a row < 1 std. dev from center line (either side) - Test 7: "
+"Reducing variation"
+msgstr ""
+
+msgctxt "ControlChartTests|"
+msgid ""
+"points in a row > 1 std. dev from center line (either side) - Test 8: "
+"Bimodal distribution"
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Variation the model does not explain. Its mean square estimates the noise "
+"variance if the model is adequate and is the denominator of model and term F-"
+"tests. The lack-of-fit test uses the Pure error mean square instead."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Shown below Error when the design has replicated runs, e.g. center points. "
+"Pure error is the variation between replicates. Lack of fit tests departures "
+"from the fitted form over the retained predictors; its denominator is the "
+"Pure error mean square. Runs differing only in omitted predictors are "
+"treated as replicates, assuming those predictors have no effect. Center-"
+"point curvature is not modeled automatically. In multifactor designs, center "
+"points do not identify the separate quadratic effects."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Enter fits all specified terms. Backward, Forward and Stepwise select terms "
+"by AIC in coded units, independently of the coefficient display. Required "
+"linear terms are retained with squared terms. The reported tests and "
+"intervals do not account for model selection."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Attempts to automatically detect the low and high levels by taking the "
+"minimum and maximum for continuous factors, and by ordering discrete factors "
+"alphabetically. For response surface designs, this might recognize alpha "
+"values as low/high levels. In this case, specify the cube levels manually. "
+"The Factor Coding table reports any non-identity coding used."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Assign alias letters to the factors. Useful when factors have long names. "
+"The letters follow the order of the factors in the discrete and continuous "
+"factor lists, whatever the model terms. A factor named by a single capital "
+"letter keeps it, and no factor gets a letter that is the name of another "
+"column. The tables and effect plots list the aliases."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Display coefficients in coded units"
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Display the coefficients and equation in coded units. This means that the "
+"levels of continuous factors and of discrete factors with two levels are "
+"rescaled to lie between -1 and 1. Discrete factors with more than two levels "
+"are not rescaled: a factor with k levels enters the model with k-1 terms "
+"(sum-to-zero contrasts), as in uncoded units, and their low/high levels are "
+"not used. ANOVA, effect plots and model selection use coded units "
+"independently of this display option. Models must include the linear term "
+"for each square and all lower-order terms for each interaction."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Add confidence intervals for the effects and the coefficients to the "
+"coefficients table, based on the t-distribution with the error degrees of "
+"freedom. The interval for an effect is twice the interval for its "
+"coefficient in coded units. Standard error, t and p refer to the displayed "
+"coefficient, which can test a different hypothesis in uncoded units."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Show a Pareto plot of the standardized effects. The cutoff uses α = .05 "
+"independently of coefficient confidence intervals. For a saturated model (no "
+"error degrees of freedom) with orthogonal two-level effects of equal "
+"precision, the plot shows the absolute effects with the margin of error "
+"based on Lenth's (1989) approximate pseudo standard error; other saturated "
+"models give an error."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Show a normal probability plot of the standardized effects. The cutoff uses "
+"α = .05 independently of coefficient confidence intervals. For a saturated "
+"model (no error degrees of freedom) with orthogonal two-level effects of "
+"equal precision, the plot shows the effects with a reference line based on "
+"Lenth's (1989) approximate pseudo standard error, and effects larger than "
+"its margin of error are marked significant; other saturated models give an "
+"error."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Searches for factor settings with high composite desirability. Continuous "
+"factors are searched within their observed ranges; all combinations of "
+"discrete levels are tried. The numerical search does not guarantee a global "
+"optimum. Combinations within the factor ranges can lie outside the sampled "
+"design region."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid "Show best solution found"
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Show the optimizer settings per response and the best solution found: the "
+"factor levels with the highest composite desirability found, that "
+"desirability, and the predicted (fitted) responses at these levels."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Predicted response at the selected (or manually set) factor levels, with the "
+"confidence interval for the mean response and the prediction interval for a "
+"single new run. Blocks are averaged out; covariates are held at their mean."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Show a matrix of plots with one column per factor. The top row shows the "
+"composite desirability, the other rows one per response. Each plot varies "
+"one factor while the other factors are held at the selected (or manually "
+"set) levels, which are marked in red."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Draw the optimization plot at manually entered factor levels instead of the "
+"best solution found. Enter a value for every factor; discrete factors need "
+"one of their observed levels."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Each term is adjusted for all other terms in the model, i.e. it measures "
+"what the term adds when it is entered last. Results for lower-order terms "
+"depend on how the factors are coded. When some coefficients are aliased, "
+"Type II sums of squares are shown instead."
+msgstr ""
+
+msgctxt "doeAnalysis|"
+msgid ""
+"Deprecated: ANOVA tests always use coded units. This option is retained for "
+"compatibility with saved analyses and has no effect."
+msgstr ""
+
+msgctxt "doeFactorial|"
+msgid ""
+"Set a seed to reproduce a certain random order. Without it, a seed is drawn "
+"when the analysis is created and saved with it, so the run order stays the "
+"same when the file is reopened. The seed used is shown below the design "
+"table."
+msgstr ""
+
+#, qt-format
+msgctxt "doeFactorial|"
+msgid ""
+"Select the number of blocks. The legacy choices give the block assignment of "
+"earlier JASP versions, in which blocks can be confounded with 2-factor "
+"interactions that could be kept clear; analyses saved with those versions "
+"keep it. In R syntax, use %1 for the current assignment and %2 for the "
+"legacy assignment."
+msgstr ""
+
+msgctxt "doeFactorial|"
+msgid "2 (legacy assignment)"
+msgstr ""
+
+msgctxt "doeFactorial|"
+msgid "4 (legacy assignment)"
+msgstr ""
+
+msgctxt "doeFactorial|"
+msgid "8 (legacy assignment)"
+msgstr ""
+
+msgctxt "msaAttribute|"
+msgid ""
+"The rating category treated as positive in the kappa studies, as it is "
+"written in the results (for example, \"Yes\", \"Go\", \"Good\")."
+msgstr ""
+
+msgctxt "msaAttribute|"
+msgid "Positive reference is the"
+msgstr ""
+
+msgctxt "msaAttribute|"
+msgid ""
+"Whether the positive reference is the accept (good) or the reject (defect) "
+"category. The miss rate (bad part accepted) and false alarm rate (good part "
+"rejected) of the study effectiveness summary are computed relative to the "
+"accept category."
+msgstr ""
+
+msgctxt "msaAttribute|"
+msgid "Accept (good) category"
+msgstr ""
+
+msgctxt "msaAttribute|"
+msgid "Reject (defect) category"
+msgstr ""
+
+msgctxt "processCapabilityStudies|"
+msgid ""
+"Column that assigns a stage to each subgroup. A new stage starts each time "
+"the stage value changes from one row to the next, so a recurring value "
+"(e.g., A, B, A) forms separate stages, plotted in row order and each with "
+"its own limits and estimates."
+msgstr ""
+
+msgctxt "rareEventCharts|"
+msgid ""
+"Column that assigns a stage to each subgroup. A new stage starts each time "
+"the stage value changes from one row to the next, so a recurring value "
+"(e.g., A, B, A) forms separate stages, plotted in row order and each with "
+"its own limits and estimates."
+msgstr ""
+
+msgctxt "rareEventCharts|"
+msgid ""
+"points in a row, alternating increase and decrease - Test 4: Oscillation"
+msgstr ""
+
+msgctxt "timeWeightedCharts|"
+msgid ""
+"Column that assigns a stage to each subgroup. A new stage starts each time "
+"the stage value changes from one row to the next, so a recurring value "
+"(e.g., A, B, A) forms separate stages, plotted in row order and each with "
+"its own limits and estimates."
+msgstr ""
+
+msgctxt "variablesChartsIndividuals|"
+msgid ""
+"Column that assigns a stage to each subgroup. A new stage starts each time "
+"the stage value changes from one row to the next, so a recurring value "
+"(e.g., A, B, A) forms separate stages, plotted in row order and each with "
+"its own limits and estimates."
+msgstr ""
+
+msgctxt "variablesChartsSubgroups|"
+msgid ""
+"Column that assigns a stage to each subgroup. A new stage starts each time "
+"the stage value changes from one row to the next, so a recurring value "
+"(e.g., A, B, A) forms separate stages, plotted in row order and each with "
+"its own limits and estimates."
+msgstr ""
+
+msgctxt "Upgrades|"
+msgid ""
+"Enter a process standard deviation greater than zero and refresh the "
+"analysis."
+msgstr ""
+
+msgctxt "Upgrades|"
+msgid "Enter a tolerance greater than zero and refresh the analysis."
+msgstr ""
+
+msgctxt "DataLibrary|"
+msgid "Type 1 Instrument Capability"
+msgstr ""
+
+msgctxt "DataLibrary|"
+msgid ""
+"A dataset containing 50 consecutive measurements of the same master part.  "
+"<br><br> The example JASP file demonstrates the use of the Type 1 Instrument "
+"Capability.<br><br> <i>Real data.</i>"
+msgstr ""
+"包含同一主零件的 50 个连续测量值的数据集。 <br><br> 示例 JASP 文件演示了 "
+"Type 1 Instrument Capability 的使用。<br><br> <i>合成数据</i>"
+
+msgctxt "DataLibrary|"
+msgid "Linearity Study"
+msgstr ""
+
+msgctxt "DataLibrary|"
+msgid ""
+"A dataset containing 12 repeated measurements of five different parts and a "
+"reference value for each part.  <br><br> The example JASP file demonstrates "
+"the use of the Linearity Study.<br><br> <i>Synthetic data.</i>"
+msgstr ""
+"数据集包含五个不同部件的 12 次重复测量以及每个部件的参考值。 <br><br> 示例 "
+"JASP 文件演示了线性研究的用法。<br><br> <i>合成数据。</i>"
+
+msgctxt "DataLibrary|"
+msgid "Gauge r & R Study (Long Format)"
+msgstr ""
+
+msgctxt "DataLibrary|"
+msgid ""
+"A dataset containing measurements of ten different parts in the long format. "
+"Each part was measured three times each by three different operators.  "
+"<br><br> The example JASP file demonstrates the use of the Gauge r & R Study "
+"with long format data.<br><br> <i>Synthetic data.</i>"
+msgstr ""
+"包含十个不同部分的长格式测量值的数据集。 每个零件由三名不同的操作员测量三"
+"次。 <br><br> 示例 JASP 文件演示了 Gauge r & R Study 与长格式数据的使用。"
+"<br><br> <i>合成数据。</i>"
+
+msgctxt "DataLibrary|"
+msgid "Gauge r & R Study (Wide Format)"
+msgstr ""
+
+msgctxt "DataLibrary|"
+msgid ""
+"A dataset containing measurements of ten different parts in the wide format. "
+"Each part was measured three times each by three different operators.  "
+"<br><br> The example JASP file demonstrates the use of the Gauge r & R Study "
+"with wide format data.<br><br> <i>Synthetic data.</i>"
+msgstr ""
+"包含十个不同部分的宽格式测量值的数据集。 每个零件由三名不同的操作员测量三"
+"次。 <br><br> 示例 JASP 文件演示了 Gauge r & R Study 与宽格式数据的使用。"
+"<br><br> <i>合成数据。</i>"
+
+msgctxt "DataLibrary|"
+msgid "Gauge r & R Study for Non-Replicable Measurement Systems (Long Format)"
+msgstr ""
+
+msgctxt "DataLibrary|"
+msgid ""
+"A dataset containing measurements of 15 different parts that represent the "
+"whole actual (or expected) range of variation from the manufacturing "
+"process. The measurements are done by destructive testing; hence each part "
+"can be measured only once. It is possible to identify a batch of parts "
+"enough alike that it is reasonable to consider them as if it is the same "
+"part. This means the measurement characteristic of interest is identical for "
+"each part in the batch is homogenous. This is important because the observed "
+"within-batch variation is used to estimate the repeatability of the "
+"measurement system. Each operator measures two parts from each batch.  The "
+"parts were randomised before measuring. The data are organised with all "
+"measurements in a single column. <br><br> The example JASP file demonstrates "
+"the use of the Gauge r & R (non replicable) with long format data.<br><br> "
+"<i>Synthetic data.</i>"
+msgstr ""
+"包含 15 个不同零件的测量数据的数据集，这些零件代表制造过程中整个实际（或预"
+"期）变化范围。 测量通过破坏性测试完成； 因此每个部分只能测量一次。 可以识别一"
+"批足够相似的零件，可以合理地将它们视为同一零件。 这意味着批次中每个部件的感兴"
+"趣的测量特性都是相同的。 这很重要，因为观察到的批次内变化用于估计测量系统的重"
+"复性。 每个操作员测量每批次的两个零件。 在测量之前将部件随机化。 数据将所有测"
+"量值组织在一个列中。 <br><br> 示例 JASP 文件演示了 Gauge r & R（非重复）与长"
+"格式数据的使用。<br><br> <i>合成数据。</i>"
+
+msgctxt "DataLibrary|"
+msgid "Gauge r & R Study for Non-Replicable Measurement Systems  (Wide Format)"
+msgstr ""
+
+msgctxt "DataLibrary|"
+msgid ""
+"A dataset containing measurements of 15 different parts that represent the "
+"whole actual (or expected) range of variation from the manufacturing "
+"process. The measurements are done by destructive testing; hence each part "
+"can be measured only once. It is possible to identify a batch of parts "
+"enough alike that it is reasonable to consider them as if it is the same "
+"part. This means the measurement characteristic of interest is identical for "
+"each part in the batch is homogenous. This is important because the observed "
+"within-batch variation is used to estimate the repeatability of the "
+"measurement system. Each operator measures two parts from each batch.  The "
+"parts were randomised before measuring. The data are organised across rows. "
+"<br><br> The example JASP file demonstrates the use of the Gauge r & R (non "
+"replicable) with wide format data.<br><br> <i>Synthetic data.</i>"
+msgstr ""
+"包含 15 个不同零件的测量数据的数据集，这些零件代表制造过程中整个实际（或预"
+"期）变化范围。 测量通过破坏性测试完成； 因此每个零件只能测量一次。 可以识别一"
+"批足够相似的零件，可以合理地将它们视为同一零件。 这意味着批次中每个零件的感兴"
+"趣的测量特性都是相同的。 这很重要，因为观察到的批次内变化用于估计测量系统的重"
+"复性。 每个操作员测量每批次的两个零件。 在测量之前将部件随机化。 数据按行组"
+"织。 <br><br> 示例 JASP 文件演示了 Gauge r & R（非重复）与宽格式数据的使用。"
+"<br><br> <i>合成数据。</i>"
+
+msgctxt "DataLibrary|"
+msgid "Attribute Agreement Analysis (Long Format)"
+msgstr ""
+
+msgctxt "DataLibrary|"
+msgid ""
+"A dataset containing binary ratings (yes/no) of 15 different parts in the "
+"long format. Three raters rated each part three times.  <br><br> The example "
+"JASP file demonstrates the use of the Attribute Agreement Analyisis with "
+"long format data.<br><br> <i>Synthetic data.</i>"
+msgstr ""
+"包含长格式的 15 个不同零件的二进制评级（是/否）的数据集。 三位评分者对每个零"
+"件评分三次。 <br><br> 示例 JASP 文件演示了如何使用长格式数据的属性一致性分"
+"析。<br><br> <i>合成数据。</i>"
+
+msgctxt "DataLibrary|"
+msgid "Attribute Agreement Analysis (Wide Format)"
+msgstr ""
+
+msgctxt "DataLibrary|"
+msgid ""
+"A dataset containing binary ratings (yes/no) of 15 different parts in the "
+"wide format. Three raters rated each part three times.  <br><br>  The "
+"example JASP file demonstrates the use of the Attribute Agreement Analyisis "
+"with wide format data.<br><br> <i>Synthetic data.</i>"
+msgstr ""
+"包含 15 个不同零件的宽格式二进制评级（是/否）的数据集。 三位评分者对每个零件"
+"评分三次。 <br><br> 示例 JASP 文件演示了如何使用宽格式数据的属性一致性分析。"
+"<br><br> <i>合成数据。</i>"
+
+msgctxt "DataLibrary|"
+msgid "Range Method Study (Long Format)"
+msgstr ""
+
+msgctxt "DataLibrary|"
+msgid ""
+"A dataset containing two repeated measurements for five different parts in "
+"the long format.  <br><br> The example JASP file demonstrates the use of the "
+"Range Method Study with long format data.<br><br> <i>Synthetic data.</i>"
+msgstr ""
+"包含长格式的五个不同零件的两次重复测量的数据集。 <br><br> 示例 JASP 文件演示"
+"了如何使用长格式数据的范围方法研究。<br><br> <i>合成数据。</i>"
+
+msgctxt "DataLibrary|"
+msgid "Range Method Study (Wide Format)"
+msgstr ""
+
+msgctxt "DataLibrary|"
+msgid ""
+"A dataset containing two repeated measurements for five different parts in "
+"the wide format.  <br><br> The example JASP file demonstrates the use of the "
+"Range Method Study with wide format data.<br><br> <i>Synthetic data.</i>"
+msgstr ""
+"包含宽格式的五个不同零件的两次重复测量的数据集。 <br><br> 示例 JASP 文件演示"
+"了如何使用范围方法研究来处理宽格式数据。<br><br> <i>合成数据。</i>"
+
+msgctxt "DataLibrary|"
+msgid "Variables Charts for Subgroups (Long Format)"
+msgstr ""
+
+msgctxt "DataLibrary|"
+msgid ""
+"A dataset containing 100 measurements made at 20 different timepoints in the "
+"long format. At each timepoint 5 measurements were made.  <br><br> The "
+"example JASP file demonstrates the use of the Variables Charts for Subgroups "
+"wiht long format data.<br><br> <i>Synthetic data.</i>"
+msgstr ""
+"包含在 20 个不同时间点以长格式进行的 100 次测量的数据集。 在每个时间点进行 5 "
+"次测量。 <br><br> 示例 JASP 文件演示了使用长格式数据的子组变量图表。<br><br> "
+"<i>合成数据。</i>"
+
+msgctxt "DataLibrary|"
+msgid "Variables Charts for Subgroups (Wide Format)"
+msgstr ""
+
+msgctxt "DataLibrary|"
+msgid ""
+"A dataset containing 100 measurements made at 20 different timepoints in the "
+"wide format. At each timepoint 5 measurements were made.  <br><br> The "
+"example JASP file demonstrates the use of the Variables Charts for Subgroups "
+"wiht wide format data.<br><br> <i>Synthetic data.</i>"
+msgstr ""
+"包含在 20 个不同时间点以宽格式进行的 100 次测量的数据集。 在每个时间点进行 5 "
+"次测量。 <br><br> 示例 JASP 文件演示了如何使用宽格式数据的子组变量图表。"
+"<br><br> <i>合成数据。</i>"
+
+msgctxt "DataLibrary|"
+msgid "Variables Charts for Individuals"
+msgstr ""
+
+msgctxt "DataLibrary|"
+msgid ""
+"A dataset containing the yield for each month over one year. A column that "
+"specifies the stage for each month is added.  <br><br> The example JASP file "
+"demonstrates the use of the Variables Charts for Individuals.<br><br> "
+"<i>Synthetic data.</i>"
+msgstr ""
+"包含一年内每个月产量的数据集。 添加指定每个月阶段的列。 <br><br> 示例 JASP 文"
+"件演示了个人变量图表的使用。<br><br> <i>合成数据。</i>"
+
+msgctxt "DataLibrary|"
+msgid "Attributes Chart (P Chart)"
+msgstr ""
+
+msgctxt "DataLibrary|"
+msgid ""
+"A dataset containing the number of detected defects over 20 months and the "
+"corresponding (variable) sample sizes.  <br><br> The example JASP file "
+"demonstrates the use of the P chart of the Attributes Charts.<br><br> "
+"<i>Synthetic data.</i>"
+msgstr ""
+"包含 20 个月内检测到的缺陷数量以及相应（可变）样本大小的数据集。 <br><br> 示"
+"例 JASP 文件演示了属性图表的 P 图表的使用。<br><br> <i>合成数据。</i>"
+
+msgctxt "DataLibrary|"
+msgid "Attributes Chart (NP Chart)"
+msgstr ""
+
+msgctxt "DataLibrary|"
+msgid ""
+"A dataset containing the number of detected defects over 20 months and the "
+"corresponding (fixed) sample sizes.  <br><br> The example JASP file "
+"demonstrates the use of the NP chart of the Attributes Charts.<br><br> "
+"<i>Synthetic data.</i>"
+msgstr ""
+"包含 20 个月内检测到的缺陷数量以及相应（固定）样本大小的数据集。 <br><br> 示"
+"例 JASP 文件演示了属性图表的 NP 图表的使用。<br><br> <i>合成数据。</i>"
+
+msgctxt "DataLibrary|"
+msgid "Process Capability Study (Long Format)"
+msgstr ""
+
+msgctxt "DataLibrary|"
+msgid ""
+"A dataset containing 100 measurements made at 20 different timepoints in the "
+"long format. At each timepoint 5 measurements were made.  <br><br> The "
+"example JASP file demonstrates the use of the Process Capability Study with "
+"long format data.<br><br> <i>Synthetic data.</i>"
+msgstr ""
+"包含在 20 个不同时间点以长格式进行的 100 次测量的数据集。 在每个时间点进行 5 "
+"次测量。 <br><br> 示例 JASP 文件演示了如何使用长格式数据进行过程能力研究。"
+"<br><br> <i>合成数据。</i>"
+
+msgctxt "DataLibrary|"
+msgid "Process Capability Study (Wide Format)"
+msgstr ""
+
+msgctxt "DataLibrary|"
+msgid ""
+"A dataset containing 100 measurements made at 20 different timepoints in the "
+"wide format. At each timepoint 5 measurements were made.  <br><br> The "
+"example JASP file demonstrates the use of the Process Capability Study with "
+"wide format data.<br><br> <i>Synthetic data.</i>"
+msgstr ""
+"包含在 20 个不同时间点以宽格式进行的 100 次测量的数据集。 在每个时间点进行 5 "
+"次测量。 <br><br> 示例 JASP 文件演示了过程能力研究与宽格式数据的使用。"
+"<br><br> <i>合成数据。</i>"
+
+msgctxt "DataLibrary|"
+msgid "Analyze Design - Factorial Design"
+msgstr ""
+
+msgctxt "DataLibrary|"
+msgid ""
+"A dataset containing the yield of a machine operated under combinations of "
+"different settings.  <br><br> The example JASP file demonstrates the use of "
+"the Factorial Design Analysis.<br><br> <i>Synthetic data.</i>"
+msgstr ""
+"包含在不同设置组合下运行的机器的产量的数据集。 <br><br> 示例 JASP 文件演示了"
+"因子设计分析的使用。<br><br> <i>合成数据。</i>"
+
+msgctxt "DataLibrary|"
+msgid "Analyze Design - Response Surface Design"
+msgstr ""
+
+msgctxt "DataLibrary|"
+msgid ""
+"A dataset containing the measurements of ovality of the heat treated parts "
+"which were investigated with a statistically designed experiment with the "
+"objective of improving the yield.  <br><br> The example JASP file "
+"demonstrates the analysis of a response surface design.<br><br> <i>Real data."
+"</i>"
+msgstr ""
+"包含热处理零件椭圆度测量值的数据集，通过统计设计的实验进行研究，目的是提高产"
+"量。 <br><br> 示例 JASP 文件演示了响应面设计的分析。<br><br> <i>真实数据。</"
+"i>"

@@ -16,7 +16,7 @@
 #
 
 #' @export
-processCapabilityStudies <- function(jaspResults, dataset, options) {
+processCapabilityStudiesInternal <- function(jaspResults, dataset, options) {
   wideFormat <- options[["dataFormat"]] == "wideFormat"
   # In wide format we have one subgroup per row, else we need a either a grouping variable or later specify subgroup size manually
   if (wideFormat) {
@@ -54,24 +54,30 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
 
   # Some error handling and messages
   if (ready) {
+    if (wideFormat || options[["subgroupSizeType"]] == "manual")
+      dataset <- .qcRemoveTrailingEmptyRows(dataset, measurements, labelColumns = if (wideFormat) factorVariables else stages)
     plotNotes <- ""
     if (!identical(stages, "")) {
       if ((!wideFormat && options[["subgroupSizeType"]] == "manual" &&
-           any(lapply(split(dataset[[stages]], ceiling(seq_along(dataset[[stages]])/options[["manualSubgroupSizeValue"]])), FUN = function(x)length(unique(x))) > 1)) ||
+           any(lapply(split(dataset[[stages]], ceiling(seq_along(dataset[[stages]])/options[["manualSubgroupSizeValue"]])), FUN = function(x)length(unique(na.omit(x)))) > 1)) ||
           (!wideFormat && options[["subgroupSizeType"]] == "groupingVariable" &&
            any(table(dplyr::count(dataset, dplyr::across(dplyr::all_of(c(stages, subgroupVariable))))[[subgroupVariable]]) > 1))) {
         plotNotes <- paste0(plotNotes, gettext("One or more subgroups are assigned to more than one stage, only first stage is considered.<br>"))
       }
       if (anyNA(dataset[[stages]])) {
         nDroppedStageRows <- sum(is.na(dataset[[stages]]))
-        dataset <- dataset[!is.na(dataset[[stages]]),]
+        if (!wideFormat && options[["subgroupSizeType"]] == "manual") {
+          dataset <- .removeObservationsWithoutStageManualSubgroups(dataset, measurements, stages, options[["manualSubgroupSizeValue"]])
+        } else {
+          dataset <- dataset[!is.na(dataset[[stages]]),]
+        }
         removalType <- if (wideFormat) "subgroup(s)" else "observation(s)"
         plotNotes <- paste0(plotNotes, gettextf("Removed %1$i %2$s that were not assigned to any stage.<br>", nDroppedStageRows, removalType))
       }
     }
     if (!wideFormat && options[["subgroupSizeType"]] == "groupingVariable" && (anyNA(dataset[[subgroupVariable]]) ||
                                                                                any(dataset[[subgroupVariable]] == ""))) {
-      nDroppedSubgroupRows <- sum(c(is.na(dataset[[subgroupVariable]]), dataset[[subgroupVariable]] == ""))
+      nDroppedSubgroupRows <- sum(is.na(dataset[[subgroupVariable]]) | dataset[[subgroupVariable]] == "")
       dataset <- dataset[!is.na(dataset[[subgroupVariable]]),]
       dataset <- dataset[dataset[[subgroupVariable]] != "",]
       plotNotes <- paste0(plotNotes, gettextf("Removed %i observation(s) that were not assigned to any subgroups.<br>", nDroppedSubgroupRows))
@@ -116,21 +122,6 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   # Plot note about R/S chart recommendation
   if (length(measurements) > 5 && options[["controlChartType"]] == "xBarR") # if the subgroup size is above 5, R chart is not recommended
     plotNotes <- paste0(plotNotes, gettext("Subgroup size is >5, results may be biased. An s-chart is recommended."))
-
-  # correction for zero values for non-normal capability
-  if (options$capabilityStudyType == "nonNormalCapabilityAnalysis" && ready) {
-    x <- na.omit(unlist(dataset[measurements]))
-    zeroCorrect <- any(x == 0)
-    if (zeroCorrect) {
-      zeroCorrectionIndices <- which(dataset[measurements] == 0, arr.ind = TRUE)
-      dataset[measurements][zeroCorrectionIndices] <- min(x[x > 0])/2
-      jaspResults[["zeroWarning"]] <- createJaspHtml(text = gettext("All zero values have been replaced with a value equal to one-half of the smallest data point."), elementType = "p",
-                                                     title = "Zero values found in non-normal capability study:",
-                                                     position = 1)
-      jaspResults[["zeroWarning"]]$dependOn(c("measurementLongFormat", "measurementsWideFormat", "capabilityStudyType",
-                                              "nullDistribution"))
-    }
-  }
 
   # Report
   if (options[["report"]]) {
@@ -193,15 +184,9 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       controlCharts <- list()
       # X-bar and second chart OR ImR Chart
       if (options[["controlChartType"]] == "xmr") {
-        ruleList1 <- .getRuleListIndividualCharts(options, type = "I")
-        ruleList2 <- .getRuleListIndividualCharts(options, type = "MR")
-        controlCharts[[1]] <- .controlChart(dataset = dataset[measurements], plotType = "I",
-                                            nSigmasControlLimits = options[["controlLimitsNumberOfSigmas"]],
-                                            xAxisLabels = seq_along(unlist(dataset[measurements])), ruleList = ruleList1)$plotObject
-        controlCharts[[2]] <- .controlChart(dataset = dataset[measurements], plotType = "MR",
-                                            xAxisLabels = seq_along(unlist(dataset[measurements])),
-                                            nSigmasControlLimits = options[["controlLimitsNumberOfSigmas"]],
-                                            movingRangeLength = options[["xmrChartMovingRangeLength"]], ruleList = ruleList2)$plotObject
+        xmrCharts <- .qcCapabilityXmrCharts(options, dataset, measurements, stages)
+        controlCharts[[1]] <- xmrCharts[["individualChart"]]$plotObject
+        controlCharts[[2]] <- xmrCharts[["mrChart"]]$plotObject
       } else {
         secondPlotType <- switch(options[["controlChartType"]],
                                  "xBarR" = "R",
@@ -218,11 +203,11 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
         # Create the rule list for the out-of-control signals
         ruleList1 <- .getRuleListSubgroupCharts(options, type = "xBar")
         ruleList2 <- .getRuleListSubgroupCharts(options, type = secondPlotType)
-        controlCharts[[1]] <- .controlChart(dataset = dataset[columnsToPass], plotType = "xBar", xBarSdType = sdType,
+        controlCharts[[1]] <- .qcCapabilityControlChart(dataset = dataset[columnsToPass], plotType = "xBar", xBarSdType = sdType,
                                             nSigmasControlLimits = options[["controlLimitsNumberOfSigmas"]], stages = stages,
                                             xAxisLabels = axisLabels, tableLabels = axisLabels, fixedSubgroupSize = fixedSubgroupSize,
                                             unbiasingConstantUsed = unbiasingConstantUsed, ruleList = ruleList1)$plotObject
-        controlCharts[[2]] <- .controlChart(dataset = dataset[columnsToPass], plotType = secondPlotType,
+        controlCharts[[2]] <- .qcCapabilityControlChart(dataset = dataset[columnsToPass], plotType = secondPlotType,
                                             nSigmasControlLimits = options[["controlLimitsNumberOfSigmas"]], xAxisLabels = axisLabels,
                                             tableLabels = axisLabels, stages = stages, movingRangeLength = options[["xBarMovingRangeLength"]],
                                             fixedSubgroupSize = fixedSubgroupSize, unbiasingConstantUsed = unbiasingConstantUsed, ruleList = ruleList2)$plotObject
@@ -232,28 +217,30 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     }
     if (options[["reportProcessCapabilityPlot"]]) {
       distribution <- if (options[["capabilityStudyType"]] == "normalCapabilityAnalysis") "normal" else options[["nonNormalDistribution"]]
-      if (identical(stages, "")) {
-        plots[[plotIndexCounter]] <- .qcProcessCapabilityPlotObject(options, dataset, measurements, stages, distribution = distribution)[[1]]
+      # a failed fit becomes an error panel, so the other report elements remain
+      processCapabilityPlots <- try(.qcProcessCapabilityPlots(options, dataset, measurements, stages, distribution = distribution),
+                                    silent = TRUE)
+      if (jaspBase::isTryError(processCapabilityPlots))
+        processCapabilityPlots <- list(.qcReportErrorPanel(gettext("Capability of the process"),
+                                                           conditionMessage(attr(processCapabilityPlots, "condition"))))
+      for (i in seq_along(processCapabilityPlots)) {
+        plots[[plotIndexCounter]] <- processCapabilityPlots[[i]]
         plotIndexCounter <- plotIndexCounter + 1
-      } else {
-        processCapabilityPlots <- .qcProcessCapabilityPlotObject(options, dataset, measurements, stages, distribution = distribution)
-        for (i in seq_along(processCapabilityPlots)) {
-          plots[[plotIndexCounter]] <- processCapabilityPlots[[i]]
-          plotIndexCounter <- plotIndexCounter + 1
-        }
       }
     }
     if (options[["reportProbabilityPlot"]]) {
+      probabilityPlots <- try(.qcProbabilityPlotObject(options, dataset, measurements, stages), silent = TRUE)
+      if (jaspBase::isTryError(probabilityPlots))
+        probabilityPlots <- list(.qcReportErrorPanel(gettext("Probability plot"), conditionMessage(attr(probabilityPlots, "condition"))))
       if (identical(stages, "")) {
-        plots[[plotIndexCounter]] <- .qcProbabilityPlotObject(options, dataset, measurements, stages)[[1]]
+        plots[[plotIndexCounter]] <- probabilityPlots[[1]]
+        plotIndexCounter <- plotIndexCounter + 1
       } else {
-        probabilityPlots <- .qcProbabilityPlotObject(options, dataset, measurements, stages)
         for (j in seq_along(probabilityPlots)) {
           plots[[plotIndexCounter]] <- probabilityPlots[[j]]
           plotIndexCounter <- plotIndexCounter + 1
         }
       }
-      plotIndexCounter <- plotIndexCounter + 1
     }
     if (options[["reportProcessCapabilityTables"]]) {
       if (options[["capabilityStudyType"]] == "normalCapabilityAnalysis") {
@@ -288,6 +275,9 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
           }
         }
 
+      } else if ((identical(stages, "") || .qcNumberOfStages(dataset[[stages]]) == 1) &&
+                 !is.null(fitError <- .qcNonNormalFitError(options, dataset, measurements, stages))) {
+        plots[[plotIndexCounter]] <- .qcReportErrorPanel(gettext("Process capability tables"), fitError)
       } else {
         processSummaryDF <- .qcProcessCapabilityTableNonNormal(options, dataset, ready, container, measurements, stages, returnSummaryDF = TRUE)
         overallCapDF <- .qcProcessCapabilityTableNonNormal(options, dataset, ready, container, measurements, stages, returnCapabilityDF = TRUE)
@@ -297,14 +287,22 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
           tables[[1]] <- list(overallCapDF, performanceDF, processSummaryDF)
           tableTitles <- list(list("Process performance (total)", "Non-conformance statistics", "Process summary"))
         } else {
-          tables[[1]] <- list(overallCapDF, processSummaryDF)
-          tables[[2]] <- performanceDF
-          tableTitles <- list(list("Process performance (total)", "Process summary"), "Non-conformance statistics")
+          tables[[1]] <- overallCapDF
+          tables[[2]] <- processSummaryDF
+          tables[[3]] <- performanceDF
+          tableTitles <- list("Process performance (total)", "Process summary", "Non-conformance statistics")
+          fitError <- .qcNonNormalFitError(options, dataset, measurements, stages)
+          if (!is.null(fitError)) {
+            plots[[plotIndexCounter]] <- .qcReportErrorPanel(gettext("Some process capability estimates are unavailable"), fitError)
+            plotIndexCounter <- plotIndexCounter + 1
+          }
         }
       }
     }
     reportPlotObject <- .qcReport(text = text, plots = plots, tables = tables, textMaxRows = 8, tableTitles = tableTitles,
                                   reportTitle = title, tableSize = tableSize)
+    reportElements <- length(plots) + length(tables) + !is.null(text) + sum(!vapply(plots, ggplot2::is.ggplot, logical(1)))
+    reportPlot$height <- max(plotHeight, ceiling(reportElements / 2) * 500)
     reportPlot$plotObject <- reportPlotObject
   } else {
     # X-bar and R Chart OR ImR OR X-bar and mR Chart
@@ -335,6 +333,11 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       if (ready && is.null(jaspResults[["xBar"]][["plot"]])) {
         jaspResults[["xBar"]][["plot"]] <- createJaspPlot(title = gettextf("X-bar & %s control chart", secondPlotTitle),
                                                           width = 1200, height = 500)
+        jaspResults[["xBar"]][["plot"]]$info <- switch(secondPlotTitle,
+          "R"  = gettext("Charts the process average (X-bar) and process range (R = maximum - minimum) over time."),
+          "s"  = gettext("Charts the process average (X-bar) and standard deviation (s) over time."),
+          "mR" = gettext("Charts the process average (X-bar) and the moving range (mR) of two consecutive subgroup means over time.")
+        )
         # Error conditions
         if (secondPlotType == "R" && length(measurements) > 50) { # if the subgroup size is above 50, the R package cannot calculate R charts.
           jaspResults[["xBar"]][["plot"]]$setError(gettext("Subgroup size is >50, R chart calculation is not possible. Use S-chart instead."))
@@ -350,19 +353,15 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
         # Create the rule list for the out-of-control signals
         ruleList1 <- .getRuleListSubgroupCharts(options, type = "xBar")
         ruleList2 <- .getRuleListSubgroupCharts(options, type = secondPlotType)
-        xBarChart <- .controlChart(dataset = dataset[columnsToPass], plotType = "xBar", xBarSdType = sdType,
+        xBarChart <- .qcCapabilityControlChart(dataset = dataset[columnsToPass], plotType = "xBar", xBarSdType = sdType,
                                    nSigmasControlLimits = options[["controlLimitsNumberOfSigmas"]], stages = stages,
                                    xAxisLabels = axisLabels, tableLabels = axisLabels, fixedSubgroupSize = fixedSubgroupSize,
                                    unbiasingConstantUsed = unbiasingConstantUsed, ruleList = ruleList1)
-        secondPlot <- .controlChart(dataset = dataset[columnsToPass], plotType = secondPlotType,
+        secondPlot <- .qcCapabilityControlChart(dataset = dataset[columnsToPass], plotType = secondPlotType,
                                     nSigmasControlLimits = options[["controlLimitsNumberOfSigmas"]], xAxisLabels = axisLabels,
                                     tableLabels = axisLabels, stages = stages, movingRangeLength = options[["xBarMovingRangeLength"]],
                                     fixedSubgroupSize = fixedSubgroupSize, unbiasingConstantUsed = unbiasingConstantUsed, ruleList = ruleList2)
-        jaspResults[["xBar"]][["plot"]]$plotObject <- jaspGraphs::ggMatrixPlot(plotList = list(secondPlot$plotObject, xBarChart$plotObject),
-                               layout = matrix(2:1, 2), removeXYlabels= "x",
-                               shareX = TRUE, shareY = FALSE)
-        if (!identical(plotNotes, ""))
-          jaspResults[["xBar"]][["plotNote"]] <- createJaspHtml(paste0("<i>Note.</i> ", plotNotes))
+        .qcCapabilityControlChartPlot(jaspResults[["xBar"]], upperChart = xBarChart, lowerChart = secondPlot, plotNotes = plotNotes)
         jaspResults[["xBar"]][["tableXBar"]] <- xBarChart$table
         jaspResults[["xBar"]][["tableSecondPlot"]] <- secondPlot$table
       }
@@ -377,33 +376,11 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       jaspResults[["xmr"]]$position <- 1
       if (ready && is.null(jaspResults[["xmr"]][["plot"]])) {
         jaspResults[["xmr"]][["plot"]] <- createJaspPlot(title =  gettext("X-mR control chart"), width = 1200, height = 500)
-        columnsToPass <- c(measurements, stages)
-        columnsToPass <- columnsToPass[columnsToPass != ""]
-        if (options[["xmrChartSpecificationLimits"]]) {
-          specificationLimitsControlChart <- c()
-          specificationLimitsControlChart <- if (options[["lowerSpecificationLimit"]]) c(specificationLimitsControlChart,
-                                                                                         options[["lowerSpecificationLimitValue"]]) else c(specificationLimitsControlChart, NA)
-          specificationLimitsControlChart <- if (options[["target"]]) c(specificationLimitsControlChart,
-                                                                        options[["targetValue"]]) else c(specificationLimitsControlChart, NA)
-          specificationLimitsControlChart <- if (options[["upperSpecificationLimit"]]) c(specificationLimitsControlChart,
-                                                                                         options[["upperSpecificationLimitValue"]]) else c(specificationLimitsControlChart, NA)
-        } else {
-          specificationLimitsControlChart <- NA
-        }
-        ruleList1 <- .getRuleListIndividualCharts(options, type = "I")
-        ruleList2 <- .getRuleListIndividualCharts(options, type = "MR")
-        individualChart <- .controlChart(dataset = dataset[columnsToPass], plotType = "I",
-                                         nSigmasControlLimits = options[["controlLimitsNumberOfSigmas"]], stages = stages,
-                                         xAxisLabels = seq_along(unlist(dataset[measurements])),
-                                         specificationLimits = specificationLimitsControlChart, ruleList = ruleList1)
-        mrChart <- .controlChart(dataset = dataset[columnsToPass], plotType = "MR",
-                                 nSigmasControlLimits = options[["controlLimitsNumberOfSigmas"]], stages = stages,
-                                 xAxisLabels = seq_along(unlist(dataset[measurements])), movingRangeLength = options[["xmrChartMovingRangeLength"]], ruleList = ruleList2)
-        jaspResults[["xmr"]][["plot"]]$plotObject <- jaspGraphs::ggMatrixPlot(plotList = list(mrChart$plotObject, individualChart$plotObject),
-                              layout = matrix(2:1, 2), removeXYlabels= "x",
-                              shareX = TRUE, shareY = FALSE)
-        if (!identical(plotNotes, ""))
-          jaspResults[["xmr"]][["plotNote"]] <- createJaspHtml(paste0("<i>Note.</i> ", plotNotes))
+        jaspResults[["xmr"]][["plot"]]$info <- gettext("Charts the individual measurement and the moving range (mR) of consecutive measurements over time. Moving range length sets the number of measurements per moving range (2 by default); the limits of both charts use the standard deviation estimated from these moving ranges. Display specification limits adds the specification limits to the individuals chart.")
+        xmrCharts <- .qcCapabilityXmrCharts(options, dataset, measurements, stages)
+        individualChart <- xmrCharts[["individualChart"]]
+        mrChart <- xmrCharts[["mrChart"]]
+        .qcCapabilityControlChartPlot(jaspResults[["xmr"]], upperChart = individualChart, lowerChart = mrChart, plotNotes = plotNotes)
         jaspResults[["xmr"]][["tableIndividual"]] <- individualChart$table
         jaspResults[["xmr"]][["tableMR"]] <- mrChart$table
       }
@@ -418,6 +395,129 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     # Perform capability analysis
     .qcCapabilityAnalysis(options, dataset, ready, jaspResults, measurements, stages)
   }
+}
+
+# The individuals and moving range chart of the X-mR control chart, used by the control chart output and the report
+.qcCapabilityXmrCharts <- function(options, dataset, measurements, stages) {
+  columnsToPass <- c(measurements, stages)
+  columnsToPass <- columnsToPass[columnsToPass != ""]
+  if (options[["xmrChartSpecificationLimits"]]) {
+    specificationLimitsControlChart <- c(if (options[["lowerSpecificationLimit"]]) options[["lowerSpecificationLimitValue"]] else NA,
+                                         if (options[["target"]]) options[["targetValue"]] else NA,
+                                         if (options[["upperSpecificationLimit"]]) options[["upperSpecificationLimitValue"]] else NA)
+  } else {
+    specificationLimitsControlChart <- NA
+  }
+  ruleList1 <- .getRuleListIndividualCharts(options, type = "I")
+  ruleList2 <- .getRuleListIndividualCharts(options, type = "MR")
+  # the axis labels are chart positions, the same numbers as in the test results tables
+  individualChart <- .qcCapabilityControlChart(dataset = dataset[columnsToPass], plotType = "I",
+                                               nSigmasControlLimits = options[["controlLimitsNumberOfSigmas"]], stages = stages,
+                                               xAxisLabels = seq_along(unlist(dataset[measurements])), labelsInDataOrder = FALSE,
+                                               specificationLimits = specificationLimitsControlChart,
+                                               movingRangeLength = options[["xmrChartMovingRangeLength"]], ruleList = ruleList1)
+  mrChart <- .qcCapabilityControlChart(dataset = dataset[columnsToPass], plotType = "MR",
+                                       nSigmasControlLimits = options[["controlLimitsNumberOfSigmas"]], stages = stages,
+                                       xAxisLabels = seq_along(unlist(dataset[measurements])), labelsInDataOrder = FALSE,
+                                       movingRangeLength = options[["xmrChartMovingRangeLength"]], ruleList = ruleList2)
+  return(list(individualChart = individualChart, mrChart = mrChart))
+}
+
+# Keep a missing moving range local to its chart. On a report, the chart becomes an error panel; elsewhere,
+# .qcCapabilityControlChartPlot() leaves it out and notes the error.
+.qcCapabilityControlChart <- function(plotType, ...) {
+  tryCatch(.controlChart(plotType = plotType, ...), qcDataError = function(error) {
+    # only the moving range based charts can fail this way
+    chartTitle <- switch(plotType, "I" = gettext("Individual value"), "MR" = , "MMR" = gettext("Moving range"), "")
+    list(plotObject = .qcReportErrorPanel(chartTitle, conditionMessage(error)), table = NULL,
+         chartTitle = chartTitle, errorMessage = conditionMessage(error))
+  })
+}
+
+# Messages for stages whose non-normal distribution cannot be fitted, or NULL if all stages can be fitted
+.qcNonNormalFitError <- function(options, dataset, measurements, stages) {
+  if (identical(stages, "")) {
+    dataset[["stage"]] <- 1
+    stages <- "stage"
+  }
+  fixArg <- .buildFixArg(options[["nonNormalDistribution"]], options)
+  messages <- character()
+  for (i in seq_len(.qcNumberOfStages(dataset[[stages]]))) {
+    stageData <- as.vector(na.omit(unlist(dataset[.qcStageRows(dataset[[stages]], i), measurements])))
+    fit <- try(.distributionParameters(data = stageData, distribution = options[["nonNormalDistribution"]], fix.arg = fixArg),
+               silent = TRUE)
+    if (jaspBase::isTryError(fit)) {
+      message <- conditionMessage(attr(fit, "condition"))
+      if (.qcNumberOfStages(dataset[[stages]]) > 1)
+        message <- gettextf("Stage %1$s: %2$s", .qcStageValue(dataset[[stages]], i), message)
+      messages <- c(messages, message)
+    }
+  }
+  if (length(messages)) return(paste(messages, collapse = " "))
+  return(NULL)
+}
+
+# Upper and lower chart of the control chart plot (outside the report). A failed chart is left out and its error is
+# noted below the plot; if both failed, the plot shows the error.
+.qcCapabilityControlChartPlot <- function(container, upperChart, lowerChart, plotNotes) {
+  charts <- list(upperChart, lowerChart)
+  failed <- vapply(charts, function(chart) !is.null(chart[["errorMessage"]]), logical(1))
+  notes  <- if (identical(plotNotes, "")) character(0) else sub("<br>$", "", plotNotes)
+  notes  <- c(notes, .controlChartEmptyStagesNote(unique(unlist(lapply(charts, function(chart) chart[["controlChartData"]][["emptyStages"]])))))
+
+  if (all(failed)) {
+    container[["plot"]]$setError(paste(unique(vapply(charts, `[[`, character(1), "errorMessage")), collapse = " "))
+  } else if (any(failed)) {
+    container[["plot"]]$plotObject <- charts[[which(!failed)]][["plotObject"]]
+    failedChart <- charts[[which(failed)]]
+    notes <- c(notes, gettextf("%1$s chart not shown. %2$s", failedChart[["chartTitle"]], failedChart[["errorMessage"]]))
+  } else {
+    container[["plot"]]$plotObject <- jaspGraphs::ggMatrixPlot(plotList = list(lowerChart$plotObject, upperChart$plotObject),
+                                                               layout = matrix(2:1, 2), removeXYlabels = "x",
+                                                               shareX = TRUE, shareY = FALSE)
+  }
+
+  if (length(notes) > 0)
+    container[["plotNote"]] <- createJaspHtml(paste0("<i>Note.</i> ", paste(notes, collapse = "<br>")))
+}
+
+# Capability tables already represent an unavailable within SD as missing. Keep the
+# overall estimates available; the process summary explains the missing within SD.
+.qcCapabilityMovingRangeSd <- function(dataset, k) {
+  tryCatch(.movingRangeSigma(dataset, k)[["sigma"]], qcDataError = function(error) NA_real_)
+}
+
+# Degrees of freedom of the within-subgroup std. dev. for the Cp and Cpk confidence intervals, by estimation method.
+# Subgroups with fewer than 2 observations do not contribute.
+#   pooled:       sum(n_i - 1)
+#   R-bar:        0.9 * sum(n_i - 1)        (= 0.9 * m * (nBar - 1) with m subgroups of mean size nBar)
+#   S-bar:        f(nBar) * sum(n_i - 1)
+#   moving range: number of complete moving ranges (= N - w + 1 without missing values)
+# Returns NA if there are no degrees of freedom.
+.qcCapabilityWithinSdDf <- function(dataset, sdType = c("pooled", "r", "s", "movingRange"), movingRangeLength = 2) {
+  sdType <- match.arg(sdType)
+  if (sdType == "movingRange") {
+    x          <- unlist(dataset, use.names = FALSE)
+    windowEnds <- if (length(x) >= movingRangeLength) seq.int(movingRangeLength, length(x)) else integer(0)
+    df         <- sum(vapply(windowEnds, function(end) !anyNA(x[(end - movingRangeLength + 1):end]), logical(1)))
+  } else {
+    subgroupSizes <- rowSums(!is.na(as.matrix(dataset)))
+    subgroupSizes <- subgroupSizes[subgroupSizes >= 2]
+    df <- sum(subgroupSizes - 1)
+    if (sdType == "r")
+      df <- 0.9 * df
+    else if (sdType == "s" && df > 0)
+      df <- .qcSBarDfFactor(mean(subgroupSizes)) * df
+  }
+  if (df > 0) df else NA_real_
+}
+
+# Factor f(n) for the degrees of freedom of the S-bar estimate; a non-integer mean subgroup size uses the factor of the
+# next smaller integer size (the smaller, more conservative factor).
+.qcSBarDfFactor <- function(subgroupSize) {
+  sizes   <- c(2,    3,    4,    5,    6,    8,    10,   18,   65)
+  factors <- c(0.88, 0.92, 0.94, 0.95, 0.96, 0.97, 0.98, 0.99, 1)
+  factors[findInterval(floor(subgroupSize), sizes)]
 }
 
 # Functions for capability analysis section ####
@@ -465,7 +565,9 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
 
   ready <- (length(measurements) > 0)
 
-  if (options[["capabilityStudyType"]] == "nonNormalCapabilityAnalysis" && ready && (any(na.omit(unlist(dataset[measurements])) < 0))) {
+  # the logistic distribution is defined for negative values
+  if (options[["capabilityStudyType"]] == "nonNormalCapabilityAnalysis" && ready &&
+      options[["nonNormalDistribution"]] != "logistic" && any(na.omit(unlist(dataset[measurements])) < 0)) {
     p <- createJaspPlot(title = gettext("Process capability study"), width = 400, height = 400)
     p$setError(gettext("Dataset contains negative numbers. Not compatible with the selected distribution."))
     container[["p"]] <- p
@@ -519,6 +621,17 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   # return state if available
   if (!is.null(jaspResults[["dataTransformationState"]])) return(jaspResults[["dataTransformationState"]]$object)
 
+  # Box-Cox is only defined for x + shift > 0; stop instead of silently dropping the other values
+  if (options[["dataTransformation"]] %in% c("boxCox", "boxCoxAuto")) {
+    shift <- options[["dataTransformationShift"]]
+    nOutside <- sum(unlist(dataset[measurements]) + shift <= 0, na.rm = TRUE)
+    if (nOutside > 0)
+      .quitAnalysis(sprintf(ngettext(nOutside,
+        "The Box-Cox transformation requires measurement + shift > 0, but %1$i measurement is smaller than or equal to -shift (%2$s). Increase the shift or use the Yeo-Johnson or Johnson transformation.",
+        "The Box-Cox transformation requires measurement + shift > 0, but %1$i measurements are smaller than or equal to -shift (%2$s). Increase the shift or use the Yeo-Johnson or Johnson transformation."),
+        nOutside, format(-shift)))
+  }
+
   # transform data and return parameters of the transform
   result <- try(.qcTransformData(dataset = dataset, measurements = measurements, options = options))
 
@@ -552,7 +665,8 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
 
   output <- list(dataset=dataset, transformedSpecs=transformedSpecs)
 
-  jaspResults[["dataTransformationState"]] <- createJaspState(object = output, dependencies = .qcDataOptionNames())
+  # the axis labels decide which trailing rows without measurements are kept (.qcRemoveTrailingEmptyRows)
+  jaspResults[["dataTransformationState"]] <- createJaspState(object = output, dependencies = c(.qcDataOptionNames(), "axisLabels"))
 
   return(output)
 }
@@ -563,9 +677,10 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     dataset[["stage"]] <- 1
     stages <- "stage"
   } else if (!identical(stages, "")) {
-    nStages <- length(unique(dataset[[stages]]))
+    nStages <- .qcNumberOfStages(dataset[[stages]])
   }
   table <- createJaspTable(title = gettext("Process summary"))
+  table$info <- .infoProcessSummary()
   footnotes <- c()
   table$position <- 1
   if (nStages > 1) {
@@ -574,13 +689,13 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   }
   if (options[["lowerSpecificationLimit"]]) {
     lslTitle <- if (options[["lowerSpecificationLimitBoundary"]]) gettext("LB") else gettext("LSL")
-    table$addColumnInfo(name = "lsl", type = "integer", title = lslTitle)
+    table$addColumnInfo(name = "lsl", type = "number", title = lslTitle)
   }
   if (options[["target"]])
-    table$addColumnInfo(name = "target", type = "integer", title = gettext("Target"))
+    table$addColumnInfo(name = "target", type = "number", title = gettext("Target"))
   if (options[["upperSpecificationLimit"]]) {
     uslTitle <- if (options[["upperSpecificationLimitBoundary"]]) gettext("UB") else gettext("USL")
-    table$addColumnInfo(name = "usl", type = "integer", title = uslTitle)
+    table$addColumnInfo(name = "usl", type = "number", title = uslTitle)
   }
   table$addColumnInfo(name = "n", type = "integer", title = gettext("Sample size"))
   table$addColumnInfo(name = "mean", type = "number", title = gettext("Mean"))
@@ -600,8 +715,8 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   tableDf <- data.frame(matrix(ncol = length(tableColNames), nrow = 0))
   colnames(tableDf) <- tableColNames
   for (i in seq_len(nStages)) {
-    stage <- unique(dataset[[stages]])[i]
-    dataCurrentStage <- dataset[which(dataset[[stages]] == stage), ][!names(dataset) %in% stages]
+    stage <- .qcStageValue(dataset[[stages]], i)
+    dataCurrentStage <- dataset[.qcStageRows(dataset[[stages]], i), ][!names(dataset) %in% stages]
 
     ## ----- Std. dev. calculation ----------
     if (options[["historicalStdDev"]]) {
@@ -609,7 +724,7 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     } else {
       if (length(measurements) < 2) {
         k <- options[["controlChartSdEstimationMethodMeanMovingRangeLength"]]
-        sdw <- if (options[["historicalStdDev"]]) options[["historicalStdDevValue"]] else .controlChart_calculations(dataCurrentStage[measurements], plotType = "MR", movingRangeLength = k)$sd
+        sdw <- if (options[["historicalStdDev"]]) options[["historicalStdDevValue"]] else .qcCapabilityMovingRangeSd(dataCurrentStage[measurements], k)
       } else {
         sdType <- switch(options[["controlChartSdEstimationMethodGroupSizeLargerThanOne"]], rBar = "r", sBar = "s", pooled = "pooled")
         unbiasingConstantUsed <- options[["controlChartSdUnbiasingConstant"]]
@@ -625,9 +740,10 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
 
     processMean <- if (options[["historicalMean"]]) options[["historicalMeanValue"]] else mean(allData, na.rm = TRUE)
 
-    tableDfCurrentStage <- data.frame(lsl = round(options[["lowerSpecificationLimitValue"]], .numDecimals),
-                                      target = round(options[["targetValue"]], .numDecimals),
-                                      usl    = round(options[["upperSpecificationLimitValue"]], .numDecimals),
+    # the limits as entered: the table format shows them, also small ones (rounding here gave 0 for e.g. 0.0001)
+    tableDfCurrentStage <- data.frame(lsl    = options[["lowerSpecificationLimitValue"]],
+                                      target = options[["targetValue"]],
+                                      usl    = options[["upperSpecificationLimitValue"]],
                                       mean   = processMean,
                                       n      = length(allData),
                                       sd     = sd(allData, na.rm = TRUE),
@@ -679,18 +795,9 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       formattedStages[grep("Change", formattedStages)] <- formattedChangeNames
       formattedTableDf[["stage"]] <- formattedStages
     }
-    lsl <- options[["lowerSpecificationLimitValue"]]
-    target <- options[["targetValue"]]
-    usl <- options[["upperSpecificationLimitValue"]]
-    if (!options[["lowerSpecificationLimit"]])
-      lsl <- '*'
-    if (!options[["target"]])
-      target <- '*'
-    if (!options[["upperSpecificationLimit"]])
-      usl <- '*'
-    formattedTableDf[["lsl"]] <- tableList[["lsl"]]
-    formattedTableDf[["target"]] <- tableList[["target"]]
-    formattedTableDf[["usl"]] <- tableList[["usl"]]
+    formattedTableDf[["lsl"]] <- if (options[["lowerSpecificationLimit"]]) tableList[["lsl"]] else rep("*", tableNRows)
+    formattedTableDf[["target"]] <- if (options[["target"]]) tableList[["target"]] else rep("*", tableNRows)
+    formattedTableDf[["usl"]] <- if (options[["upperSpecificationLimit"]]) tableList[["usl"]] else rep("*", tableNRows)
     formattedTableDf[["n"]] <- tableList[["n"]]
     formattedTableDf[["mean"]] <- round(tableList[["mean"]], nDecimals)
     formattedTableDf[["sd"]] <- round(tableList[["sd"]], nDecimals)
@@ -707,7 +814,7 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   if (identical(stages, "")) {
     nStages <- 1
   } else if (!identical(stages, "")) {
-    nStages <- length(unique(dataset[[stages]]))
+    nStages <- .qcNumberOfStages(dataset[[stages]])
   }
   # making this explicit in case we want to change it at some point
   nCol <- 1
@@ -715,6 +822,7 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   plotWidth <- nCol * 800
   plotHeight <- nRow * 500
   plot <- createJaspPlot(title = gettext("Capability of the process"), width = plotWidth, height = plotHeight)
+  plot$info <- gettext("Plots the frequency distribution with the fitted distribution based on the overall (total) process variation and the inherent (within) process variation. It compares the process spread to the customer requirements (the upper and lower specification limits displayed as red vertical lines). The two curved lines indicate how well the selected distribution fits the data. The two distributions are based on the within (red curve) and overall (blue curve) process variation. With the Yeo-Johnson (auto) or Johnson transformation only the overall (blue) curve is shown.")
   plot$dependOn(c("processCapabilityPlotBinNumber", "histogramBinBoundaryDirection", "processCapabilityPlotXAxisModification"))
   plot$position <- 2
   container[["capabilityPlot"]] <- plot
@@ -733,17 +841,35 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
                            sum(!is.na(dataset[measurements]))))
     return()
   }
-  if (nStages > 1 && (length(unique(na.omit(dataset)[[stages]])) < nStages)) {
+  if (nStages > 1 && .qcAnyStageWithoutMeasurements(dataset, stages, measurements)) {
     plot$setError(gettext("At least one of the stages contains no valid measurements."))
     return()
   }
-  plotList <- try(.qcProcessCapabilityPlotObject(options, dataset, measurements, stages, distribution))
+  plotList <- try(.qcProcessCapabilityPlots(options, dataset, measurements, stages, distribution))
   if (jaspBase::isTryError(plotList)) {
     plot$setError(plotList[1])
     return()
   }
   plotMat <- matrix(plotList, ncol = nCol, nrow = nRow, byrow = TRUE)
   plot$plotObject <- jaspGraphs::ggMatrixPlot(plotMat)
+}
+
+.qcProcessCapabilityPlots <- function(options, dataset, measurements, stages, distribution) {
+  plots <- try(.qcProcessCapabilityPlotObject(options, dataset, measurements, stages, distribution), silent = TRUE)
+  if (!jaspBase::isTryError(plots))
+    return(plots)
+  if (identical(stages, "") || .qcNumberOfStages(dataset[[stages]]) <= 1)
+    stop(conditionMessage(attr(plots, "condition")), call. = FALSE)
+
+  lapply(seq_len(.qcNumberOfStages(dataset[[stages]])), function(i) {
+    stage <- .qcStageValue(dataset[[stages]], i)
+    stageData <- dataset[.qcStageRows(dataset[[stages]], i), , drop = FALSE]
+    stagePlot <- try(.qcProcessCapabilityPlotObject(options, stageData, measurements, stages, distribution), silent = TRUE)
+    if (jaspBase::isTryError(stagePlot))
+      .qcReportErrorPanel(as.character(stage), conditionMessage(attr(stagePlot, "condition")))
+    else
+      stagePlot[[1]] + ggplot2::ggtitle(as.character(stage))
+  })
 }
 
 
@@ -826,18 +952,21 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
 #
 # .qcFormatCapabilityAxisLabels (below): strips trailing zeros (e.g. 1.50 -> 1.5). Used
 #   on the plain uncompressed axis where every break gets a label -- trailing zeros add
-#   visual clutter without aiding readability.
+#   visual clutter without aiding readability. It shows at least the set decimals, more when
+#   the step between the breaks needs them (small units: 0.0001 used to read 0).
 #
 # .qcCapabilityAxisLabelDecimals: computes the minimum decimal places needed so that
-#   adjacent tick values remain distinguishable given their step size.
+#   adjacent tick values remain distinguishable given their step size. The cap (against tiny
+#   gaps between a limit and a break) is relative to the size of the values, so that the
+#   labels of small values keep 3 significant digits.
 #
 # .qcFormatCapabilityAxisLabelsFixed: always shows exactly `decimals` places, no stripping.
 #   Used in thin/compressed mode where only a sparse subset of breaks gets labels. Consistent
 #   precision is required so that e.g. 1.500 and 1.505 don't both render as "1.5", and so
 #   all visible labels share the same visual weight.
 .qcFormatCapabilityAxisLabels <- function(x) {
-  formatted <- formatC(round(x, .numDecimals), format = "f", digits = .numDecimals)
-  sub("([.]?0+)$", "", formatted)
+  decimals <- max(.numDecimals, .qcCapabilityAxisLabelDecimals(x))
+  formatC(round(x, decimals) + 0, format = "f", digits = decimals, drop0trailing = TRUE)
 }
 
 .qcCapabilityAxisLabelDecimals <- function(breaks) {
@@ -849,7 +978,9 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     return(.numDecimals)
 
   decimals <- ceiling(pmax(0, -log10(step) - 1e-8))
-  min(decimals, .numDecimals + 2)
+  largest <- max(abs(breaks))
+  significantDecimals <- if (largest > 0) 2 - floor(log10(largest)) else 0 # 3 significant digits of the largest value
+  min(decimals, max(.numDecimals, significantDecimals) + 2)
 }
 
 .qcFormatCapabilityAxisLabelsFixed <- function(x, decimals) {
@@ -1111,15 +1242,15 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     dataset[["stage"]] <- 1
     stages <- "stage"
   } else if (!identical(stages, "")) {
-    nStages <- length(unique(dataset[[stages]]))
+    nStages <- .qcNumberOfStages(dataset[[stages]])
   }
   plotList <- list()
   for (i in seq_len(nStages)) {
-    stage <- unique(dataset[[stages]])[i]
-    dataCurrentStage <- dataset[which(dataset[[stages]] == stage), ][!names(dataset) %in% stages]
+    stage <- .qcStageValue(dataset[[stages]], i)
+    dataCurrentStage <- dataset[.qcStageRows(dataset[[stages]], i), ][!names(dataset) %in% stages]
     if (length(measurements) < 2) {
       k <- options[["controlChartSdEstimationMethodMeanMovingRangeLength"]]
-      sdw <- if (options[["historicalStdDev"]]) options[["historicalStdDevValue"]] else .controlChart_calculations(dataCurrentStage[measurements], plotType = "MR", movingRangeLength = k)$sd
+      sdw <- if (options[["historicalStdDev"]]) options[["historicalStdDevValue"]] else .qcCapabilityMovingRangeSd(dataCurrentStage[measurements], k)
     } else {
       sdType <- switch(options[["controlChartSdEstimationMethodGroupSizeLargerThanOne"]], rBar = "r", sBar = "s", pooled = "pooled")
       unbiasingConstantUsed <- options[["controlChartSdUnbiasingConstant"]]
@@ -1143,9 +1274,9 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       # Addition to consider that if distributions are set historically, they may fall outside the usual limits
       if (distribution == "normal" && options[["historicalMean"]])
         xLimits <- range(xLimits, options[["historicalMeanValue"]] - 1.5 * sdo, options[["historicalMeanValue"]] + 1.5 * sdo)
-      if (distribution == "weibull" || distribution == "3ParameterWeibull" && options[["historicalScale"]])
+      if ((distribution == "weibull" || distribution == "3ParameterWeibull") && options[["historicalScale"]])
         xLimits <- range(xLimits, options[["historicalScaleValue"]] - 1.5 * sdo, options[["historicalScaleValue"]] + 1.5 * sdo)
-      if (distribution == "lognormal" || distribution == "3ParameterLognormal" && options[["historicalLogMean"]])
+      if ((distribution == "lognormal" || distribution == "3ParameterLognormal") && options[["historicalLogMean"]])
         xLimits <- range(xLimits, exp(options[["historicalLogMeanValue"]]) - 1.5 * sdo,
                          exp(options[["historicalLogMeanValue"]]) + 1.5 * sdo)
       if (distribution == "exponential")
@@ -1189,13 +1320,16 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
         densDf <- NULL
         if (distribution == "normal") {
           processMean <- if (options[["historicalMean"]]) options[["historicalMeanValue"]] else mean(allData, na.rm = TRUE)
+          # the total curve is valid for every transformation, the within curve only if .qcWithinProcessValid()
+          densDf <- .qcDensityCurveData(dnorm, list(mean = processMean, sd = sd(allData)), xGrid, "sdoDist")
+          legendColors <- c(legendColors, "dodgerblue")
+          legendLty <- c(legendLty, "solid")
+          legendLabels <- c(legendLabels, gettext("Normal dist.\n(std. dev. total)"))
           if (.qcWithinProcessValid(options)) {
-            densDf <- rbind(.qcDensityCurveData(dnorm, list(mean = processMean, sd = sd(allData)), xGrid, "sdoDist"),
-                            .qcDensityCurveData(dnorm, list(mean = processMean, sd = sdw), xGrid, "sdwDist"))
-            legendColors <- c(legendColors, "dodgerblue", "red")
-            legendLty <- c(legendLty, "solid", "solid")
-            legendLabels <- c(legendLabels, gettext("Normal dist.\n(std. dev. total)"),
-                              gettext("Normal dist.\n(std. dev. within)"))
+            densDf <- rbind(densDf, .qcDensityCurveData(dnorm, list(mean = processMean, sd = sdw), xGrid, "sdwDist"))
+            legendColors <- c(legendColors, "red")
+            legendLty <- c(legendLty, "solid")
+            legendLabels <- c(legendLabels, gettext("Normal dist.\n(std. dev. within)"))
           }
         } else if (distribution == "weibull") {
           distParameters <- .distributionParameters(data = allData, distribution = distribution, fix.arg = fix.arg)
@@ -1294,19 +1428,19 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
         colnames(specLimitsDf) <- c("label", "xIntercept", "lty", "yPosLabel", "color")
         yPosLabel <- max(ggplot2::layer_scales(p)$y$range$range)
         if (options[["target"]]) {
-          specLimitsDf <- rbind(specLimitsDf, data.frame(label = gettextf("Target = %g", round(options[["targetValue"]], .numDecimals)),
+          specLimitsDf <- rbind(specLimitsDf, data.frame(label = gettextf("Target = %s", .controlChartLabelValue(options[["targetValue"]])),
                                                          xIntercept = options[["targetValue"]], lty = "solid", yPosLabel = yPosLabel,
                                                          color = "darkgreen"))
         }
         if (options[["lowerSpecificationLimit"]]) {
           lslLty <- if (options[["lowerSpecificationLimitBoundary"]]) "solid" else "dotted"
-          lslLabel <- if (options[["lowerSpecificationLimitBoundary"]]) gettextf("LB = %g", round(options[["lowerSpecificationLimitValue"]], .numDecimals)) else gettextf("LSL = %g", round(options[["lowerSpecificationLimitValue"]], .numDecimals))
+          lslLabel <- if (options[["lowerSpecificationLimitBoundary"]]) gettextf("LB = %s", .controlChartLabelValue(options[["lowerSpecificationLimitValue"]])) else gettextf("LSL = %s", .controlChartLabelValue(options[["lowerSpecificationLimitValue"]]))
           specLimitsDf <- rbind(specLimitsDf, data.frame(label = lslLabel, xIntercept = options[["lowerSpecificationLimitValue"]],
                                                          lty = lslLty, yPosLabel = yPosLabel, color = "darkred"))
         }
         if (options[["upperSpecificationLimit"]]) {
           uslLty <- if (options[["upperSpecificationLimitBoundary"]]) "solid" else "dotted"
-          uslLabel <- if (options[["upperSpecificationLimitBoundary"]]) gettextf("UB = %g", round(options[["upperSpecificationLimitValue"]], .numDecimals)) else gettextf("USL = %g", round(options[["upperSpecificationLimitValue"]], .numDecimals))
+          uslLabel <- if (options[["upperSpecificationLimitBoundary"]]) gettextf("UB = %s", .controlChartLabelValue(options[["upperSpecificationLimitValue"]])) else gettextf("USL = %s", .controlChartLabelValue(options[["upperSpecificationLimitValue"]]))
           specLimitsDf <- rbind(specLimitsDf, data.frame(label = uslLabel, xIntercept = options[["upperSpecificationLimitValue"]],
                                                          lty = uslLty, yPosLabel = yPosLabel, color = "darkred"))
         }
@@ -1340,9 +1474,9 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       # Addition to consider that if distributions are set historically, they may fall outside the usual limits
       if (distribution == "normal" && options[["historicalMean"]])
         xLimits <- range(xLimits, options[["historicalMeanValue"]] - 1.5 * sdo, options[["historicalMeanValue"]] + 1.5 * sdo)
-      if (distribution == "weibull" || distribution == "3ParameterWeibull" && options[["historicalScale"]])
+      if ((distribution == "weibull" || distribution == "3ParameterWeibull") && options[["historicalScale"]])
         xLimits <- range(xLimits, options[["historicalScaleValue"]] - 1.5 * sdo, options[["historicalScaleValue"]] + 1.5 * sdo)
-      if (distribution == "lognormal" || distribution == "3ParameterLognormal" && options[["historicalLogMean"]])
+      if ((distribution == "lognormal" || distribution == "3ParameterLognormal") && options[["historicalLogMean"]])
         xLimits <- range(xLimits, exp(options[["historicalLogMeanValue"]]) - 1.5 * sdo,
                          exp(options[["historicalLogMeanValue"]]) + 1.5 * sdo)
       if (distribution == "exponential")
@@ -1388,16 +1522,22 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       if (options[["processCapabilityPlotDistributions"]]) {
         if (distribution == "normal") {
           processMean <- if (options[["historicalMean"]]) options[["historicalMeanValue"]] else mean(allData, na.rm = TRUE)
+          # the total curve is valid for every transformation, the within curve only if .qcWithinProcessValid()
+          curveDf <- rbind(
+            curveDf,
+            .qcCapabilityCurveData(densityX, dnorm(densityX, mean = processMean, sd = sd(allData)), axisConfig, "sdoDist")
+          )
+          legendColors <- c(legendColors, sdoDist = "dodgerblue")
+          legendLty <- c(legendLty, sdoDist = "solid")
+          legendLabels <- c(legendLabels, sdoDist = gettext("Normal dist.\n(std. dev. total)"))
           if (.qcWithinProcessValid(options)) {
             curveDf <- rbind(
               curveDf,
-              .qcCapabilityCurveData(densityX, dnorm(densityX, mean = processMean, sd = sd(allData)), axisConfig, "sdoDist"),
               .qcCapabilityCurveData(densityX, dnorm(densityX, mean = processMean, sd = sdw), axisConfig, "sdwDist")
             )
-            legendColors <- c(legendColors, sdoDist = "dodgerblue", sdwDist = "red")
-            legendLty <- c(legendLty, sdoDist = "solid", sdwDist = "solid")
-            legendLabels <- c(legendLabels, sdoDist = gettext("Normal dist.\n(std. dev. total)"),
-                              sdwDist = gettext("Normal dist.\n(std. dev. within)"))
+            legendColors <- c(legendColors, sdwDist = "red")
+            legendLty <- c(legendLty, sdwDist = "solid")
+            legendLabels <- c(legendLabels, sdwDist = gettext("Normal dist.\n(std. dev. within)"))
           }
         } else if (distribution == "weibull") {
           distParameters <- .distributionParameters(data = allData, distribution = distribution, fix.arg = fix.arg)
@@ -1518,19 +1658,19 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
         colnames(specLimitsDf) <- c("label", "xIntercept", "lty", "yPosLabel", "color", "hjust")
         yPosLabel <- yUpper * 1.03
         if (options[["target"]]) {
-          specLimitsDf <- rbind(specLimitsDf, data.frame(label = gettextf("Target = %g", round(options[["targetValue"]], .numDecimals)),
+          specLimitsDf <- rbind(specLimitsDf, data.frame(label = gettextf("Target = %s", .controlChartLabelValue(options[["targetValue"]])),
                                                          xIntercept = xTransform(options[["targetValue"]]), lty = "solid", yPosLabel = yPosLabel,
                                                          color = "darkgreen", hjust = 0.5))
         }
         if (options[["lowerSpecificationLimit"]]) {
           lslLty <- if (options[["lowerSpecificationLimitBoundary"]]) "solid" else "dotted"
-          lslLabel <- if (options[["lowerSpecificationLimitBoundary"]]) gettextf("LB = %g", round(options[["lowerSpecificationLimitValue"]], .numDecimals)) else gettextf("LSL = %g", round(options[["lowerSpecificationLimitValue"]], .numDecimals))
+          lslLabel <- if (options[["lowerSpecificationLimitBoundary"]]) gettextf("LB = %s", .controlChartLabelValue(options[["lowerSpecificationLimitValue"]])) else gettextf("LSL = %s", .controlChartLabelValue(options[["lowerSpecificationLimitValue"]]))
           specLimitsDf <- rbind(specLimitsDf, data.frame(label = lslLabel, xIntercept = xTransform(options[["lowerSpecificationLimitValue"]]),
                                                          lty = lslLty, yPosLabel = yPosLabel, color = "darkred", hjust = 0))
         }
         if (options[["upperSpecificationLimit"]]) {
           uslLty <- if (options[["upperSpecificationLimitBoundary"]]) "solid" else "dotted"
-          uslLabel <- if (options[["upperSpecificationLimitBoundary"]]) gettextf("UB = %g", round(options[["upperSpecificationLimitValue"]], .numDecimals)) else gettextf("USL = %g", round(options[["upperSpecificationLimitValue"]], .numDecimals))
+          uslLabel <- if (options[["upperSpecificationLimitBoundary"]]) gettextf("UB = %s", .controlChartLabelValue(options[["upperSpecificationLimitValue"]])) else gettextf("USL = %s", .controlChartLabelValue(options[["upperSpecificationLimitValue"]]))
           specLimitsDf <- rbind(specLimitsDf, data.frame(label = uslLabel, xIntercept = xTransform(options[["upperSpecificationLimitValue"]]),
                                                          lty = uslLty, yPosLabel = yPosLabel, color = "darkred", hjust = 1))
         }
@@ -1592,6 +1732,7 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
 .qcProcessCapabilityTableWithin <- function(options, dataset, ready, container, measurements, stages, returnDataframe = FALSE) {
   if (!options[["lowerSpecificationLimit"]] && !options[["upperSpecificationLimit"]]) {
     table <- createJaspTable(title = gettext("Process capability (within)"))
+    table$info <- .infoCapabilityWithin()
     table$addFootnote(gettext("Set at least one specification limit (upper or lower) to start the analysis."))
     container[["capabilityTableWithin"]] <- table
     return()
@@ -1604,9 +1745,10 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     dataset[["stage"]] <- 1
     stages <- "stage"
   } else if (!identical(stages, "")) {
-    nStages <- length(unique(dataset[[stages]]))
+    nStages <- .qcNumberOfStages(dataset[[stages]])
   }
   table <- createJaspTable(title = gettext("Process capability (within)"))
+  table$info <- .infoCapabilityWithin()
   sourceVector <- c()
   if (nStages > 1) {
     table$addColumnInfo(name = "stage",      	title = gettext("Stage"),  		type = "string")
@@ -1666,17 +1808,21 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   if (options[["lowerSpecificationLimitBoundary"]] || options[["upperSpecificationLimitBoundary"]])
     table$addFootnote(gettext("Statistics displayed as * were not calculated because the relevant specification limit is not set or set as boundary."))
 
+  if (options[["processCapabilityTableCi"]] && options[["historicalStdDev"]])
+    table$addFootnote(gettext("Confidence intervals for Cp and Cpk are not computed when a historical standard deviation is used."))
+
   if (nStages > 1)
     tableColNames <- c("stage", tableColNames)
   tableDf <- data.frame(matrix(ncol = length(tableColNames), nrow = 0))
   colnames(tableDf) <- tableColNames
   for (i in seq_len(nStages)) {
-    stage <- unique(dataset[[stages]])[i]
-    dataCurrentStage <- dataset[which(dataset[[stages]] == stage), ][!names(dataset) %in% stages]
+    stage <- .qcStageValue(dataset[[stages]], i)
+    dataCurrentStage <- dataset[.qcStageRows(dataset[[stages]], i), ][!names(dataset) %in% stages]
 
     if (length(measurements) < 2) {
+      sdType <- "movingRange"
       k <- options[["controlChartSdEstimationMethodMeanMovingRangeLength"]]
-      sdw <- if (options[["historicalStdDev"]]) options[["historicalStdDevValue"]] else .controlChart_calculations(dataCurrentStage[measurements], plotType = "MR", movingRangeLength = k)$sd
+      sdw <- if (options[["historicalStdDev"]]) options[["historicalStdDevValue"]] else .qcCapabilityMovingRangeSd(dataCurrentStage[measurements], k)
     } else {
       sdType <- switch(options[["controlChartSdEstimationMethodGroupSizeLargerThanOne"]], rBar = "r", sBar = "s", pooled = "pooled")
       unbiasingConstantUsed <- options[["controlChartSdUnbiasingConstant"]]
@@ -1688,14 +1834,13 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     usl <- options[["upperSpecificationLimitValue"]]
     lsl <- options[["lowerSpecificationLimitValue"]]
     n <- length(allData)
-    k <- length(measurements)
     processMean <- if (options[["historicalMean"]]) options[["historicalMeanValue"]] else mean(allData, na.rm = TRUE)
     tolMultiplier <- 6
     cp <- if (options[["lowerSpecificationLimitBoundary"]] || options[["upperSpecificationLimitBoundary"]]) NA else (usl - lsl) / (tolMultiplier * sdw)
     cpl <-if (options[["lowerSpecificationLimitBoundary"]]) NA else (processMean - lsl) / ((tolMultiplier/2) * sdw)
     cpu <- if (options[["upperSpecificationLimitBoundary"]]) NA else (usl - processMean) / ((tolMultiplier/2) * sdw)
     if (options[["lowerSpecificationLimit"]] && options[["upperSpecificationLimit"]]) {
-      cpk <-if (options[["lowerSpecificationLimitBoundary"]] && options[["upperSpecificationLimitBoundary"]]) NA else min(cpu, cpl, na.rm = TRUE)
+      cpk <-if (is.na(sdw) || (options[["lowerSpecificationLimitBoundary"]] && options[["upperSpecificationLimitBoundary"]])) NA else min(cpu, cpl, na.rm = TRUE)
     } else if (options[["lowerSpecificationLimit"]] && !options[["upperSpecificationLimit"]]) {
       cpk <- cpl
     } else {
@@ -1704,28 +1849,32 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
 
     if (options[["processCapabilityTableCi"]]) {
       ciAlpha <- 1 - ciLevel
+      # a historical std. dev. is not estimated from the data, so it has no degrees of freedom and no interval is computed
+      dfWithin <- if (options[["historicalStdDev"]]) NA_real_ else .qcCapabilityWithinSdDf(dataCurrentStage[measurements], sdType, options[["controlChartSdEstimationMethodMeanMovingRangeLength"]])
       if (!(options[["lowerSpecificationLimitBoundary"]] || options[["upperSpecificationLimitBoundary"]])) {
         #CI for Cp
-        dfCp <- 0.9 * k * ((n/k) - 1)
+        dfCp <- dfWithin
         ciLbCp <- cp * sqrt( qchisq(p = ciAlpha/2, df = dfCp) /dfCp)
         ciUbCp <- cp * sqrt( qchisq(p = 1 - (ciAlpha/2), df = dfCp) /dfCp)
       }
       if (!(options[["lowerSpecificationLimitBoundary"]] && options[["upperSpecificationLimitBoundary"]])) {
         #CI for Cpk
-        dfCpk <- 0.9 * k * ((n/k) - 1)
+        dfCpk <- dfWithin
         normCIrange <- qnorm(1 - (ciAlpha / 2))
         intervalCpk <- sqrt(1 / (((tolMultiplier / 2)^2) * n)  +  ((cpk^2)/ (2 * dfCpk)))
         ciLbCpk <- cpk - (normCIrange * intervalCpk)
         ciUbCpk <- cpk + (normCIrange * intervalCpk)
       }
     }
-    tableDfCurrentStage <- data.frame(cp  = round(cp, .numDecimals),
-                                      cpl = round(cpl, .numDecimals),
-                                      cpu = round(cpu, .numDecimals),
-                                      cpk = round(cpk, .numDecimals))
+    # Kept unrounded until the change vs. baseline is computed, so that change is the rounded difference of the
+    # exact values instead of the difference of rounded values (which can be off in the last decimal)
+    tableDfCurrentStage <- data.frame(cp  = cp,
+                                      cpl = cpl,
+                                      cpu = cpu,
+                                      cpk = cpk)
 
     if (options[["processCapabilityTableZ"]])
-      tableDfCurrentStage[["zSt"]] <- round(3*cpk, .numDecimals)
+      tableDfCurrentStage[["zSt"]] <- 3*cpk
 
     if (options[["processCapabilityTableZBench"]]) {
       # upper-tail forms (lower.tail = FALSE) avoid 1 - pnorm() underflow for highly capable processes,
@@ -1733,17 +1882,17 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       pLowW  <- if (options[["lowerSpecificationLimit"]] && !options[["lowerSpecificationLimitBoundary"]]) pnorm((processMean - lsl)/sdw, lower.tail = FALSE) else NA
       pHighW <- if (options[["upperSpecificationLimit"]] && !options[["upperSpecificationLimitBoundary"]]) pnorm((usl - processMean)/sdw, lower.tail = FALSE) else NA
       pTotW  <- if (all(is.na(c(pLowW, pHighW)))) NA else sum(c(pLowW, pHighW), na.rm = TRUE)
-      tableDfCurrentStage[["zBenchSt"]] <- round(qnorm(pTotW, lower.tail = FALSE), .numDecimals)
+      tableDfCurrentStage[["zBenchSt"]] <- qnorm(pTotW, lower.tail = FALSE)
     }
 
     if (options[["processCapabilityTableCi"]]) {
       if (!(options[["lowerSpecificationLimitBoundary"]] || options[["upperSpecificationLimitBoundary"]])) {
-        tableDfCurrentStage[["cplci"]] <- round(ciLbCp, .numDecimals)
-        tableDfCurrentStage[["cpuci"]] <- round(ciUbCp, .numDecimals)
+        tableDfCurrentStage[["cplci"]] <- ciLbCp
+        tableDfCurrentStage[["cpuci"]] <- ciUbCp
       }
       if (!(options[["lowerSpecificationLimitBoundary"]] && options[["upperSpecificationLimitBoundary"]])) {
-        tableDfCurrentStage[["cpklci"]] <- round(ciLbCpk, .numDecimals)
-        tableDfCurrentStage[["cpkuci"]] <- round(ciUbCpk, .numDecimals)
+        tableDfCurrentStage[["cpklci"]] <- ciLbCpk
+        tableDfCurrentStage[["cpkuci"]] <- ciUbCpk
       }
     }
     if (i == 1 && nStages > 1)
@@ -1763,6 +1912,7 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
         }
       }
     }
+    tableDfCurrentStage <- round(tableDfCurrentStage, .numDecimals)
     if (nStages > 1)
       tableDfCurrentStage$stage <- if (i == 1) gettextf("%s (BL)", stage) else as.character(stage)
     tableDf <- rbind(tableDf, tableDfCurrentStage)
@@ -1775,6 +1925,9 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   nStars <- if (nStages > 1) length(tableList[["stage"]]) else 1
   for (name in tableListAllNANames)
     tableList[[name]] <- rep("*", nStars) # This looks better in the table and makes clearer that there is not an error
+  if (options[["historicalStdDev"]]) # intervals not computed (see footnote), also in the stage rows next to the "Change" rows
+    for (name in intersect(c("cplci", "cpuci", "cpklci", "cpkuci"), names(tableList)))
+      tableList[[name]][is.na(tableList[[name]])] <- "*"
   table$setData(tableList)
 
   if (returnDataframe) {
@@ -1818,8 +1971,10 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
 
   if (!options[["lowerSpecificationLimit"]] && !options[["upperSpecificationLimit"]]) {
     table <- createJaspTable(title = gettext("Process performance (total)"))
+    table$info <- .infoPerformanceTotal()
     table$addFootnote(gettext("Set at least one specification limit (upper or lower) to start the analysis."))
     table2 <- createJaspTable(title = gettext("Non-conformance statistics"))
+    table2$info <- .infoNonConformance()
     table2$addFootnote(gettext("Set at least one specification limit (upper or lower) to start the analysis."))
     container[["capabilityTableOverall"]] <- table
     container[["capabilityTablePerformance"]] <- table2
@@ -1832,9 +1987,10 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     dataset[["stage"]] <- 1
     stages <- "stage"
   } else if (!identical(stages, "")) {
-    nStages <- length(unique(dataset[[stages]]))
+    nStages <- .qcNumberOfStages(dataset[[stages]])
   }
   table <- createJaspTable(title = gettext("Process performance (total)"))
+  table$info <- .infoPerformanceTotal()
   sourceVector1 <- c()
   if (nStages > 1) {
     table$addColumnInfo(name = "stage",      	title = gettext("Stage"),  		type = "string")
@@ -1910,12 +2066,12 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   tableDf <- data.frame(matrix(ncol = length(tableColNames), nrow = 0))
   colnames(tableDf) <- tableColNames
   for (i in seq_len(nStages)) {
-    stage <- unique(dataset[[stages]])[i]
-    dataCurrentStage <- dataset[which(dataset[[stages]] == stage), ][!names(dataset) %in% stages]
+    stage <- .qcStageValue(dataset[[stages]], i)
+    dataCurrentStage <- dataset[.qcStageRows(dataset[[stages]], i), ][!names(dataset) %in% stages]
 
     if (length(measurements) < 2) {
       k <- options[["controlChartSdEstimationMethodMeanMovingRangeLength"]]
-      sdw <- if (options[["historicalStdDev"]]) options[["historicalStdDevValue"]] else .controlChart_calculations(dataCurrentStage[measurements], plotType = "MR", movingRangeLength = k)$sd
+      sdw <- if (options[["historicalStdDev"]]) options[["historicalStdDevValue"]] else .qcCapabilityMovingRangeSd(dataCurrentStage[measurements], k)
     } else {
       sdType <- switch(options[["controlChartSdEstimationMethodGroupSizeLargerThanOne"]], rBar = "r", sBar = "s", pooled = "pooled")
       unbiasingConstantUsed <- options[["controlChartSdUnbiasingConstant"]]
@@ -1982,33 +2138,35 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       }
     }
 
-    tableDfCurrentStage <- data.frame(pp  = round(pp, .numDecimals),
-                                      ppl = round(ppl, .numDecimals),
-                                      ppu = round(ppu, .numDecimals),
-                                      ppk = round(ppk, .numDecimals))
+    # Kept unrounded until the change vs. baseline is computed, so that change is the rounded difference of the
+    # exact values instead of the difference of rounded values (which can be off in the last decimal)
+    tableDfCurrentStage <- data.frame(pp  = pp,
+                                      ppl = ppl,
+                                      ppu = ppu,
+                                      ppk = ppk)
     if (options[["processCapabilityTableZ"]])
-      tableDfCurrentStage[["zLt"]] <- round(3*ppk, .numDecimals)
+      tableDfCurrentStage[["zLt"]] <- 3*ppk
     if (options[["processCapabilityTableZBench"]]) {
       # upper-tail forms (lower.tail = FALSE) avoid 1 - pnorm() underflow for highly capable processes,
       # so Z.bench stays finite (qnorm(1 - p) == qnorm(p, lower.tail = FALSE))
       pLowO  <- if (options[["lowerSpecificationLimit"]] && !options[["lowerSpecificationLimitBoundary"]]) pnorm((processMean - lsl)/sdo, lower.tail = FALSE) else NA
       pHighO <- if (options[["upperSpecificationLimit"]] && !options[["upperSpecificationLimitBoundary"]]) pnorm((usl - processMean)/sdo, lower.tail = FALSE) else NA
       pTotO  <- if (all(is.na(c(pLowO, pHighO)))) NA else sum(c(pLowO, pHighO), na.rm = TRUE)
-      tableDfCurrentStage[["zBenchLt"]] <- round(qnorm(pTotO, lower.tail = FALSE), .numDecimals)
+      tableDfCurrentStage[["zBenchLt"]] <- qnorm(pTotO, lower.tail = FALSE)
     }
     if (options[["target"]])
-      tableDfCurrentStage[["cpm"]] <- round(cpm, .numDecimals)
+      tableDfCurrentStage[["cpm"]] <- cpm
     if (options[["processCapabilityTableCi"]]) {
       if (!(options[["lowerSpecificationLimitBoundary"]] || options[["upperSpecificationLimitBoundary"]])) {
-        tableDfCurrentStage[["pplci"]] <- round(ciLbPp, .numDecimals)
-        tableDfCurrentStage[["ppuci"]] <- round(ciUbPp, .numDecimals)
+        tableDfCurrentStage[["pplci"]] <- ciLbPp
+        tableDfCurrentStage[["ppuci"]] <- ciUbPp
       }
       if (!(options[["lowerSpecificationLimitBoundary"]] && options[["upperSpecificationLimitBoundary"]])) {
-        tableDfCurrentStage[["ppklci"]] <- round(ciLbPpk, .numDecimals)
-        tableDfCurrentStage[["ppkuci"]] <- round(ciUbPpk, .numDecimals)
+        tableDfCurrentStage[["ppklci"]] <- ciLbPpk
+        tableDfCurrentStage[["ppkuci"]] <- ciUbPpk
         if (options[["target"]]) {
-          tableDfCurrentStage[["cpmlci"]] <- round(ciLbCpm, .numDecimals)
-          tableDfCurrentStage[["cpmuci"]] <- round(ciUbCpm, .numDecimals)
+          tableDfCurrentStage[["cpmlci"]] <- ciLbCpm
+          tableDfCurrentStage[["cpmuci"]] <- ciUbCpm
         }
       }
     }
@@ -2028,12 +2186,13 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
           changeDf[["ppklci"]] <- "-"
           changeDf[["ppkuci"]] <- "-"
           if (options[["target"]]) {
-            tableDfCurrentStage[["cpmlci"]] <- "-"
-            tableDfCurrentStage[["cpmuci"]] <- "-"
+            changeDf[["cpmlci"]] <- "-"
+            changeDf[["cpmuci"]] <- "-"
           }
         }
       }
     }
+    tableDfCurrentStage <- round(tableDfCurrentStage, .numDecimals)
     if (nStages > 1)
       tableDfCurrentStage$stage <- if (i == 1) gettextf("%s (BL)", stage) else as.character(stage)
     tableDf <- rbind(tableDf, tableDfCurrentStage)
@@ -2087,6 +2246,7 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   }
 
   table2 <- createJaspTable(title = gettext("Non-conformance statistics"))
+  table2$info <- .infoNonConformance()
   table2$addColumnInfo(name = "rowNames", type = "string", title = "")
   table2$showSpecifiedColumnsOnly <- TRUE
   if (nStages > 1) {
@@ -2101,12 +2261,12 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   tableNCols <- if (nStages > 1) 5 else 4
   tableDf2 <- data.frame(matrix(nrow = 0, ncol = tableNCols))
   for (i in seq_len(nStages)) {
-    stage <- unique(dataset[[stages]])[i]
+    stage <- .qcStageValue(dataset[[stages]], i)
     stageTitle <- if (i == 1) gettextf("%s (BL)", stage) else as.character(stage)
     colOvertitle <- if (nStages == 1) "" else stageTitle
-    observedColName <- paste0("observed", stage)
-    expOverallColName <- paste0("expOverall", stage)
-    expWithinColName <- paste0("expWithin", stage)
+    observedColName <- paste0("observed", i) # by stage number: stages can share a label
+    expOverallColName <- paste0("expOverall", i)
+    expWithinColName <- paste0("expWithin", i)
     table2$addColumnInfo(name = observedColName, type = "integer", title = "Observed", overtitle = colOvertitle)
     table2$addColumnInfo(name = expOverallColName, type = "integer", title = "Expected total", overtitle = colOvertitle)
     if (.qcWithinProcessValid(options))
@@ -2115,18 +2275,19 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     # Table columns for comparison
     if (i > 1) {
       colOvertitle2 <- gettextf("Change (%s vs. BL)", stage)
-      observedComparisonColName <- paste0("observedComparison", stage)
-      expOverallComparisonColName <- paste0("expOverallComparison", stage)
-      expWithinComparisonColName <- paste0("expWithinComparison", stage)
+      observedComparisonColName <- paste0("observedComparison", i)
+      expOverallComparisonColName <- paste0("expOverallComparison", i)
+      expWithinComparisonColName <- paste0("expWithinComparison", i)
       table2$addColumnInfo(name = observedComparisonColName, type = "integer", title = "Observed", overtitle = colOvertitle2)
       table2$addColumnInfo(name = expOverallComparisonColName, type = "integer", title = "Expected total", overtitle = colOvertitle2)
       table2$addColumnInfo(name = expWithinComparisonColName, type = "integer", title = "Expected within", overtitle = colOvertitle2)
     }
 
     # Calculate performance
-    stage <- unique(dataset[[stages]])[i]
-    dataCurrentStage <- dataset[which(dataset[[stages]] == stage), ][!names(dataset) %in% stages]
+    stage <- .qcStageValue(dataset[[stages]], i)
+    dataCurrentStage <- dataset[.qcStageRows(dataset[[stages]], i), ][!names(dataset) %in% stages]
     allData <- na.omit(unlist(dataCurrentStage[, measurements]))
+    n <- length(allData)
     allDataVector <- as.vector(allData)
     lslTitle <- if (options[["lowerSpecificationLimitBoundary"]]) gettext("LB") else gettext("LSL")
     uslTitle <- if (options[["upperSpecificationLimitBoundary"]]) gettext("UB") else gettext("USL")
@@ -2135,7 +2296,7 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     processMean <- if (options[["historicalMean"]]) options[["historicalMeanValue"]] else mean(allData, na.rm = TRUE)
     if (length(measurements) < 2) {
       k <- options[["controlChartSdEstimationMethodMeanMovingRangeLength"]]
-      sdw <- if (options[["historicalStdDev"]]) options[["historicalStdDevValue"]] else .controlChart_calculations(dataCurrentStage[measurements], plotType = "MR", movingRangeLength = k)$sd
+      sdw <- if (options[["historicalStdDev"]]) options[["historicalStdDevValue"]] else .qcCapabilityMovingRangeSd(dataCurrentStage[measurements], k)
     } else {
       sdType <- switch(options[["controlChartSdEstimationMethodGroupSizeLargerThanOne"]], rBar = "r", sBar = "s", pooled = "pooled")
       unbiasingConstantUsed <- options[["controlChartSdUnbiasingConstant"]]
@@ -2265,9 +2426,10 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     dataset[["stage"]] <- 1
     stages <- "stage"
   } else if (!identical(stages, "")) {
-    nStages <- length(unique(dataset[[stages]]))
+    nStages <- .qcNumberOfStages(dataset[[stages]])
   }
   table <- createJaspTable(title = gettextf("Process summary"))
+  table$info <- .infoProcessSummary()
   footnotes <- c()
   if (nStages > 1) {
     table$addColumnInfo(name = "stage",      	title = gettext("Stage"),  		type = "string")
@@ -2275,13 +2437,6 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     footnotes <- paste0(footnotes, gettext("Columns titled 'Change' concern changes of the respective stage in comparison to baseline (BL). "))
   }
 
-  if (((options[["nullDistribution"]] == "lognormal") || options[["nullDistribution"]] == "weibull"
-       || options[["nullDistribution"]] == "3ParameterLognormal"|| options[["nullDistribution"]] == "3ParameterWeibull") &&
-      any(na.omit(unlist(dataset[measurements])) < 0)) {
-    table$setError(gettext("Dataset contains negative numbers. Not compatible with the selected distribution."))
-    container[["summaryTableNonNormal"]] <- table
-    return()
-  }
   if(!options[["upperSpecificationLimit"]] && !options[["lowerSpecificationLimit"]]){
     table$addFootnote(gettext("Set at least one specification limit (upper or lower) to start the analysis."))
     container[["summaryTableNonNormal"]] <- table
@@ -2292,12 +2447,12 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
 
   lslTitle <- if (options[["lowerSpecificationLimitBoundary"]]) gettext("LB") else gettext("LSL")
   if (options[["lowerSpecificationLimit"]])
-    table$addColumnInfo(name = "lsl", type = "integer", title = lslTitle)
+    table$addColumnInfo(name = "lsl", type = "number", title = lslTitle)
   if (options[["target"]])
-    table$addColumnInfo(name = "target", type = "integer", title = gettext("Target"))
+    table$addColumnInfo(name = "target", type = "number", title = gettext("Target"))
   uslTitle <- if (options[["upperSpecificationLimitBoundary"]]) gettext("UB") else gettext("USL")
   if (options[["upperSpecificationLimit"]])
-    table$addColumnInfo(name = "usl", type = "integer", title = uslTitle)
+    table$addColumnInfo(name = "usl", type = "number", title = uslTitle)
   table$addColumnInfo(name = "n", type = "integer", title = gettext("Sample size"))
   table$addColumnInfo(name = "mean", type = "number", title = gettext("Mean"))
   table$addColumnInfo(name = "sd", type = "number", title = gettext("Std. dev."))
@@ -2335,9 +2490,10 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
 
   ## estimate parameters
   distParameters <- list()
+  fitErrors <- character()
   for (i in seq_len(nStages)) {
-    stage <- unique(dataset[[stages]])[i]
-    dataCurrentStage <- dataset[which(dataset[[stages]] == stage), ][!names(dataset) %in% stages]
+    stage <- .qcStageValue(dataset[[stages]], i)
+    dataCurrentStage <- dataset[.qcStageRows(dataset[[stages]], i), ][!names(dataset) %in% stages]
     allData <- as.vector(na.omit(unlist(dataCurrentStage[, measurements])))
 
 
@@ -2347,22 +2503,28 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
                                                        distribution = options[["nonNormalDistribution"]],
                                                        fix.arg = fix.arg))
     if (jaspBase::isTryError(distParameters[[i]])) {
-      table$setError(distParameters[[i]][1])
-      container[["summaryTableNonNormal"]] <- table
-      return()
+      if (nStages == 1) {
+        table$setError(.extractErrorMessage(distParameters[[i]]))
+        container[["summaryTableNonNormal"]] <- table
+        return()
+      }
+      fitErrors <- c(fitErrors, gettextf("Distribution fit unavailable for stage %1$s: %2$s", stage,
+                                        .extractErrorMessage(distParameters[[i]])))
+      distParameters[[i]] <- list(beta = NA_real_, theta = NA_real_, threshold = NA_real_, failed = TRUE)
     }
   }
 
+  # specification limits as entered: the capability indices and ppm below use these, the summary table shows them rounded
+  lsl <- options[["lowerSpecificationLimitValue"]]
+  usl <- options[["upperSpecificationLimitValue"]]
+  target <- options[["targetValue"]]
+
   for (i in seq_len(nStages)) {
-    stage <- unique(dataset[[stages]])[i]
-    dataCurrentStage <- dataset[which(dataset[[stages]] == stage), ][!names(dataset) %in% stages]
-    allData <- as.vector(na.omit(unlist(dataCurrentStage[, measurements])))
+    stage <- .qcStageValue(dataset[[stages]], i)
+    allData <- as.vector(na.omit(unlist(dataset[.qcStageRows(dataset[[stages]], i), measurements])))
     n <- length(allData)
-    lsl <- round(options[["lowerSpecificationLimitValue"]], .numDecimals)
-    usl <- round(options[["upperSpecificationLimitValue"]], .numDecimals)
-    target <- round(options[["targetValue"]], .numDecimals)
     sd <- sd(allData)
-    processMean <- mean(allData, na.rm = TRUE)
+    processMean <- mean(allData)
     beta <- distParameters[[i]]$beta
     theta <- distParameters[[i]]$theta
 
@@ -2410,15 +2572,9 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       formattedStages[grep("Change", formattedStages)] <- formattedChangeNames
       formattedTableDf1[["stage"]] <- formattedStages
     }
-    if (!options[["lowerSpecificationLimit"]])
-      lsl <- '*'
-    if (!options[["target"]])
-      target <- '*'
-    if (!options[["upperSpecificationLimit"]])
-      usl <- '*'
-    formattedTableDf1[["lsl"]] <- tableList[["lsl"]]
-    formattedTableDf1[["target"]] <- tableList[["target"]]
-    formattedTableDf1[["usl"]] <- tableList[["usl"]]
+    formattedTableDf1[["lsl"]] <- if (options[["lowerSpecificationLimit"]]) tableList[["lsl"]] else rep("*", tableNRows)
+    formattedTableDf1[["target"]] <- if (options[["target"]]) tableList[["target"]] else rep("*", tableNRows)
+    formattedTableDf1[["usl"]] <- if (options[["upperSpecificationLimit"]]) tableList[["usl"]] else rep("*", tableNRows)
     formattedTableDf1[["n"]] <- tableList[["n"]]
     formattedTableDf1[["mean"]] <- round(tableList[["mean"]], nDecimals)
     formattedTableDf1[["sd"]] <- round(tableList[["sd"]], nDecimals)
@@ -2431,6 +2587,9 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   }
 
   table2 <- createJaspTable(title = gettextf("Process performance (total)"))
+  table2$info <- .infoPerformanceTotal()
+  if (length(fitErrors))
+    table2$addFootnote(paste(fitErrors, collapse = " "))
   table2$showSpecifiedColumnsOnly <- TRUE
   sourceVector2 <- c()
   if (nStages > 1) {
@@ -2462,15 +2621,20 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   colnames(tableDf2) <- tableColNames2
 
   for (i in seq_len(nStages)) {
+    # Kept unrounded until the change vs. baseline is computed, so that change is the rounded difference of the
+    # exact values instead of the difference of rounded values (which can be off in the last decimal)
     tableDfCurrentStage2 <- data.frame(matrix(ncol = 0, nrow = 1))
-    stage <- unique(dataset[[stages]])[i]
-    dataCurrentStage <- dataset[which(dataset[[stages]] == stage), ][!names(dataset) %in% stages]
+    stage <- .qcStageValue(dataset[[stages]], i)
+    dataCurrentStage <- dataset[.qcStageRows(dataset[[stages]], i), ][!names(dataset) %in% stages]
     allData <- as.vector(na.omit(unlist(dataCurrentStage[, measurements])))
     beta <- distParameters[[i]]$beta
     theta <- distParameters[[i]]$theta
     if (options[["nonNormalDistribution"]] == "3ParameterLognormal" | options[["nonNormalDistribution"]] == "3ParameterWeibull")
       threshold <- distParameters[[i]]$threshold
 
+    if (isTRUE(distParameters[[i]]$failed)) {
+      tableDfCurrentStage2 <- data.frame(ppl = NA_real_, ppu = NA_real_, pp = NA_real_, ppk = NA_real_)
+    } else {
     if (options[['nonNormalMethod' ]] == "percentile") {
       lPercentile <- 0.00135 # lower percentile
       uPercentile <- 0.99865 # upper percentile
@@ -2494,11 +2658,11 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       } else {
         ppl <- NA
       }
-      tableDfCurrentStage2[["ppl"]] <- round(ppl, .numDecimals)
+      tableDfCurrentStage2[["ppl"]] <- ppl
       if (options[["upperSpecificationLimit"]]  && !options[["upperSpecificationLimitBoundary"]]) {
         if (options[['nonNormalMethod' ]] == "nonConformance") {
           p2 <- plnorm(q = usl,  meanlog = beta, sdlog = theta)
-          zUSL <- qnorm(p2)
+          zUSL <- .pcNormalQuantileFromTails(p2, plnorm(q = usl, meanlog = beta, sdlog = theta, lower.tail = FALSE))
           ppu <- zUSL/3
         } else {
           x99 <- qlnorm(p = uPercentile, meanlog = beta, sdlog = theta)
@@ -2508,7 +2672,7 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       } else {
         ppu <- NA
       }
-      tableDfCurrentStage2[["ppu"]] <- round(ppu, .numDecimals)
+      tableDfCurrentStage2[["ppu"]] <- ppu
       #####################
       ####  weibull  #####
       #####################
@@ -2527,11 +2691,11 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       } else {
         ppl <- NA
       }
-      tableDfCurrentStage2[["ppl"]] <- round(ppl, .numDecimals)
+      tableDfCurrentStage2[["ppl"]] <- ppl
       if (options[["upperSpecificationLimit"]] && !options[["upperSpecificationLimitBoundary"]]) {
         if (options[['nonNormalMethod' ]] == "nonConformance") {
           p2 <- pweibull(q = usl, shape = beta, scale = theta)
-          zUSL <- qnorm(p2)
+          zUSL <- .pcNormalQuantileFromTails(p2, pweibull(q = usl, shape = beta, scale = theta, lower.tail = FALSE))
           ppu <- zUSL/3
         } else {
           x99 <- qweibull(p = uPercentile, shape = beta, scale = theta)
@@ -2541,7 +2705,7 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       } else {
         ppu <- NA
       }
-      tableDfCurrentStage2[["ppu"]] <- round(ppu, .numDecimals)
+      tableDfCurrentStage2[["ppu"]] <- ppu
       ##################################
       ####  3-parameter lognormal  #####
       ##################################
@@ -2559,11 +2723,11 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       } else {
         ppl <- NA
       }
-      tableDfCurrentStage2[["ppl"]] <- round(ppl, .numDecimals)
+      tableDfCurrentStage2[["ppl"]] <- ppl
       if (options[["upperSpecificationLimit"]] && !options[["upperSpecificationLimitBoundary"]]) {
         if(options[['nonNormalMethod' ]] == "nonConformance"){
           p2 <- FAdist::plnorm3(q = usl, shape = theta, scale = beta, thres = threshold) # in this function, shape is theta and scale is beta, which is reverse to convention
-          zUSL <- qnorm(p2)
+          zUSL <- .pcNormalQuantileFromTails(p2, plnorm(q = usl - threshold, meanlog = beta, sdlog = theta, lower.tail = FALSE)) # plnorm3() takes 1 - F for the upper tail, so use plnorm() on the shifted value
           ppu <- zUSL/3
         } else {
           x99 <- FAdist::qlnorm3(p = uPercentile, shape = theta, scale = beta, thres = threshold)
@@ -2573,7 +2737,7 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       } else {
         ppu <- NA
       }
-      tableDfCurrentStage2[["ppu"]] <- round(ppu, .numDecimals)
+      tableDfCurrentStage2[["ppu"]] <- ppu
       ##################################
       ####  3-parameter weibull    #####
       ##################################
@@ -2591,11 +2755,11 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       } else {
         ppl <- NA
       }
-      tableDfCurrentStage2[["ppl"]] <- round(ppl, .numDecimals)
+      tableDfCurrentStage2[["ppl"]] <- ppl
       if (options[["upperSpecificationLimit"]]  && !options[["upperSpecificationLimitBoundary"]]) {
         if (options[['nonNormalMethod' ]] == "nonConformance") {
           p2 <- FAdist::pweibull3(q = usl, shape = beta, scale = theta, thres = threshold)
-          zUSL <- qnorm(p2)
+          zUSL <- .pcNormalQuantileFromTails(p2, FAdist::pweibull3(q = usl, shape = beta, scale = theta, thres = threshold, lower.tail = FALSE))
           ppu <- zUSL/3
         } else {
           x99 <- FAdist::qweibull3(p = uPercentile, shape = beta, scale = theta, thres = threshold)
@@ -2622,11 +2786,11 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       } else {
         ppl <- NA
       }
-      tableDfCurrentStage2[["ppl"]] <- round(ppl, .numDecimals)
+      tableDfCurrentStage2[["ppl"]] <- ppl
       if (options[["upperSpecificationLimit"]]  && !options[["upperSpecificationLimitBoundary"]]) {
         if (options[['nonNormalMethod' ]] == "nonConformance") {
           p2 <- pgamma(q = usl, shape = beta, scale = theta, lower.tail = TRUE)
-          zUSL <- qnorm(p2)
+          zUSL <- .pcNormalQuantileFromTails(p2, pgamma(q = usl, shape = beta, scale = theta, lower.tail = FALSE))
           ppu <- zUSL/3
         } else {
           x99 <-   qgamma(p = uPercentile, shape = beta, scale = theta)
@@ -2654,11 +2818,11 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       } else {
         ppl <- NA
       }
-      tableDfCurrentStage2[["ppl"]] <- round(ppl, .numDecimals)
+      tableDfCurrentStage2[["ppl"]] <- ppl
       if (options[["upperSpecificationLimit"]]  && !options[["upperSpecificationLimitBoundary"]]) {
         if (options[['nonNormalMethod' ]] == "nonConformance") {
           p2 <-  pexp(q = usl, rate = 1/theta, lower.tail = TRUE)
-          zUSL <- qnorm(p2)
+          zUSL <- .pcNormalQuantileFromTails(p2, pexp(q = usl, rate = 1/theta, lower.tail = FALSE))
           ppu <- zUSL/3
         } else {
           x99 <-  qexp(p = uPercentile, rate = 1/theta)
@@ -2685,11 +2849,11 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       } else {
         ppl <- NA
       }
-      tableDfCurrentStage2[["ppl"]] <- round(ppl, .numDecimals)
+      tableDfCurrentStage2[["ppl"]] <- ppl
       if (options[["upperSpecificationLimit"]]  && !options[["upperSpecificationLimitBoundary"]]) {
         if (options[['nonNormalMethod' ]] == "nonConformance") {
           p2 <-  plogis(q = usl, location = beta, scale = theta, lower.tail = TRUE)
-          zUSL <- qnorm(p2)
+          zUSL <- .pcNormalQuantileFromTails(p2, plogis(q = usl, location = beta, scale = theta, lower.tail = FALSE))
           ppu <- zUSL/3
         } else {
           x99 <- qlogis(p = uPercentile, location = beta, scale = theta)
@@ -2716,11 +2880,11 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       } else {
         ppl <- NA
       }
-      tableDfCurrentStage2[["ppl"]] <- round(ppl, .numDecimals)
+      tableDfCurrentStage2[["ppl"]] <- ppl
       if (options[["upperSpecificationLimit"]]  && !options[["upperSpecificationLimitBoundary"]]) {
         if (options[['nonNormalMethod' ]] == "nonConformance") {
           p2 <- flexsurv::pllogis(q = usl, shape = 1/theta, scale = exp(beta), lower.tail = TRUE)
-          zUSL <- qnorm(p2)
+          zUSL <- .pcNormalQuantileFromTails(p2, flexsurv::pllogis(q = usl, shape = 1/theta, scale = exp(beta), lower.tail = FALSE))
           ppu <- zUSL/3
         } else {
           x99 <- flexsurv::qllogis(p = uPercentile, shape = 1/theta, scale = exp(beta))
@@ -2731,7 +2895,7 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
         ppu <- NA
       }
     }
-    tableDfCurrentStage2[["ppu"]] <- round(ppu, .numDecimals)
+    tableDfCurrentStage2[["ppu"]] <- ppu
     if (options[["upperSpecificationLimit"]] && options[["lowerSpecificationLimit"]] &&
         !(options[["lowerSpecificationLimitBoundary"]] || options[["upperSpecificationLimitBoundary"]])) {
       if (options[['nonNormalMethod' ]] == "nonConformance") {
@@ -2742,9 +2906,10 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     } else {
       pp <- NA
     }
-    tableDfCurrentStage2[["pp"]] <- round(pp, .numDecimals)
+    tableDfCurrentStage2[["pp"]] <- pp
     ppk <- if (all(is.na(c(ppl, ppu)))) NA else min(c(ppl, ppu), na.rm = T)
-    tableDfCurrentStage2[["ppk"]] <- round(ppk, .numDecimals)
+    tableDfCurrentStage2[["ppk"]] <- ppk
+    }
 
     if (i == 1 && nStages > 1)
       baseLineDf2 <- tableDfCurrentStage2
@@ -2753,6 +2918,7 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       changeDf2 <- round(changeDf2, .numDecimals)
       changeDf2$stage <- gettextf("Change (%s vs. BL)", stage)
     }
+    tableDfCurrentStage2 <- round(tableDfCurrentStage2, .numDecimals)
     if (nStages > 1)
       tableDfCurrentStage2$stage <- if (i == 1) gettextf("%s (BL)", stage) else as.character(stage)
     tableDf2 <- rbind(tableDf2, tableDfCurrentStage2)
@@ -2789,6 +2955,9 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   }
 
   table3 <- createJaspTable(title = gettextf("Non-conformance statistics"))
+  table3$info <- .infoNonConformance()
+  if (length(fitErrors))
+    table3$addFootnote(paste(fitErrors, collapse = " "))
   table3$addColumnInfo(name = "rowNames", type = "string", title = "")
   if (nStages > 1) {
     table3$transpose <- TRUE
@@ -2798,28 +2967,38 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   rowNames <- c(paste0("ppm < ", lslTitle), paste0("ppm > ", uslTitle), "Total ppm")
   tableNCols <- if (nStages > 1) 4 else 3
   tableDf3 <- data.frame(matrix(nrow = 0, ncol = tableNCols))
+  # set once, so a stage whose fit failed (also the last one) does not leave the footnote without a display name
+  distname <- switch(options[["nonNormalDistribution"]],
+                     "lognormal"           = "log-normal",
+                     "weibull"             = "Weibull",
+                     "3ParameterLognormal" = "3-parameter-lognormal",
+                     "3ParameterWeibull"   = "3-parameter-Weibull",
+                     "gamma"               = "gamma",
+                     "exponential"         = "exponential",
+                     "logistic"            = "logistic",
+                     "loglogistic"         = "log-logistic")
   for (i in seq_len(nStages)) {
-    stage <- unique(dataset[[stages]])[i]
+    stage <- .qcStageValue(dataset[[stages]], i)
     stageTitle <- if (i == 1) gettextf("%s (BL)", stage) else as.character(stage)
     colOvertitle <- if (nStages == 1) "" else stageTitle
-    observedColName <- paste0("observed", stage)
-    expOverallColName <- paste0("expOverall", stage)
+    observedColName <- paste0("observed", i) # by stage number: stages can share a label
+    expOverallColName <- paste0("expOverall", i)
     table3$addColumnInfo(name = observedColName, type = "integer", title = "Observed", overtitle = colOvertitle)
     table3$addColumnInfo(name = expOverallColName, type = "integer", title = "Expected total", overtitle = colOvertitle)
 
     # Table columns for comparison
     if (i > 1) {
       colOvertitle <- gettextf("Change (%s vs. BL)", stage)
-      observedComparisonColName <- paste0("observedComparison", stage)
-      expOverallComparisonColName <- paste0("expOverallComparison", stage)
+      observedComparisonColName <- paste0("observedComparison", i)
+      expOverallComparisonColName <- paste0("expOverallComparison", i)
       table3$addColumnInfo(name = observedComparisonColName, type = "integer", title = "Observed", overtitle = colOvertitle)
       table3$addColumnInfo(name = expOverallComparisonColName, type = "integer", title = "Expected total", overtitle = colOvertitle)
     }
 
     #Calculate performance
-    stage <- unique(dataset[[stages]])[i]
-    dataCurrentStage <- dataset[which(dataset[[stages]] == stage), ][!names(dataset) %in% stages]
-    allData <- na.omit(unlist(dataCurrentStage[, measurements]))
+    stage <- .qcStageValue(dataset[[stages]], i)
+    allData <- na.omit(unlist(dataset[.qcStageRows(dataset[[stages]], i), measurements]))
+    n <- length(allData)
     allDataVector <- as.vector(allData)
     beta <- distParameters[[i]]$beta
     theta <- distParameters[[i]]$theta
@@ -2841,19 +3020,21 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     observed <- c(oLSL, oUSL, oTOT)
 
     # expected total
+    if (isTRUE(distParameters[[i]]$failed)) {
+      expOverall <- c(NA_real_, NA_real_, NA_real_)
+    } else {
 
     #####################
     ####  lognormal #####
     #####################
     if (options[["nonNormalDistribution"]] == "lognormal") {
-      distname <- "log-normal"
       if (options[["lowerSpecificationLimit"]] && !options[["lowerSpecificationLimitBoundary"]]) {
         eoLSL <- 1e6 * plnorm(q = lsl, meanlog = beta, sdlog = theta, lower.tail = TRUE)
       } else {
         eoLSL <- NA
       }
       if (options[["upperSpecificationLimit"]] && !options[["upperSpecificationLimitBoundary"]]) {
-        eoUSL <- 1e6 * (1 - plnorm(q = usl, meanlog = beta, sdlog = theta))
+        eoUSL <- 1e6 * plnorm(q = usl, meanlog = beta, sdlog = theta, lower.tail = FALSE)
       } else {
         eoUSL <- NA
       }
@@ -2861,14 +3042,13 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     ####  weibull   #####
     #####################
     } else if (options[["nonNormalDistribution"]] == "weibull") {
-      distname <- "Weibull"
       if (options[["lowerSpecificationLimit"]] && !options[["lowerSpecificationLimitBoundary"]]) {
         eoLSL <- 1e6 * pweibull(q = lsl, shape = beta, scale = theta, lower.tail = TRUE)
       } else {
         eoLSL <- NA
       }
       if (options[["upperSpecificationLimit"]] && !options[["upperSpecificationLimitBoundary"]]) {
-        eoUSL <- 1e6 * (1 - pweibull(q = usl, shape = beta, scale = theta))
+        eoUSL <- 1e6 * pweibull(q = usl, shape = beta, scale = theta, lower.tail = FALSE)
       } else {
         eoUSL <- NA
       }
@@ -2876,14 +3056,13 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     ####  3 parameter lognormal   #####
     ###################################
     } else if (options[["nonNormalDistribution"]] == "3ParameterLognormal") {
-      distname <- "3-parameter-lognormal"
       if (options[["lowerSpecificationLimit"]] && !options[["lowerSpecificationLimitBoundary"]]) {
         eoLSL <- 1e6 * FAdist::plnorm3(q = lsl, shape = theta, scale = beta, thres = threshold, lower.tail = TRUE) # in this function, shape is theta and scale is beta, which is reverse to convention
       } else {
         eoLSL <- NA
       }
       if (options[["upperSpecificationLimit"]] && !options[["upperSpecificationLimitBoundary"]]) {
-        eoUSL <- 1e6 * (1 - FAdist::plnorm3(q = usl, shape = theta, scale = beta, thres = threshold)) # in this function, shape is theta and scale is beta, which is reverse to convention
+        eoUSL <- 1e6 * plnorm(q = usl - threshold, meanlog = beta, sdlog = theta, lower.tail = FALSE) # plnorm3() takes 1 - F for the upper tail, so use plnorm() on the shifted value
       } else {
         eoUSL <- NA
       }
@@ -2891,14 +3070,13 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     ####  3 parameter weibull   #####
     ###################################
     } else if (options[["nonNormalDistribution"]] == "3ParameterWeibull") {
-      distname <- "3-parameter-Weibull"
       if (options[["lowerSpecificationLimit"]] && !options[["lowerSpecificationLimitBoundary"]]) {
         eoLSL <- 1e6 * FAdist::pweibull3(q = lsl, shape = beta, scale = theta, thres = threshold, lower.tail = TRUE)
       } else {
         eoLSL <- NA
       }
       if (options[["upperSpecificationLimit"]] && !options[["upperSpecificationLimitBoundary"]]) {
-        eoUSL <- 1e6 * (1 - FAdist::pweibull3(q = usl, shape = beta, scale = theta, thres = threshold))
+        eoUSL <- 1e6 * FAdist::pweibull3(q = usl, shape = beta, scale = theta, thres = threshold, lower.tail = FALSE)
       } else {
         eoUSL <- NA
       }
@@ -2906,7 +3084,6 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     ####  gamma     #####
     #####################
     } else if (options[["nonNormalDistribution"]] == "gamma") {
-      distname <- "gamma"
       if (options[["lowerSpecificationLimit"]] && !options[["lowerSpecificationLimitBoundary"]]) {
 
         eoLSL <- 1e6 * pgamma(q = lsl, shape = beta, scale = theta, lower.tail = TRUE)
@@ -2914,7 +3091,7 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
         eoLSL <- NA
       }
       if (options[["upperSpecificationLimit"]] && !options[["upperSpecificationLimitBoundary"]]) {
-        eoUSL <- 1e6 * (1 - pgamma(q = usl, shape = beta, scale = theta, lower.tail = TRUE))
+        eoUSL <- 1e6 * pgamma(q = usl, shape = beta, scale = theta, lower.tail = FALSE)
       } else {
         eoUSL <- NA
       }
@@ -2922,7 +3099,6 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     ####  exponential     #####
     ###########################
     } else if (options[["nonNormalDistribution"]] == "exponential") {
-      distname <- "exponential"
       if (options[["lowerSpecificationLimit"]] && !options[["lowerSpecificationLimitBoundary"]]) {
 
         eoLSL <- 1e6 * pexp(q = lsl, rate = 1/theta, lower.tail = TRUE)
@@ -2930,7 +3106,7 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
         eoLSL <- NA
       }
       if (options[["upperSpecificationLimit"]] && !options[["upperSpecificationLimitBoundary"]]) {
-        eoUSL <- 1e6 * (1 - pexp(q = usl, rate = 1/theta, lower.tail = TRUE))
+        eoUSL <- 1e6 * pexp(q = usl, rate = 1/theta, lower.tail = FALSE)
       } else {
         eoUSL <- NA
       }
@@ -2938,14 +3114,13 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     ####  logistic     #####
     ########################
     } else if (options[["nonNormalDistribution"]] == "logistic") {
-      distname <- "logistic"
       if (options[["lowerSpecificationLimit"]] && !options[["lowerSpecificationLimitBoundary"]]) {
         eoLSL <- 1e6 * plogis(q = lsl, location = beta, scale = theta, lower.tail = TRUE)
       } else {
         eoLSL <- NA
       }
       if (options[["upperSpecificationLimit"]] && !options[["upperSpecificationLimitBoundary"]]) {
-        eoUSL <- 1e6 * (1 - plogis(q = usl, location = beta, scale = theta, lower.tail = TRUE))
+        eoUSL <- 1e6 * plogis(q = usl, location = beta, scale = theta, lower.tail = FALSE)
       } else {
         eoUSL <- NA
       }
@@ -2953,14 +3128,13 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     ####  Log-logistic     #####
     #############################
     } else if (options[["nonNormalDistribution"]] == "loglogistic") {
-      distname <- "log-logistic"
       if (options[["lowerSpecificationLimit"]] && !options[["lowerSpecificationLimitBoundary"]]) {
         eoLSL <- 1e6 * flexsurv::pllogis(q = lsl, shape = 1/theta, scale = exp(beta), lower.tail = TRUE)
       } else {
         eoLSL <- NA
       }
       if (options[["upperSpecificationLimit"]] && !options[["upperSpecificationLimitBoundary"]]) {
-        eoUSL <- 1e6 * (1 - flexsurv::pllogis(q = usl, shape = 1/theta, scale = exp(beta), lower.tail = TRUE))
+        eoUSL <- 1e6 * flexsurv::pllogis(q = usl, shape = 1/theta, scale = exp(beta), lower.tail = FALSE)
       } else {
         eoUSL <- NA
       }
@@ -2968,6 +3142,7 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
 
     eoTOT <- if (!(options[["lowerSpecificationLimitBoundary"]] && options[["upperSpecificationLimitBoundary"]])) sum(c(eoLSL, eoUSL), na.rm = TRUE) else NA
     expOverall <- c(eoLSL, eoUSL, eoTOT)
+    }
 
     if (i == 1 && nStages > 1) {
       observedBaseline <- observed
@@ -3019,6 +3194,8 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   }
 
   # Add remaining footnotes
+  if (length(fitErrors))
+    footnotes <- paste0(footnotes, paste(fitErrors, collapse = " "), " ")
   footnotes <- paste0(footnotes, gettextf("Calculations based on %s distribution. ", distname))
   if (options[["nonNormalDistribution"]] == "loglogistic")
     footnotes <- paste0(footnotes, gettextf("Location parameter is log-transformed. "))
@@ -3063,6 +3240,12 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
 
 ## Containers ####
 
+.qcProbabilityPlotSupportError <- function(distribution) {
+  if (distribution %in% c("gamma", "exponential", "logistic", "loglogistic", "3ParameterWeibull", "3ParameterLognormal"))
+    return(gettextf("Probability plot and table for %s distribution are not implemented in Quality Control module. Please use the Distributions module.", distribution))
+  return(NULL)
+}
+
 .qcProbabilityPlotContainer <- function(options, dataset, ready, jaspResults, measurements, stages) {
   if (!options[["probabilityPlot"]] || !is.null(jaspResults[["probabilityContainer"]]))
     return()
@@ -3080,13 +3263,14 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   if (identical(stages, "")) {
     nStages <- 1
   } else if (!identical(stages, "")) {
-    nStages <- length(unique(dataset[[stages]]))
+    nStages <- .qcNumberOfStages(dataset[[stages]])
   }
-  if (options[["nullDistribution"]] %in% c("gamma", "exponential", "logistic", "loglogistic", "3ParameterWeibull", "3ParameterLognormal")) {
+  supportError <- .qcProbabilityPlotSupportError(options[["nullDistribution"]])
+  if (!is.null(supportError)) {
     plot <- createJaspPlot(width = 400, height = 400,
                            title = gettext("Probability plot"))
     container[["plot"]] <- plot
-    plot$setError(gettextf("Probability plot and table for %s distribution are not implemented in Quality Control module. Please use the Distributions module.", options[["nullDistribution"]]))
+    plot$setError(supportError)
     return()
   }
 
@@ -3098,7 +3282,7 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
                            sum(!is.na(dataset[measurements]))))
     return()
   }
-  if (nStages > 1 && (length(unique(na.omit(dataset)[[stages]])) < nStages)) {
+  if (nStages > 1 && .qcAnyStageWithoutMeasurements(dataset, stages, measurements)) {
     plot <- createJaspPlot(width = 400, height = 400,
                            title = gettext("Probability plot"))
     container[["plot"]] <- plot
@@ -3123,9 +3307,10 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     dataset[["stage"]] <- 1
     stages <- "stage"
   } else if (!identical(stages, "")) {
-    nStages <- length(unique(dataset[[stages]]))
+    nStages <- .qcNumberOfStages(dataset[[stages]])
   }
   table <- createJaspTable(title = gettextf("Summary of test against the %1$s distribution", distributionTitle))
+  table$info <- gettext("The number of observations, the process's mean, the process's standard deviation, the Anderson-Darling statistic, and the p-value associated with the former.")
   table$position <- 1
   if (nStages > 1) {
     table$addColumnInfo(name = "stage",      	title = gettext("Stage"),  		type = "string")
@@ -3144,7 +3329,7 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   }
   table$addColumnInfo(name = "ad",     	title = gettext("AD"), type = "integer")
   table$addColumnInfo(name = "p",		title = gettext("<i>p</i>-value"), type = "pvalue")
-  table$addFootnote(gettextf("The Anderson-Darling statistic A<i>D</i> is calculated against the %1$s distribution.", distributionTitle))
+  table$addFootnote(gettextf("The Anderson-Darling statistic (AD) is calculated against the %1$s distribution.", distributionTitle))
   table$addFootnote(gettextf("Red dotted lines in the probability plot below represent a 95%% confidence interval."))
   if (nStages > 1)
     table$addFootnote(gettext("Columns titled 'Change' concern changes of the respective stage in comparison to baseline (BL)."))
@@ -3155,14 +3340,20 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     container[["probabilityTable"]] <- table
     return()
   }
+  domainError <- .qcFitDomainError(options[["nullDistribution"]], unlist(dataset[measurements]))
+  if (!is.null(domainError)) {
+    table$setError(domainError)
+    container[["probabilityTable"]] <- table
+    return()
+  }
   tableColNames <- c("mean", "sd", "n", "ad", "p")
   if (nStages > 1)
     tableColNames <- c("stage", tableColNames)
   tableDf <- data.frame(matrix(ncol = length(tableColNames), nrow = 0))
   colnames(tableDf) <- tableColNames
   for (i in seq_len(nStages)) {
-    stage <- unique(dataset[[stages]])[i]
-    dataCurrentStage <- dataset[which(dataset[[stages]] == stage), ][!names(dataset) %in% stages]
+    stage <- .qcStageValue(dataset[[stages]], i)
+    dataCurrentStage <- dataset[.qcStageRows(dataset[[stages]], i), ][!names(dataset) %in% stages]
     values <- as.vector(na.omit(unlist(dataCurrentStage[measurements]))) # distribution fitting function complains if this is not explicitly a vector
 
     if (options[["nullDistribution"]] == "normal") {
@@ -3170,31 +3361,29 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       sdx     <- sd(values)
       test    <- goftest::ad.test(x = values, "norm", mean = meanx, sd = sdx)
     } else if (options[["nullDistribution"]] == "lognormal") {
-      fit    <- EnvStats::elnorm(values)
+      fit    <- try(EnvStats::elnorm(values))
+      if (jaspBase::isTryError(fit)) {
+        table$setError(.extractErrorMessage(fit))
+        container[["probabilityTable"]] <- table
+        return()
+      }
       meanx  <- fit$parameters[1]
       sdx    <- fit$parameters[2]
       test   <- goftest::ad.test(x = values, "plnorm", meanlog = meanx, sdlog = sdx)
     } else if (options[["nullDistribution"]] == "weibull") {
-      fit    <- fitdistrplus::fitdist(values, 'weibull',
-                                      control = list(maxit = 10000))
-      meanx  <- fit$estimate[1]
-      sdx    <- fit$estimate[2]
+      fit    <- try(.distributionParameters(values, distribution = "weibull", fix.arg = NULL))
+      if (jaspBase::isTryError(fit)) {
+        table$setError(.extractErrorMessage(fit))
+        container[["probabilityTable"]] <- table
+        return()
+      }
+      meanx  <- fit[["beta"]]  # shape
+      sdx    <- fit[["theta"]] # scale
       test   <- goftest::ad.test(x = values, "pweibull", shape = meanx, scale = sdx)
     }
     n      <- length(values)
     ad     <- test$statistic
-    adStar <- ad*(1 + (0.75/n) + (2.25/(n^2)))
-    if(ad >= 0.6) {
-      p <- exp(1.2937 - (5.709 * adStar) + 0.0186 * (adStar^2))
-    } else if(adStar < 0.6 && adStar > 0.34) {
-      p <- exp(0.9177 - (4.279 * adStar) - 1.38 * (adStar^2))
-    } else if(adStar < 0.34 && adStar > 0.2) {
-      p <- 1 - exp(-8.318 + (42.796 * adStar) - 59.938 * (adStar^2))
-    } else if(adStar <= 0.2) {
-      p <- 1 - exp(-13.436 + (101.14 * adStar) - 223.73 * (adStar^2))      #Jaentschi & Bolboaca (2018)
-    } else {
-      p <- test$p.value
-    }
+    p      <- if (options[["nullDistribution"]] == "weibull") .qcAndersonDarlingPValueWeibull(ad, n) else .qcAndersonDarlingPValueNormal(ad, n)
     tableDfCurrentStage <- data.frame(mean = meanx, sd = sdx, n = n, ad = round(ad, .numDecimals), p = round(p, .numDecimals))
     if (i == 1 && nStages > 1)
       baseLineDf <- tableDfCurrentStage
@@ -3216,6 +3405,43 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   container[["probabilityTable"]] <- table
 }
 
+# Anderson-Darling p-value for a normal fit with estimated mean and sd (D'Agostino & Stephens, 1986, Table 4.9),
+# based on the modified statistic adStar; every branch tests adStar. As in nortest::ad.test, the p-value is capped at
+# its value for adStar = 10, because the quadratic in the exponent rises again for very large adStar (p > 1 from ~300).
+.qcAndersonDarlingPValueNormal <- function(ad, n) {
+  adStar <- ad * (1 + (0.75/n) + (2.25/(n^2)))
+  if (adStar >= 10) {
+    3.7e-24
+  } else if (adStar >= 0.6) {
+    exp(1.2937 - (5.709 * adStar) + 0.0186 * (adStar^2))
+  } else if (adStar > 0.34) {
+    exp(0.9177 - (4.279 * adStar) - 1.38 * (adStar^2))
+  } else if (adStar > 0.2) {
+    1 - exp(-8.318 + (42.796 * adStar) - 59.938 * (adStar^2))
+  } else {
+    1 - exp(-13.436 + (101.14 * adStar) - 223.73 * (adStar^2))      #Jaentschi & Bolboaca (2018)
+  }
+}
+
+# Anderson-Darling p-value for a Weibull fit with estimated shape and scale. The null distribution of the statistic
+# does not depend on the true parameters; D'Agostino & Stephens (1986, Table 4.17) give the modified statistic
+# A2 * (1 + 0.2 / sqrt(n)), whose distribution hardly depends on n. Its upper-tail points below are the pooled quantiles
+# of a Monte Carlo study (500000 Weibull samples with maximum-likelihood fits for each of n = 10, 20, 40, 100); they agree
+# with the published 0.25 to 0.01 points to within 0.02, but give p < .05 in 5.0 instead of 5.5% of samples.
+# Recipe: x <- rweibull(n, 3, 2); fit shape and scale by maximum likelihood; A2 = -n - mean((2i - 1) * (log(u_i) + log(1 - u_(n+1-i))))
+# with u the sorted pweibull(x, shape, scale); adStar = A2 * (1 + 0.2 / sqrt(n)); points = quantile(adStar, 1 - levels) over the
+# 2e6 pooled values (the null distribution does not depend on the true shape and scale).
+# The p-value is interpolated log-linearly between the points and extrapolated along the first and last segment
+# (an exponential tail, as for the normal case), capped at 1.
+.qcAndersonDarlingPValueWeibull <- function(ad, n) {
+  levels <- c(0.9, 0.75, 0.5, 0.25, 0.10, 0.05, 0.025, 0.01, 0.005, 0.001)
+  points <- c(0.206, 0.265, 0.356, 0.488, 0.651, 0.772, 0.893, 1.053, 1.174, 1.454)
+  adStar <- ad * (1 + 0.2/sqrt(n))
+  segment <- min(max(findInterval(adStar, points), 1), length(points) - 1)
+  slope  <- diff(log(levels))[segment] / diff(points)[segment]
+  min(1, exp(log(levels[segment]) + slope * (adStar - points[segment])))
+}
+
 .qcProbabilityPlot <- function(dataset, options, measurements = NULL, stages) {
   distributionTitle <- switch (options[["nullDistribution"]],
                                "weibull" = "Weibull",
@@ -3225,7 +3451,7 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   if (identical(stages, "")) {
     nStages <- 1
   } else if (!identical(stages, "")) {
-    nStages <- length(unique(dataset[[stages]]))
+    nStages <- .qcNumberOfStages(dataset[[stages]])
   }
   nCol <- if (nStages > 1) 2 else 1
   nRow <- ceiling(nStages/2)
@@ -3233,6 +3459,7 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   plotHeight <- nRow * 600
   plot <- createJaspPlot(width = plotWidth, height = plotHeight,
                          title = gettextf("Probability plot against %1$s distribution", distributionTitle))
+  plot$info <- gettext("Plots the data against a theoretical distribution in such a way that the plotted points should form approximately a straight line.")
   if (((options[["nullDistribution"]] == "lognormal") || options[["nullDistribution"]] == "weibull"
        || options[["nullDistribution"]] == "3ParameterLognormal"|| options[["nullDistribution"]] == "3ParameterWeibull") &&
       any(na.omit(unlist(dataset[measurements])) < 0)) {
@@ -3245,15 +3472,17 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     plot$setError(plotList[1])
     return(plot)
   }
-  # if number of plots is odd, add an empty plot at the end
+  # Preserve the empty grid cell for both static and interactive plots.
   if (nStages > 1 && nStages %% 2 != 0)
-    plotList[[nStages + 1]] <- ggplot2::ggplot() + ggplot2::theme_void()
+    plotList[nStages + 1] <- list(NULL)
   plotMat <- matrix(plotList, ncol = nCol, nrow = nRow, byrow = TRUE)
   plot$plotObject <- jaspGraphs::ggMatrixPlot(plotMat)
   return(plot)
 }
 
-.qcObservedVarcov <- function(logdensity, X, parms, mle) {
+# stepScale: typical size of each parameter. The finite-difference steps of the Hessian are 0.001, or 1% of stepScale
+# for parameters of size 0.01 or less: a fixed step of 0.001 crosses sigma = 0 when the data vary on the order of 0.001
+.qcObservedVarcov <- function(logdensity, X, parms, mle, stepScale) {
   mle <- unlist(mle)
 
   if (!all(parms %in% names(mle))) {
@@ -3273,7 +3502,7 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     -sum(ll)
   }
 
-  hessian <- stats::optimHess(par = mle, fn = negLogLik)
+  hessian <- stats::optimHess(par = mle, fn = negLogLik, control = list(ndeps = ifelse(stepScale > 0.01, 0.001, 0.01 * stepScale)))
 
   if (anyNA(hessian) || any(!is.finite(hessian)))
     stop(gettext("Could not compute variance-covariance matrix: Hessian contains invalid values."), call. = FALSE)
@@ -3284,21 +3513,60 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   list(varcov = varcov)
 }
 
+# Inverse observed information of the Weibull log-likelihood at (shape, scale), in closed form. A finite-difference
+# Hessian needs steps that are small relative to the width of the likelihood; in the scale that width is about
+# scale / (shape * sqrt(n)), so data that vary little relative to their location (high shape) need steps no fixed
+# size provides.
+.qcWeibullObservedVarcov <- function(data, shape, scale) {
+  n      <- length(data)
+  z      <- data / scale
+  zShape <- z^shape
+  logZ   <- log(z)
+  crossInformation <- (n - sum(zShape) - shape * sum(zShape * logZ)) / scale
+  information <- matrix(c(n / shape^2 + sum(zShape * logZ^2), crossInformation,
+                          crossInformation, shape * ((shape + 1) * sum(zShape) - n) / scale / scale), nrow = 2)
+
+  invalidMessage <- gettext("Could not compute variance-covariance matrix: Hessian contains invalid values.")
+  if (!all(is.finite(information)) || any(diag(information) <= 0))
+    stop(invalidMessage, call. = FALSE)
+
+  # The scale and shape entries differ by a factor of about shape^4 / scale^2, which makes solve() report a singular
+  # matrix for small units or a high shape (from a shape of about 1e4 for a scale of 1); inverting the correlation
+  # form depends only on the correlation of the estimates.
+  inverseSd <- 1 / sqrt(diag(information))
+  scaling <- outer(inverseSd, inverseSd)
+  correlation <- information * scaling
+  if (abs(correlation[1, 2]) >= 1) # not positive definite, so there are no valid variances
+    stop(invalidMessage, call. = FALSE)
+
+  varcov <- solve(correlation) * scaling
+  dimnames(varcov) <- list(c("shape", "scale"), c("shape", "scale"))
+
+  list(varcov = varcov)
+}
+
 .qcProbabilityPlotObject <- function(options, dataset, measurements, stages) {
+  supportError <- .qcProbabilityPlotSupportError(options[["nullDistribution"]])
+  if (!is.null(supportError))
+    stop(supportError, call. = FALSE)
+
+  domainError <- .qcFitDomainError(options[["nullDistribution"]], unlist(dataset[measurements]))
+  if (!is.null(domainError))
+    stop(domainError, call. = FALSE)
+
   if (identical(stages, "")) {
     nStages <- 1
     dataset[["stage"]] <- 1
     stages <- "stage"
   } else if (!identical(stages, "")) {
-    nStages <- length(unique(dataset[[stages]]))
+    nStages <- .qcNumberOfStages(dataset[[stages]])
   }
   plotList <- list()
   for (i in seq_len(nStages)) {
-    stage <- unique(dataset[[stages]])[i]
-    dataCurrentStage <- dataset[which(dataset[[stages]] == stage), ][!names(dataset) %in% stages]
+    stage <- .qcStageValue(dataset[[stages]], i)
+    dataCurrentStage <- dataset[.qcStageRows(dataset[[stages]], i), ][!names(dataset) %in% stages]
     dataCurrentStage <- as.vector(na.omit(unlist(dataCurrentStage[measurements])))
     dataCurrentStage <- dataCurrentStage[order(dataCurrentStage)]
-    label_x <- dataCurrentStage
     n <- length(dataCurrentStage)
 
     # Method for rank
@@ -3314,11 +3582,11 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
 
     DisByUser <- options[["nullDistribution"]]
 
-    y <- y_funs[[DisByUser, 'y']](p)
+    yTransform <- y_funs[[DisByUser, 'y']]
+    y <- yTransform(p)
 
     # Quantities
     pSeq <- seq(0.001, 0.999, 0.001)
-    ticks <- c(0.1, 1, 5, seq(10, 90, 10), 95, 99, 99.9)
 
     # Initialize variance variables (used for confidence band computation)
     varMu <- varSigma <- covarMuSigma <- NA
@@ -3330,8 +3598,12 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     # Computing according to the distribution
     if (options[["nullDistribution"]] == "normal") {
       lpdf <- quote(-log(sigma) - 0.5 / sigma ^ 2 * (x - mu) ^ 2)
-      matrix <- try(.qcObservedVarcov(logdensity = lpdf, X = dataCurrentStage, parms = c("mu", "sigma"),
-                                     mle = c(mean(dataCurrentStage), sd(dataCurrentStage))))
+      # finite-difference Hessian on standardized data, so that the steps fit any spread (small or large std. dev.);
+      # the (co)variances of mu and sigma scale with spread^2
+      center <- mean(dataCurrentStage)
+      spread <- .qcSpread(dataCurrentStage)
+      matrix <- try(.qcObservedVarcov(logdensity = lpdf, X = (dataCurrentStage - center) / spread, parms = c("mu", "sigma"),
+                                     mle = c(0, sd(dataCurrentStage) / spread), stepScale = c(1, sd(dataCurrentStage) / spread)))
       # Gracefully handle confidence band computation failure
       if (jaspBase::isTryError(matrix)) {
         hasConfidenceBands <- FALSE
@@ -3339,9 +3611,9 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
         varSigma <- NA
         covarMuSigma <- NA
       } else {
-        varMu <- matrix$varcov[1, 1]
-        varSigma <- matrix$varcov[2,2]
-        covarMuSigma <- matrix$varcov[1, 2]
+        varMu <- matrix$varcov[1, 1] * spread^2
+        varSigma <- matrix$varcov[2,2] * spread^2
+        covarMuSigma <- matrix$varcov[1, 2] * spread^2
       }
       zp <- qnorm(p = pSeq)
       zalpha <- qnorm(0.975)
@@ -3351,9 +3623,6 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
         percentileLower <- percentileEstimate - zalpha * sqrt(varPercentile)
         percentileUpper <- percentileEstimate + zalpha * sqrt(varPercentile)
       }
-      yBreaks <- qnorm(ticks / 100)
-      xBreaks <- label_x <- jaspGraphs::getPrettyAxisBreaks(dataCurrentStage)
-      xLimits <- range(xBreaks)
     } else if (options[["nullDistribution"]] == "lognormal") {
       fit <- try(EnvStats::elnorm(dataCurrentStage))
       if (jaspBase::isTryError(fit)) {
@@ -3362,7 +3631,12 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       meanlog <- as.numeric(fit$parameters[1])
       sdlog <- as.numeric(fit$parameters[2])
       lpdf <- quote(log(1/(sqrt(2*pi)*x*sdlog) * exp(-(log(x)- meanlog)^2/(2*sdlog^2))))
-      matrix <- try(.qcObservedVarcov(logdensity = lpdf, X = dataCurrentStage, parms = c("meanlog", "sdlog"), mle = fit$parameters))
+      # finite-difference Hessian on exp(standardized log data), so that the steps fit any sdlog;
+      # the (co)variances of meanlog and sdlog scale with spread^2
+      center <- mean(log(dataCurrentStage))
+      spread <- .qcSpread(log(dataCurrentStage))
+      matrix <- try(.qcObservedVarcov(logdensity = lpdf, X = exp((log(dataCurrentStage) - center) / spread), parms = c("meanlog", "sdlog"),
+                                     mle = c((meanlog - center) / spread, sdlog / spread), stepScale = c(1, sdlog / spread)))
       # Gracefully handle confidence band computation failure
       if (jaspBase::isTryError(matrix)) {
         hasConfidenceBands <- FALSE
@@ -3370,9 +3644,9 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
         varsdlog <- NA
         covarSS <- NA
       } else {
-        varmeanlog <- matrix$varcov[1, 1]
-        varsdlog <- matrix$varcov[2,2]
-        covarSS <- matrix$varcov[1, 2]
+        varmeanlog <- matrix$varcov[1, 1] * spread^2
+        varsdlog <- matrix$varcov[2,2] * spread^2
+        covarSS <- matrix$varcov[1, 2] * spread^2
       }
       zp <- qnorm(p = pSeq)
       zalpha <- qnorm(0.975)
@@ -3382,16 +3656,10 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
         percentileLower <- exp( log(percentileEstimate) - zalpha * (sqrt(varPercentile)/percentileEstimate))
         percentileUpper <- exp(log(percentileEstimate) + zalpha * (sqrt(varPercentile)/percentileEstimate))
       }
-      yBreaks <- qnorm(ticks / 100)
-      dataCurrentStage <- log(label_x)
+      dataCurrentStage <- log(dataCurrentStage)
       percentileEstimate <- log(percentileEstimate)
       percentileLower <- log(percentileLower)
       percentileUpper <- log(percentileUpper)
-      labelFrame <- data.frame(labs = label_x, value = dataCurrentStage)
-      index <- c(1,jaspGraphs::getPrettyAxisBreaks(1:nrow(labelFrame), 4)[-1])
-      xBreaks <- labelFrame[index,2]
-      label_x <- labelFrame[index,1]
-      xLimits <- c(min(xBreaks) * 0.8, max(xBreaks) * 1.2)
     } else if (options[["nullDistribution"]] == "weibull") {
       fit_Weibull <- try(.distributionParameters(dataCurrentStage, distribution = "weibull", fix.arg = NULL))
       if (jaspBase::isTryError(fit_Weibull)) {
@@ -3399,8 +3667,7 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       }
       shape <- as.numeric(fit_Weibull[["beta"]])
       scale <- as.numeric(fit_Weibull[["theta"]])
-      lpdf <- quote(log(shape) - shape * log(scale) + shape * log(x) - (x/scale)^shape)
-      matrix <- try(.qcObservedVarcov(logdensity = lpdf, X = dataCurrentStage, parms = c("shape", "scale"), mle = c("shape" = shape, "scale" = scale)))
+      matrix <- try(.qcWeibullObservedVarcov(dataCurrentStage, shape, scale))
       # Gracefully handle confidence band computation failure
       if (jaspBase::isTryError(matrix)) {
         hasConfidenceBands <- FALSE
@@ -3413,29 +3680,30 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
         covarSS <- matrix$varcov[1,2]
       }
       zp <- log(-1*log(1-pSeq))
-      zalpha <- log(-1*log(1-0.975))
+      zalpha <- qnorm(0.975) # normal critical value for log percentile (delta method), not the Weibull axis transform
       percentileEstimate <- scale * (- log(1 - pSeq))^(1/shape)
       if (hasConfidenceBands) {
         varPercentile <- (percentileEstimate^2 / scale^2) * varScale + (percentileEstimate^2/shape^4)*zp^2*varShape - 2*((zp*percentileEstimate^2) / (scale * shape^2))*covarSS
         percentileLower <- exp(log(percentileEstimate) - zalpha * (sqrt(varPercentile)/percentileEstimate))
         percentileUpper <- exp(log(percentileEstimate) + zalpha * (sqrt(varPercentile)/percentileEstimate))
       }
-      yBreaks <- log(-1*log(1-(ticks / 100)))
-      dataCurrentStage <- log(label_x)
+      dataCurrentStage <- log(dataCurrentStage)
       percentileEstimate <- log(percentileEstimate)
       percentileLower <- log(percentileLower)
       percentileUpper <- log(percentileUpper)
-      labelFrame <- data.frame(labs = label_x, value = dataCurrentStage)
-      index <- c(1,jaspGraphs::getPrettyAxisBreaks(1:nrow(labelFrame), 4)[-1])
-      xBreaks <- labelFrame[index,2]
-      label_x <- labelFrame[index,1]
-      xLimits <- c(min(xBreaks) * 0.8, max(xBreaks) * 1.2)
     }
     data1 <- data.frame(x = dataCurrentStage, y = y)
-    yLimits <- range(yBreaks)
-    label_x <- round(label_x, .numDecimals)
+    lineData <- data.frame(zp = zp, percentileEstimate = percentileEstimate)
+    if (hasConfidenceBands) {
+      bandData <- data.frame(zp = zp, percentileLower = percentileLower, percentileUpper = percentileUpper)
+    }
+    xAxis <- .qcProbabilityPlotXAxis(dataCurrentStage, logarithmic = DisByUser != "normal", decimals = .numDecimals)
+    yLabels <- c(0.1, 1, 5, seq(10, 90, 10), 95, 99, 99.9)
+    yBreaks <- yTransform(yLabels / 100)
+    # Keep extreme observations even when they fall outside the labelled percentages.
+    yLimits <- range(yBreaks, y)
     p <- ggplot2::ggplot() +
-      ggplot2::geom_line(ggplot2::aes(y = zp, x = percentileEstimate), na.rm = TRUE) +
+      ggplot2::geom_line(data = lineData, ggplot2::aes(y = zp, x = percentileEstimate), na.rm = TRUE) +
       jaspGraphs::geom_point(data = data1, ggplot2::aes(x = x, y = y), na.rm = TRUE)
 
     if (options[["probabilityPlotGridLines"]])
@@ -3444,14 +3712,23 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
       p <- p + ggplot2::ggtitle(stage) + ggplot2::theme(plot.title = ggplot2::element_text(face = "bold"))
     # Add confidence bands only if variance-covariance computation succeeded
     if (hasConfidenceBands) {
-      p <- p + ggplot2::geom_line(ggplot2::aes(y = zp, x = percentileLower), col = "darkred", linetype = "dashed", na.rm = TRUE) +
-        ggplot2::geom_line(ggplot2::aes(y = zp, x = percentileUpper), col = "darkred", linetype = "dashed", na.rm = TRUE)
+      p <- p + ggplot2::geom_line(data = bandData, ggplot2::aes(y = zp, x = percentileLower), col = "darkred",
+                                  linetype = "dashed", na.rm = TRUE) +
+        ggplot2::geom_line(data = bandData, ggplot2::aes(y = zp, x = percentileUpper), col = "darkred",
+                           linetype = "dashed", na.rm = TRUE)
     }
     p <- p +
-      ggplot2::scale_x_continuous(gettext("Measurement"), breaks = xBreaks, limits = xLimits, labels = label_x) +
-      ggplot2::scale_y_continuous(gettext('Percent'), labels = ticks, breaks = yBreaks, limits = yLimits) +
+      ggplot2::scale_x_continuous(gettext("Measurement"), breaks = xAxis$breaks, limits = xAxis$limits,
+                                  labels = xAxis$labels) +
+      ggplot2::scale_y_continuous(gettext("Percent"), breaks = yBreaks, limits = yLimits, labels = yLabels) +
       jaspGraphs::geom_rangeframe() +
       jaspGraphs::themeJaspRaw()
+    # The rightmost label is centred at the end of the axis and can extend beyond the panel.
+    lastLabelChars <- nchar(tail(xAxis$labels, 1L))
+    if (lastLabelChars > 6L) {
+      halfLabelWidth <- lastLabelChars * jaspGraphs::getGraphOption("fontsize") / 4
+      p <- p + ggplot2::theme(plot.margin = ggplot2::margin(r = halfLabelWidth))
+    }
     plotList[[i]] <- p
   }
   return(plotList)
@@ -3486,11 +3763,93 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   n <- length(x)
   i <- rank(x)
   p <- (i) / (n)
+  # A unique largest observation gets p = 1, which has no finite plotting position. Place it at 90% of the distance
+  # between the prior p (0 if n = 1) and 1, i.e. (n - 0.1) / n without ties. A tied maximum has an average rank below
+  # n, so p < 1 and nothing changes.
+  isLargest    <- p == 1
+  pPrior       <- max(0, p[!isLargest])
+  p[isLargest] <- pPrior + 0.9 * (1 - pPrior)
   return(p)
 }
 
 .qcWeibull <- function(p) {
   return(log(-log(1 - p)))
+}
+
+# Keep the usual precision unless distinct tick values would have the same label.
+.qcProbabilityTickLabels <- function(values, decimals) {
+  labels <- .controlChartLabelValue(values, decimals)
+  distinct <- !duplicated(values)
+  if (!anyDuplicated(labels[distinct]))
+    return(labels)
+
+  # Seventeen significant digits distinguish any two finite double-precision values.
+  for (digits in 4:17) {
+    labels <- sprintf("%.*g", digits, values)
+    if (!anyDuplicated(labels[distinct]))
+      break
+  }
+  return(labels)
+}
+
+.qcProbabilityPlotXAxis <- function(x, logarithmic, decimals) {
+  if (logarithmic) {
+    # x is on the log scale: choose round ticks on the measurement scale (pretty breaks of log(x) gave e.g. 2.718, 3.32)
+    breaks <- .qcLogAxisBreaks(exp(x))
+    # the ticks that bracket the data can lie far beyond it on the log scale, so keep the ticks within (or close to) the
+    # data; the limits always include the data, so no value is dropped by a rounding error of exp/log
+    dataRange <- range(x, na.rm = TRUE)
+    margin <- 0.15 * diff(dataRange) + 1e-9 # a bracketing tick this close to the data is kept, so the axis line reaches it
+    inside <- log(breaks) >= dataRange[1] - margin & log(breaks) <= dataRange[2] + margin
+    if (sum(inside) >= 2L)
+      breaks <- breaks[inside]
+    labels <- .qcProbabilityTickLabels(breaks, decimals)
+    limits <- range(log(breaks), dataRange)
+    # equally spaced ticks bunch up at the top of a log axis: leave out a tick whose label would touch the previous one
+    # (the axis is taken to hold about 40 characters, as in the smaller report panels)
+    charWidth <- diff(limits) / 40
+    keep <- 1L
+    for (i in seq_along(breaks)[-1L]) {
+      last <- keep[length(keep)]
+      if (log(breaks[i]) - log(breaks[last]) >= charWidth * ((nchar(labels[i]) + nchar(labels[last])) / 2 + 1))
+        keep <- c(keep, i)
+    }
+    return(list(breaks = log(breaks[keep]), labels = labels[keep], limits = limits))
+  }
+  breaks <- jaspGraphs::getPrettyAxisBreaks(x)
+  labels <- .qcProbabilityTickLabels(breaks, decimals)
+  if (length(labels) > 4L && any(nchar(labels) > 9L)) {
+    breaks <- jaspGraphs::getPrettyAxisBreaks(x, n = 3)
+    labels <- .qcProbabilityTickLabels(breaks, decimals)
+  }
+  return(list(breaks = breaks, labels = labels, limits = range(breaks)))
+}
+
+# Round positive ticks that cover the (positive) values, for an axis drawn on the log scale: pretty, equally spaced
+# values when the data lie within a factor 10, otherwise 1, 2, 5 per decade (only the powers of 10 for many decades).
+.qcLogAxisBreaks <- function(values) {
+  # shrink the range by a rounding error, so that data on a round value (e.g. 10 after exp(log(10))) end on that tick
+  dataRange <- range(values[is.finite(values) & values > 0]) * c(1 + 1e-9, 1 - 1e-9)
+  oneTwoFive <- function(decades) sort(as.vector(outer(c(1, 2, 5), 10^decades)))
+  candidates <- oneTwoFive(seq(floor(log10(dataRange[1])) - 1, ceiling(log10(dataRange[2]))))
+  if (dataRange[2] / dataRange[1] <= 10) {
+    breaks <- pretty(dataRange)
+    breaks <- breaks[breaks > 0]
+    if (min(breaks) > dataRange[1]) # pretty() started at 0: begin at the round value below the data instead
+      breaks <- c(max(candidates[candidates <= dataRange[1]]), breaks)
+    return(breaks)
+  }
+  breaks <- candidates[candidates >= max(candidates[candidates <= dataRange[1]]) &
+                       candidates <= min(candidates[candidates >= dataRange[2]])]
+  if (length(breaks) > 8L) {
+    decades <- seq(floor(log10(dataRange[1])), ceiling(log10(dataRange[2])))
+    breaks <- 10^decades
+    if (length(breaks) > 8L)
+      breaks <- 10^decades[seq(1, length(decades), by = 2)]
+    if (max(breaks) < dataRange[2])
+      breaks <- c(breaks, max(breaks) * 100)
+  }
+  return(breaks)
 }
 
 # Functions for distribution plot section ####
@@ -3515,13 +3874,14 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   if (identical(stages, "")) {
     nStages <- 1
   } else if (!identical(stages, "")) {
-    nStages <- length(unique(dataset[[stages]]))
+    nStages <- .qcNumberOfStages(dataset[[stages]])
   }
   nCol <- if (nStages > 1) 2 else 1
   nRow <- ceiling(nStages/2)
   plotWidth <- nCol * 600
   plotHeight <- nRow * 400
   plot <- createJaspPlot(title = gettext("Histogram"), width = plotWidth, height = plotHeight)
+  plot$info <- gettext("Plots the frequency of the values in classes. A histogram is a graphical representation of data points organized into user-specified ranges. Similar in appearance to a bar graph, the histogram condenses a data series into an easily interpreted visual by taking many data points and grouping them into logical classes or bins.")
   plot$dependOn(c(
     "histogram", "histogramDensityLine", "histogramBinNumber",
     "report", "nullDistribution", "histogramBinBoundaryDirection",
@@ -3545,14 +3905,18 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     plot$setError(gettext("Dataset contains negative numbers. Could not overlay the selected distribution."))
     return()
   }
-  if (nStages > 1 && (length(unique(na.omit(dataset)[[stages]])) < nStages)) {
+  if (nStages > 1 && .qcAnyStageWithoutMeasurements(dataset, stages, measurements)) {
     plot$setError(gettext("At least one of the stages contains no valid measurements."))
     return()
   }
-  plotList <- .qcDistributionPlotObject(options, dataset, measurements, stages)
-  # if number of plots is odd, add an empty plot at the end
+  plotList <- try(.qcDistributionPlotObject(options, dataset, measurements, stages))
+  if (jaspBase::isTryError(plotList)) {
+    plot$setError(.extractErrorMessage(plotList))
+    return()
+  }
+  # Preserve the empty grid cell for both static and interactive plots.
   if (nStages > 1 && nStages %% 2 != 0)
-    plotList[[nStages + 1]] <- ggplot2::ggplot() + ggplot2::theme_void()
+    plotList[nStages + 1] <- list(NULL)
   plotMat <- matrix(plotList, ncol = nCol, nrow = nRow, byrow = TRUE)
   plot$plotObject <- jaspGraphs::ggMatrixPlot(plotMat)
 }
@@ -3563,12 +3927,12 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     dataset[["stage"]] <- 1
     stages <- "stage"
   } else if (!identical(stages, "")) {
-    nStages <- length(unique(dataset[[stages]]))
+    nStages <- .qcNumberOfStages(dataset[[stages]])
   }
   plotList <- list()
   for (i in seq_len(nStages)) {
-    stage <- unique(dataset[[stages]])[i]
-    dataCurrentStage <- dataset[which(dataset[[stages]] == stage), ][!names(dataset) %in% stages]
+    stage <- .qcStageValue(dataset[[stages]], i)
+    dataCurrentStage <- dataset[.qcStageRows(dataset[[stages]], i), ][!names(dataset) %in% stages]
     dataCurrentStage <- as.vector(na.omit(unlist(dataCurrentStage[, measurements]))) # the distribution fitting functions complain if this is not explicitly a vector
     nBins <- options[["histogramBinNumber"]]
     n <- length(dataCurrentStage)
@@ -3628,7 +3992,7 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
         densDf <- .qcDensityCurveData(dlogis, list(location = location, scale = scale), xGrid, "logisticDist")
         legendLabel <- gettext("Logistic dist.")
       } else if(options[['nullDistribution']]  == "loglogistic") {
-        fitLoglogis <- .distributionParameters(dataCurrentStage, distribution = "logistic", fix.arg = NULL)
+        fitLoglogis <- .distributionParameters(dataCurrentStage, distribution = "loglogistic", fix.arg = NULL)
         shape <- 1/fitLoglogis[["theta"]]
         scale <- exp(fitLoglogis[["beta"]])
         densDf <- .qcDensityCurveData(flexsurv::dllogis, list(shape = shape, scale = scale), xGrid, "loglogisticDist")
@@ -3658,6 +4022,12 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     plotList[[i]] <- p
   }
   return(plotList)
+}
+
+# Standard normal quantile z with pnorm(z) = pBelow = 1 - pAbove, taken from the smaller tail: the other tail
+# probability can round to 1 (e.g. P(X <= USL) of a highly capable process), which would give an infinite z
+.pcNormalQuantileFromTails <- function(pBelow, pAbove) {
+  if (isTRUE(pAbove < pBelow)) qnorm(pAbove, lower.tail = FALSE) else qnorm(pBelow)
 }
 
 .pcTableFormatNumbers <- function(number) {
@@ -3693,7 +4063,9 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   dataset <- tidyr::pivot_longer(dataset, tidyr::all_of(measurements))
 
   x <- dataset[["value"]]
-  group <- dataset[["name"]]
+  # each row is one subgroup: Box-Cox (auto) pools the variation within subgroups;
+  # with subgroup size 1 (individuals) there is no grouping, so the overall variation is used
+  group <- if (length(measurements) > 1) as.factor(dataset[["id"]]) else NULL
   lambda <- options[["dataTransformationLambda"]]
   shift <- options[["dataTransformationShift"]]
   method <- options[["dataTransformationMethod"]]
@@ -3701,8 +4073,11 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
 
   dataset[["value"]] <- switch(
     options[["dataTransformation"]],
-    boxCox = jaspBase::BoxCox(x, lambda=lambda, shift=shift, continuityAdjustment=ca),
-    boxCoxAuto = jaspBase::BoxCoxAuto(x, predictor=as.factor(group), shift=shift, method=method, continuityAdjustment=ca),
+    boxCox = .qcBoxCoxKeepOrder(jaspBase::BoxCox(x, lambda=lambda, shift=shift, continuityAdjustment=ca), lambda=lambda, continuityAdjustment=ca),
+    boxCoxAuto = {
+      y <- jaspBase::BoxCoxAuto(x, predictor=group, shift=shift, method=method, continuityAdjustment=ca)
+      .qcBoxCoxKeepOrder(y, lambda=attr(y, "lambda"), continuityAdjustment=ca)
+    },
     yeoJohnson = jaspBase::YeoJohnson(x, lambda=lambda),
     yeoJohnsonAuto = jaspBase::YeoJohnsonAuto(x),
     johnson = jaspBase::Johnson(x)
@@ -3743,10 +4118,11 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     if (any(specs + shift <= 0))
       stop(gettextf("Some specification limits or target value are outside of the support of the Box-Cox transform. The lower bound of the Box-Cox transform is -shift (%1$f).", -shift))
 
-    specs <- BoxCox(specs, lambda=lambda, shift=shift, continuityAdjustment=options[["dataTransformationContinuityAdjustment"]])
+    ca <- options[["dataTransformationContinuityAdjustment"]]
+    specs <- .qcBoxCoxKeepOrder(jaspBase::BoxCox(specs, lambda=lambda, shift=shift, continuityAdjustment=ca), lambda=lambda, continuityAdjustment=ca)
   } else if(options[["dataTransformation"]] %in% c("yeoJohnson", "yeoJohnsonAuto")) {
     lambda <- if(options[["dataTransformation"]] == "yeoJohnson") options[["dataTransformationLambda"]] else parameters[["lambda"]]
-    specs <- YeoJohnson(specs, lambda=lambda)
+    specs <- jaspBase::YeoJohnson(specs, lambda=lambda)
   } else if (options[["dataTransformation"]] == "johnson") {
     args <- parameters[["params"]]
     args[["x"]] <- specs
@@ -3781,6 +4157,14 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   return(as.list(specs))
 }
 
+.qcBoxCoxKeepOrder <- function(y, lambda, continuityAdjustment) {
+  # without the continuity adjustment, y = x^lambda is decreasing for lambda < 0, which would swap the roles of
+  # the lower and upper specification limits; negating keeps the order (as (x^lambda - 1) / lambda does)
+  if (lambda < 0 && !continuityAdjustment)
+    y <- -y
+  return(y)
+}
+
 .qcFillTransformOutput <- function(container, options, parameters) {
   container[["formula"]] <- .qcTransformFormula(options, parameters)
   container[["table"]] <- .qcTransformTable(options, parameters)
@@ -3795,6 +4179,8 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     if (shift == 0) {
       if (lambda == 0) {
         formula <- r"(y = \ln(x))"
+      } else if (!options[["dataTransformationContinuityAdjustment"]] && lambda < 0) {
+        formula <- r"(y = -x^\lambda)"
       } else if (!options[["dataTransformationContinuityAdjustment"]]) {
         formula <- r"(y = x^\lambda)"
       } else {
@@ -3803,6 +4189,8 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
     } else {
       if (lambda == 0) {
         formula <- r"(y = \ln(x + \text{shift}))"
+      } else if (!options[["dataTransformationContinuityAdjustment"]] && lambda < 0) {
+        formula <- r"(y = -(x+\text{shift})^\lambda)"
       } else if (!options[["dataTransformationContinuityAdjustment"]]) {
         formula <- r"(y = (x+\text{shift})^\lambda)"
       } else {
@@ -3915,4 +4303,50 @@ processCapabilityStudies <- function(jaspResults, dataset, options) {
   # - those that have only fixed parameters (Box-Cox and Yeo-Johnson with manually fixed params)
   # - Box-Cox auto (normalizes within groups, not across groups)
   return(options[["dataTransformation"]] %in% c("none", "boxCox", "boxCoxAuto", "yeoJohnson"))
+}
+
+
+# Help texts (shown in the help of the analysis through the `info` of the output elements)
+.infoProcessSummary <- function() {
+  gettext("Only displayed if one or both specification limits are filled in. Produces a table of statistics consisting of the lower specification limit, target, upper specification limit, sample size, overall average, overall (total) standard deviation, and the within (subgroup) standard deviation. The within standard deviation is estimated according to the selected method (R-bar, S-bar, or Pooled). The pooled standard deviation is a common default for capability analysis and is the most efficient estimate of the within-subgroup variation, especially for larger or unequal subgroups.")
+}
+
+.infoCapabilityWithin <- function() {
+  paste(
+    gettext("The Cp and its confidence interval, CpL, CpU, and Cpk and its confidence interval."),
+    gettext("Process capability is determined by the variation that comes from common causes. It generally represents the best (potential) performance of the process. This is demonstrated when the process is being operated in a state of statistical control regardless of the specifications [1]."),
+    gettext("The capability index Cp compares the process capability to the maximum allowable variation as indicated by the tolerance. Cp is not impacted by the process location. This index can be calculated only for bilateral (two-sided) tolerances; it has no meaning for the one-sided situation (unilateral tolerance, with only one specification limit)."),
+    gettext("The capability index Cpk takes the process location as well as the capability into account. Cpk will always be less than or equal to Cp. Z (ST) is equal to 3 * Cpk and corresponds to the distance of the process mean to the nearest bound in standard deviation units. Z.bench (ST) is the short-term sigma level computed from the total expected defect probability across both specification limits (based on the within standard deviation), i.e., the standard normal quantile of one minus that probability. It equals Z (ST) only for one-sided tolerances; for two-sided tolerances it is smaller because both tails contribute."),
+    gettext("Note: capability study reports contain meaningless numbers if processes are not in a state of statistical control."),
+    sep = "\n\n"
+  )
+}
+
+.infoPerformanceTotal <- function() {
+  paste(
+    gettext("The Pp and its confidence interval, PpL, PpU, Ppk and its confidence interval, and Cpm and its confidence interval."),
+    gettext("Process performance is the overall output of the process and how it relates to the requirements (defined by specifications)."),
+    gettext("The performance index Pp compares the process performance to the maximum allowable variation as indicated by the tolerance [1]. Pp is not impacted by the process location. This index can be calculated only for bilateral (two-sided) tolerances; it has no meaning for the one-sided situation (unilateral tolerance, with only one specification limit)."),
+    gettext("The performance index Ppk takes the process location as well as the performance into account. Ppk will always be less than or equal to Pp. Z (LT) is equal to 3 * Ppk and corresponds to the distance of the process mean to the nearest bound in standard deviation units. Z.bench (LT) is the long-term sigma level computed from the total expected defect probability across both specification limits (based on the overall standard deviation), i.e., the standard normal quantile of one minus that probability. It equals Z (LT) only for one-sided tolerances; for two-sided tolerances it is smaller because both tails contribute."),
+    gettext("The Cpm index indicates how well the process can produce within specifications. Its calculation is similar to Cp, except that the standard deviation is calculated using the target value instead of the mean. The larger the Cpm, the more likely the process will produce output that meets specifications and is close to the target value."),
+    sep = "\n\n"
+  )
+}
+
+.infoNonConformance <- function() {
+  paste(
+    gettext("The observed ppm outside the specification limits, and the expected ppm outside the specification limits based on the overall standard deviation and on the within standard deviation."),
+    paste0("- ", c(
+      gettext("ppm < LSL for observed performance is the actual number of parts per million (ppm) that have measurements that are less than the lower specification limit (LSL)."),
+      gettext("ppm > USL for observed performance is the actual number of parts per million (ppm) that have measurements that are greater than the upper specification limit (USL)."),
+      gettext("ppm total for observed performance is the actual number of parts per million (ppm) that have measurements that are outside the specification limits. ppm total equals the sum of ppm < LSL and ppm > USL."),
+      gettext("ppm < LSL for expected overall performance is the expected number of parts per million (ppm) that have measurements that are less than the lower specification limit (LSL). Expected overall performance values are calculated using the overall standard deviation. It is 1,000,000 times the probability that the measurement of a randomly selected part from the overall process distribution is less than LSL."),
+      gettext("ppm > USL for expected overall performance is the expected number of parts per million (ppm) that have measurements that are greater than the upper specification limit (USL). Expected overall performance values are calculated using the overall standard deviation. It is 1,000,000 times the probability that the measurement of a randomly selected part from the overall process distribution is greater than USL."),
+      gettext("ppm total for expected overall performance is the expected number of parts per million (ppm) that are outside the specification limits. Expected overall performance values are calculated using the overall standard deviation. It is 1,000,000 times the probability that the measurement of a randomly selected part from the overall process distribution is outside the specification limits."),
+      gettext("ppm < LSL for expected within performance is the expected number of parts per million (ppm) that have measurements that are less than the lower specification limit (LSL). Expected within performance values are calculated using the within-subgroup standard deviation. It is 1,000,000 times the probability that the measurement of a randomly selected part from the within-subgroup process distribution is less than LSL."),
+      gettext("ppm > USL for expected within performance is the expected number of parts per million (ppm) that have measurements that are greater than the upper specification limit (USL). Expected within performance values are calculated using the within-subgroup standard deviation. It is 1,000,000 times the probability that the measurement of a randomly selected part from the within-subgroup process distribution is greater than USL."),
+      gettext("ppm total for expected within performance is the expected number of parts per million (ppm) that are outside the specification limits. Expected within performance values are calculated using the within-subgroup standard deviation. It is 1,000,000 times the probability that the measurement of a randomly selected part from the within-subgroup process distribution is outside the specification limits.")
+    ), collapse = "\n"),
+    sep = "\n"
+  )
 }

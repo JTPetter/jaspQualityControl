@@ -1,5 +1,5 @@
 #' @export
-timeWeightedCharts <- function(jaspResults, dataset, options) {
+timeWeightedChartsInternal <- function(jaspResults, dataset, options) {
   wideFormat <- (options[["dataFormat"]] == "wideFormat")
   # In wide format we have one subgroup per row, else we need a either a grouping variable or later specify subgroup size manually
   if (wideFormat) {
@@ -56,14 +56,18 @@ timeWeightedCharts <- function(jaspResults, dataset, options) {
     plotNotes <- ""
     if (!identical(stages, "")) {
       if ((!wideFormat && options[["subgroupSizeType"]] == "manual" &&
-           any(lapply(split(dataset[[stages]], ceiling(seq_along(dataset[[stages]])/options[["manualSubgroupSizeValue"]])), FUN = function(x)length(unique(x))) > 1)) ||
+           any(lapply(split(dataset[[stages]], ceiling(seq_along(dataset[[stages]])/options[["manualSubgroupSizeValue"]])), FUN = function(x)length(unique(na.omit(x)))) > 1)) ||
           (!wideFormat && options[["subgroupSizeType"]] == "groupingVariable" &&
            any(table(dplyr::count(dataset, dplyr::across(dplyr::all_of(c(stages, subgroupVariable))))[[subgroupVariable]]) > 1))) {
         plotNotes <- paste0(plotNotes, gettext("One or more subgroups are assigned to more than one stage, only first stage is considered.<br>"))
       }
       if (anyNA(dataset[[stages]])) {
         nDroppedStageRows <- sum(is.na(dataset[[stages]]))
-        dataset <- dataset[!is.na(dataset[[stages]]),]
+        if (!wideFormat && options[["subgroupSizeType"]] == "manual") {
+          dataset <- .removeObservationsWithoutStageManualSubgroups(dataset, measurements, stages, options[["manualSubgroupSizeValue"]])
+        } else {
+          dataset <- dataset[!is.na(dataset[[stages]]),]
+        }
         removalType <- if (wideFormat) "subgroup(s)" else "observation(s)"
         plotNotes <- paste0(plotNotes, gettextf("Removed %1$i %2$s that were not assigned to any stage.<br>", nDroppedStageRows, removalType))
       }
@@ -153,9 +157,9 @@ timeWeightedCharts <- function(jaspResults, dataset, options) {
 
     plots <- list()
     if (options[["cumulativeSumChart"]])
-      plots[["cusum"]] <- cusumChart[["plot"]]$plotObject
+      plots[["cusum"]] <- .timeWeightedReportChart(cusumChart, gettext("Cumulative sum chart"))
     if (options[["exponentiallyWeightedMovingAverageChart"]])
-      plots[["ewma"]] <- ewmaPlot[["plot"]]$plotObject
+      plots[["ewma"]] <- .timeWeightedReportChart(ewmaPlot, gettext("Exponentially weighted moving average chart"))
     reportPlotObject <- .qcReport(text = text, plots = plots, textMaxRows = 8,
                                   reportTitle = title)
     reportPlot$plotObject <- reportPlotObject
@@ -164,14 +168,23 @@ timeWeightedCharts <- function(jaspResults, dataset, options) {
     ### If not report mode
     ###
   } else {
+    # the containers are rebuilt on every run that shows them; their dependencies remove them (with table and note)
+    # once the report is shown or the chart is unchecked
+    plotNote <- if (ready && !identical(plotNotes, "")) paste0("<i>Note.</i> ", plotNotes) else NULL
     if (options[["cumulativeSumChart"]]) {
       jaspResults[["CusumChart"]] <- createJaspContainer(position = 1)
+      jaspResults[["CusumChart"]]$dependOn(c("report", "cumulativeSumChart"))
       jaspResults[["CusumChart"]][["plot"]] <- cusumChart[["plot"]]
+      if (!is.null(plotNote))
+        jaspResults[["CusumChart"]][["plotNote"]] <- createJaspHtml(plotNote)
       jaspResults[["CusumChart"]][["table"]] <- cusumChart[["table"]]
     }
     if (options[["exponentiallyWeightedMovingAverageChart"]]) {
       jaspResults[["EWMAPlot"]] <- createJaspContainer(position = 2)
+      jaspResults[["EWMAPlot"]]$dependOn(c("report", "exponentiallyWeightedMovingAverageChart"))
       jaspResults[["EWMAPlot"]][["plot"]] <- ewmaPlot[["plot"]]
+      if (!is.null(plotNote))
+        jaspResults[["EWMAPlot"]][["plotNote"]] <- createJaspHtml(plotNote)
       jaspResults[["EWMAPlot"]][["table"]] <- ewmaPlot[["table"]]
     }
   }
@@ -180,6 +193,7 @@ timeWeightedCharts <- function(jaspResults, dataset, options) {
 .Cusumchart <- function(dataset, measurements, stages, axisLabels, options, ready, ruleList) {
 
   plot <- createJaspPlot(title = gettext("Cumulative sum chart"), width = 1200, height = 500)
+  plot$info <- gettext("CUSUM statistics are cumulative deviations from the target, or nominal. The graphical display of the tabular CUSUM (sometimes called a CUSUM status chart) is constructed by plotting the upper and lower CUSUM statistics (C+ and C\u2212) versus the sample number.")
   plot$dependOn(c("dataFormat", "measurementLongFormat", "subgroup", "stagesLongFormat", "measurementsWideFormat",
                   "axisLabels", "stagesWideFormat", "subgroupSizeType", "manualSubgroupSizeValue",
                   "groupingVariableMethod", "cumulativeSumChart", "cumulativeSumChartNumberSd",
@@ -194,19 +208,21 @@ timeWeightedCharts <- function(jaspResults, dataset, options) {
   columnsToPass <- c(measurements, stages)
   columnsToPass <- columnsToPass[columnsToPass != ""]
   phase2 <- (options[["cumulativeSumChartSdSource"]] == "historical")
-  cusumChart <- .controlChart(dataset[columnsToPass], plotType = "cusum", stages = stages, xBarSdType = options[["cumulativeSumChartSdMethod"]],
-                              nSigmasControlLimits = options[["cumulativeSumChartNumberSd"]], xAxisLabels = axisLabels,
-                              cusumShiftSize = options[["cumulativeSumChartShiftSize"]], cusumTarget = options[["cumulativeSumChartTarget"]],
-                              movingRangeLength = options[["cumulativeSumChartAverageMovingRangeLength"]], phase2 = phase2,
-                              phase2Sd = options[["cumulativeSumChartSdValue"]], tableLabels = axisLabels, ruleList = ruleList)
-  table <- cusumChart$table
-  plot$plotObject <- cusumChart$plotObject
-  return(list("plot" = plot, "table" = table))
+  cusumChart <- tryCatch(
+    .controlChart(dataset[columnsToPass], plotType = "cusum", stages = stages, xBarSdType = options[["cumulativeSumChartSdMethod"]],
+                  nSigmasControlLimits = options[["cumulativeSumChartNumberSd"]], xAxisLabels = axisLabels,
+                  cusumShiftSize = options[["cumulativeSumChartShiftSize"]], cusumTarget = options[["cumulativeSumChartTarget"]],
+                  movingRangeLength = options[["cumulativeSumChartAverageMovingRangeLength"]], phase2 = phase2,
+                  phase2Sd = options[["cumulativeSumChartSdValue"]], tableLabels = axisLabels, ruleList = ruleList),
+    qcDataError = identity
+  )
+  return(.timeWeightedChartResult(plot, cusumChart))
 }
 
 .EWMA <- function(dataset, measurements, stages, axisLabels, options, ready, ruleList) {
 
   plot <-  createJaspPlot(title = gettext("Exponentially weighted moving average chart"), width = 1200, height = 500)
+  plot$info <- gettext("Plots the exponentially weighted moving average of the process mean over time.")
   plot$dependOn(c("dataFormat", "measurementLongFormat", "subgroup", "stagesLongFormat", "measurementsWideFormat",
                   "axisLabels", "stagesWideFormat", "subgroupSizeType", "manualSubgroupSizeValue",
                   "groupingVariableMethod", "exponentiallyWeightedMovingAverageChart",
@@ -221,16 +237,16 @@ timeWeightedCharts <- function(jaspResults, dataset, options) {
   columnsToPass <- c(measurements, stages)
   columnsToPass <- columnsToPass[columnsToPass != ""]
   phase2 <- (options[["exponentiallyWeightedMovingAverageChartSdSource"]] == "historical")
-  ewmaChart <- .controlChart(dataset[columnsToPass], plotType = "ewma", stages = stages, xBarSdType = options[["exponentiallyWeightedMovingAverageChartSdMethod"]],
-                             nSigmasControlLimits = options[["exponentiallyWeightedMovingAverageChartSigmaControlLimits"]],
-                             xAxisLabels = axisLabels, movingRangeLength = options[["exponentiallyWeightedMovingAverageChartMovingRangeLength"]],
-                             ewmaLambda = options[["exponentiallyWeightedMovingAverageChartLambda"]], phase2 = phase2,
-                             phase2Sd = options[["exponentiallyWeightedMovingAverageChartSdValue"]], tableLabels = axisLabels,
-                             ruleList = ruleList)
-  plotObject <- ewmaChart$plotObject
-  table <- ewmaChart$table
-  plot$plotObject <- plotObject
-  return(list("plot" = plot, "table" = table))
+  ewmaChart <- tryCatch(
+    .controlChart(dataset[columnsToPass], plotType = "ewma", stages = stages, xBarSdType = options[["exponentiallyWeightedMovingAverageChartSdMethod"]],
+                  nSigmasControlLimits = options[["exponentiallyWeightedMovingAverageChartSigmaControlLimits"]],
+                  xAxisLabels = axisLabels, movingRangeLength = options[["exponentiallyWeightedMovingAverageChartMovingRangeLength"]],
+                  ewmaLambda = options[["exponentiallyWeightedMovingAverageChartLambda"]], phase2 = phase2,
+                  phase2Sd = options[["exponentiallyWeightedMovingAverageChartSdValue"]], tableLabels = axisLabels,
+                  ruleList = ruleList),
+    qcDataError = identity
+  )
+  return(.timeWeightedChartResult(plot, ewmaChart))
 }
 
 .getRuleListTimeWeightedCharts <- function(options) {
@@ -247,3 +263,21 @@ timeWeightedCharts <- function(jaspResults, dataset, options) {
   return(ruleList)
 }
 
+# chart: .controlChart() output, or a "qcDataError" condition (e.g. no complete moving range), shown as the plot's error
+.timeWeightedChartResult <- function(plot, chart) {
+  if (inherits(chart, "qcDataError")) {
+    errorMessage <- conditionMessage(chart)
+    plot$setError(errorMessage)
+    return(list("plot" = plot, "errorMessage" = errorMessage))
+  }
+
+  plot$plotObject <- chart$plotObject
+  return(list("plot" = plot, "table" = chart$table))
+}
+
+.timeWeightedReportChart <- function(chartResult, chartTitle) {
+  if (is.null(chartResult[["errorMessage"]]))
+    return(chartResult[["plot"]]$plotObject)
+
+  return(.qcReportErrorPanel(chartTitle, chartResult[["errorMessage"]]))
+}

@@ -16,7 +16,7 @@
 #
 
 #' @export
-msaType1Gauge <- function(jaspResults, dataset, options, ...) {
+msaType1GaugeInternal <- function(jaspResults, dataset, options, ...) {
 
   measurements <- unlist(options[["measurement"]])
   measurements <- measurements[measurements != ""]
@@ -79,6 +79,7 @@ msaType1Gauge <- function(jaspResults, dataset, options, ...) {
   studyVarMultiplier <- as.numeric(options[["studyVarianceMultiplier"]])
 
   table1 <- createJaspTable(title = gettext("Basic statistics"))
+  table1$info <- gettext("The reference value, mean, bias, standard deviation, study variation (measurement standard deviation times the study variance multiplier), tolerance, and the bias as a percentage of the tolerance.")
   table1$dependOn(c("referenceValue", "biasTable", "toleranceRange"))
 
   table1$addColumnInfo(name = "referenceValue",  title = gettext("Reference value"), type = "number")
@@ -94,6 +95,7 @@ msaType1Gauge <- function(jaspResults, dataset, options, ...) {
   table1$addFootnote(gettextf("The instrument variation is calculated as %i * <i>s</i>.", studyVarMultiplier))
 
   table2 <- createJaspTable(title = gettext("Capability"))
+  table2$info <- gettext("Cg, CgK, and the percentage of variation due to repeatability and due to repeatability plus bias.")
   table2$dependOn(c("referenceValue", "biastable", "toleranceRange"))
 
 
@@ -151,6 +153,7 @@ msaType1Gauge <- function(jaspResults, dataset, options, ...) {
   data <- dataset
 
   table <- createJaspTable(title = gettext("t-test of observed bias against 0"))
+  table$info <- gettext("The degrees of freedom, bias, confidence interval limits, t-statistic, and p-value for the test of the observed bias against zero.")
 
   table$dependOn(c("referenceValue", "tTest", "toleranceRange"))
   ciLevel <- options[["tTestCiLevel"]]
@@ -189,6 +192,7 @@ msaType1Gauge <- function(jaspResults, dataset, options, ...) {
   if (ready) {
 
     plot <- createJaspPlot(title = gettext("Bias histogram"), width = 700, height = 400)
+    plot$info <- gettext("A histogram of the measurements.")
 
     if (nrow(dataset[measurements]) < 2) {
       plot$setError(gettextf("Histogram requires more than 1 measurement. %1$i valid measurement(s) detected in %2$s.", nrow(dataset[measurements]), measurements))
@@ -272,6 +276,7 @@ msaType1Gauge <- function(jaspResults, dataset, options, ...) {
   if (ready) {
 
     plot <- createJaspPlot(title = gettextf("Run chart of %s", measurements), width = 700, height = 400)
+    plot$info <- gettext("Plots the measurement values across the observations.")
 
     dataset <- tidyr::gather(dataset, Repetition, Measurement, measurements[1]:measurements[length(measurements)], factor_key=TRUE)
 
@@ -285,20 +290,31 @@ msaType1Gauge <- function(jaspResults, dataset, options, ...) {
     dataset <- cbind(dataset, Observation = Observation)
 
     plot$dependOn(c("runChart"))
-    datayBreaks <- c(dataset[["Measurement"]], options[["referenceValue"]])
+    observedMean <- mean(dataset[["Measurement"]], na.rm = TRUE)
+    observedsd   <- sd(dataset[["Measurement"]], na.rm = TRUE)
+    nSigma       <- as.numeric(options[["studyVarianceMultiplier"]])/2
+    meanLines    <- c(observedMean + nSigma*observedsd, observedMean - nSigma*observedsd)
+    # all reference lines lie within the y limits, so none of them (or their labels) is dropped
+    datayBreaks  <- c(dataset[["Measurement"]], options[["referenceValue"]], meanLines[is.finite(meanLines)])
+    labelData    <- data.frame(x      = max(Observation) * c(1.15, 1.15, 1.15, 1.05),
+                               y      = c(meanLines, options[["referenceValue"]], observedMean),
+                               l      = c(gettextf("Mean + %is", nSigma), gettextf("Mean - %is", nSigma), gettext("Ref."), gettext("Mean")),
+                               colour = c("red", "red", "darkgreen", "dodgerblue"))
     p <- ggplot2::ggplot()
     if (options[["runChartToleranceLimitLines"]]) {
       percentTolerance <- options[["percentToleranceForCg"]]/100
       percentToleranceOneSided <- percentTolerance/2
       toleranceLines <- c(options[["referenceValue"]] + percentToleranceOneSided * options[["toleranceRange"]], options[["referenceValue"]] - percentToleranceOneSided * options[["toleranceRange"]])
       datayBreaks <- c(datayBreaks, toleranceLines)
+      labelData   <- rbind(data.frame(x      = max(Observation) * 1.15,
+                                      y      = toleranceLines,
+                                      l      = c(gettextf("Ref. + %.2f * tol.", percentToleranceOneSided), gettextf("Ref. - %.2f * tol.", percentToleranceOneSided)),
+                                      colour = "darkred"),
+                           labelData)
       p <- p + ggplot2::geom_hline(yintercept = toleranceLines[1], color = "darkred", linetype = "dashed") +
-        ggrepel::geom_label_repel(data = data.frame(x = max(Observation) * 1.15 , y = toleranceLines[1], l = gettextf("Ref. + %.2f * tol.", percentToleranceOneSided)),
-                                  ggplot2::aes(x = x, y = y, label = l), vjust="top",hjust="inward", color = "darkred", size = 5) +
-        ggplot2::geom_hline(yintercept = toleranceLines[2], color = "darkred", linetype = "dashed") +
-        ggrepel::geom_label_repel(data = data.frame(x = max(Observation) * 1.15, y = toleranceLines[2], l = gettextf("Ref. - %.2f * tol.", percentToleranceOneSided)),
-                                  ggplot2::aes(x = x, y = y, label = l), vjust="bottom",hjust="inward", color = "darkred", size = 5)
+        ggplot2::geom_hline(yintercept = toleranceLines[2], color = "darkred", linetype = "dashed")
     }
+    labelData <- labelData[is.finite(labelData[["y"]]), ]
     yBreaks <- jaspGraphs::getPrettyAxisBreaks(datayBreaks)
     if (max(Observation) <= 15){
       nxBreaks <- max(Observation)
@@ -307,24 +323,17 @@ msaType1Gauge <- function(jaspResults, dataset, options, ...) {
     }
     xBreaks <- jaspGraphs::getPrettyAxisBreaks(x = Observation, n = nxBreaks)
     xBreaks[1] <- 1
-    observedMean <- mean(dataset[["Measurement"]], na.rm = TRUE)
-    observedsd <- sd(dataset[["Measurement"]], na.rm = TRUE)
-    nSigma <- as.numeric(options[["studyVarianceMultiplier"]])/2
 
+    # one label layer, so that ggrepel keeps the labels apart (e.g. Mean and Ref.) and inside the panel;
+    # point.size = NA keeps each label centred on its line
     p <- p + jaspGraphs::geom_line(data = dataset, mapping = ggplot2::aes(x = Observation, y = Measurement, group = 1)) +
       ggplot2::geom_hline(yintercept = observedMean + nSigma*observedsd, color = "red", linetype = "dotted") +
       ggplot2::geom_hline(yintercept = observedMean - nSigma*observedsd, color = "red", linetype = "dotted") +
       ggplot2::geom_hline(yintercept = options[["referenceValue"]], color = "darkgreen") +
       ggplot2::geom_hline(yintercept = observedMean, color = "dodgerblue") +
-      ggrepel::geom_label_repel(data = data.frame(x = max(Observation) * 1.15, y = observedMean + nSigma*observedsd, l = gettextf("Mean + %is", nSigma)),
-                                ggplot2::aes(x = x, y = y, label = l), hjust="inward", color = "red", size = 5) +
-      ggrepel::geom_label_repel(data = data.frame(x = max(Observation) * 1.15, y = observedMean - nSigma*observedsd, l = gettextf("Mean - %is", nSigma)),
-                                ggplot2::aes(x = x, y = y, label = l), hjust="inward", color = "red", size = 5) +
-      ggrepel::geom_label_repel(data = data.frame(x = max(Observation) * 1.15, y = options[["referenceValue"]], l = gettext("Ref.")),
-                                ggplot2::aes(x = x, y = y, label = l), hjust="inward", color = "darkgreen", size = 5) +
-      ggrepel::geom_label_repel(data = data.frame(x = max(Observation) * 1.05, y = observedMean, l = gettext("Mean")),
-                                ggplot2::aes(x = x, y = y, label = l), hjust="inward", color = "dodgerblue", size = 5) +
-      ggplot2::scale_x_continuous(name = "Observation", breaks = xBreaks, limits = c(min(xBreaks), max(xBreaks) * 1.2)) +
+      ggrepel::geom_label_repel(data = labelData, ggplot2::aes(x = x, y = y, label = l), color = labelData[["colour"]],
+                                size = 5, point.size = NA) +
+      ggplot2::scale_x_continuous(name = gettext("Observation"), breaks = xBreaks, limits = c(min(xBreaks), max(xBreaks) * 1.2)) +
       ggplot2::scale_y_continuous(name = measurements, breaks = yBreaks, limits = range(yBreaks)) +
       jaspGraphs::geom_rangeframe() +
       jaspGraphs::themeJaspRaw() +
