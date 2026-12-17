@@ -33,22 +33,13 @@ options$selectedRow <- 1 # select design
 results <- runAnalysis("doeResponseSurfaceMethodology", "debug.csv", options)
 
 test_that("1.1 Three Cont. Pred. Central Composite Design table results match", {
-  table <- results[["results"]][["designTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(1, 15, 1, -1, -1, -1, 1, 19, 2, 1, -1, -1, 1, 14, 3, -1, 1, -1,
-                                       1, 3, 4, 1, 1, -1, 1, 10, 5, -1, -1, 1, 1, 2, 6, 1, -1, 1, 1,
-                                       6, 7, -1, 1, 1, 1, 11, 8, 1, 1, 1, 0, 5, 9, 0, 0, 0, 0, 4, 10,
-                                       0, 0, 0, 0, 18, 11, 0, 0, 0, 0, 9, 12, 0, 0, 0, -1, 20, 13,
-                                       -1.63299316185545, 0, 0, -1, 17, 14, 1.63299316185545, 0, 0,
-                                       -1, 12, 15, 0, -1.63299316185545, 0, -1, 7, 16, 0, 1.63299316185545,
-                                       0, -1, 16, 17, 0, 0, -1.63299316185545, -1, 1, 18, 0, 0, 1.63299316185545,
-                                       0, 8, 19, 0, 0, 0, 0, 13, 20, 0, 0, 0))
+  table <- results[["results"]][["designTable"]]
+  jaspTools::expect_snapshot_table(table, "three-cont-pred-central-composite-design")
 })
 
 test_that("1.2 Three Cont. Pred. Central Composite Design Summary table results match", {
-  table <- results[["results"]][["doeRsmDesignSummaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(1.63299316185545, 2, 20, 0, 3, 4, 1, "Value", 20))
+  table <- results[["results"]][["doeRsmDesignSummaryTable"]]
+  jaspTools::expect_snapshot_table(table, "three-cont-pred-central-composite-design-summary")
 })
 
 ## Five continuous predictors CCD (verified with Minitab) ####
@@ -82,41 +73,13 @@ options$selectedRow <- 1 # select design
 results <- runAnalysis("doeResponseSurfaceMethodology", "debug.csv", options)
 
 test_that("2.1 Five Cont. Pred. Central Composite Design table results match", {
-  table <- results[["results"]][["designTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(1, 31, 1, -1, -1, -1, -1, -1, 1, 15, 2, 1, -1, -1, -1, -1, 1,
-                                       51, 3, -1, 1, -1, -1, -1, 1, 14, 4, 1, 1, -1, -1, -1, 1, 3,
-                                       5, -1, -1, 1, -1, -1, 1, 42, 6, 1, -1, 1, -1, -1, 1, 43, 7,
-                                       -1, 1, 1, -1, -1, 1, 37, 8, 1, 1, 1, -1, -1, 1, 52, 9, -1, -1,
-                                       -1, 1, -1, 1, 25, 10, 1, -1, -1, 1, -1, 1, 26, 11, -1, 1, -1,
-                                       1, -1, 1, 27, 12, 1, 1, -1, 1, -1, 1, 5, 13, -1, -1, 1, 1, -1,
-                                       1, 48, 14, 1, -1, 1, 1, -1, 1, 28, 15, -1, 1, 1, 1, -1, 1, 9,
-                                       16, 1, 1, 1, 1, -1, 1, 29, 17, -1, -1, -1, -1, 1, 1, 35, 18,
-                                       1, -1, -1, -1, 1, 1, 8, 19, -1, 1, -1, -1, 1, 1, 44, 20, 1,
-                                       1, -1, -1, 1, 1, 7, 21, -1, -1, 1, -1, 1, 1, 39, 22, 1, -1,
-                                       1, -1, 1, 1, 30, 23, -1, 1, 1, -1, 1, 1, 19, 24, 1, 1, 1, -1,
-                                       1, 1, 4, 25, -1, -1, -1, 1, 1, 1, 46, 26, 1, -1, -1, 1, 1, 1,
-                                       17, 27, -1, 1, -1, 1, 1, 1, 11, 28, 1, 1, -1, 1, 1, 1, 34, 29,
-                                       -1, -1, 1, 1, 1, 1, 21, 30, 1, -1, 1, 1, 1, 1, 12, 31, -1, 1,
-                                       1, 1, 1, 1, 53, 32, 1, 1, 1, 1, 1, 0, 10, 33, 0, 0, 0, 0, 0,
-                                       0, 13, 34, 0, 0, 0, 0, 0, 0, 47, 35, 0, 0, 0, 0, 0, 0, 33, 36,
-                                       0, 0, 0, 0, 0, 0, 54, 37, 0, 0, 0, 0, 0, 0, 22, 38, 0, 0, 0,
-                                       0, 0, 0, 20, 39, 0, 0, 0, 0, 0, 0, 41, 40, 0, 0, 0, 0, 0, -1,
-                                       24, 41, -2.36643191323985, 0, 0, 0, 0, -1, 49, 42, 2.36643191323985,
-                                       0, 0, 0, 0, -1, 16, 43, 0, -2.36643191323985, 0, 0, 0, -1, 45,
-                                       44, 0, 2.36643191323985, 0, 0, 0, -1, 6, 45, 0, 0, -2.36643191323985,
-                                       0, 0, -1, 18, 46, 0, 0, 2.36643191323985, 0, 0, -1, 2, 47, 0,
-                                       0, 0, -2.36643191323985, 0, -1, 23, 48, 0, 0, 0, 2.36643191323985,
-                                       0, -1, 38, 49, 0, 0, 0, 0, -2.36643191323985, -1, 32, 50, 0,
-                                       0, 0, 0, 2.36643191323985, 0, 50, 51, 0, 0, 0, 0, 0, 0, 1, 52,
-                                       0, 0, 0, 0, 0, 0, 36, 53, 0, 0, 0, 0, 0, 0, 40, 54, 0, 0, 0,
-                                       0, 0))
+  table <- results[["results"]][["designTable"]]
+  jaspTools::expect_snapshot_table(table, "five-cont-pred-central-composite-design")
 })
 
 test_that("2.2 Five Cont. Pred. Central Composite Design Summary table results match", {
-  table <- results[["results"]][["doeRsmDesignSummaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(2.36643191323985, 4, 54, 0, 5, 8, 1, "Value", 54))
+  table <- results[["results"]][["doeRsmDesignSummaryTable"]]
+  jaspTools::expect_snapshot_table(table, "five-cont-pred-central-composite-design-summary")
 })
 
 
@@ -156,60 +119,13 @@ results <- runAnalysis("doeResponseSurfaceMethodology", "debug.csv", options)
 
 
 test_that("3.1 Three Cont. Pred. Two. Disc. Pred. Central Composite Design table results match", {
-  table <- results[["results"]][["designTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(1, 31, 1, -1, -1, -1, "a", "a", 1, 79, 2, 1, -1, -1, "a", "a",
-                                       1, 51, 3, -1, 1, -1, "a", "a", 1, 14, 4, 1, 1, -1, "a", "a",
-                                       1, 67, 5, -1, -1, 1, "a", "a", 1, 42, 6, 1, -1, 1, "a", "a",
-                                       1, 50, 7, -1, 1, 1, "a", "a", 1, 43, 8, 1, 1, 1, "a", "a", 0,
-                                       77, 9, 0, 0, 0, "a", "a", 0, 25, 10, 0, 0, 0, "a", "a", 0, 69,
-                                       11, 0, 0, 0, "a", "a", 0, 57, 12, 0, 0, 0, "a", "a", -1, 9,
-                                       13, -1.63299316185545, 0, 0, "a", "a", -1, 26, 14, 1.63299316185545,
-                                       0, 0, "a", "a", -1, 7, 15, 0, -1.63299316185545, 0, "a", "a",
-                                       -1, 75, 16, 0, 1.63299316185545, 0, "a", "a", -1, 68, 17, 0,
-                                       0, -1.63299316185545, "a", "a", -1, 62, 18, 0, 0, 1.63299316185545,
-                                       "a", "a", 0, 19, 19, 0, 0, 0, "a", "a", 0, 36, 20, 0, 0, 0,
-                                       "a", "a", 1, 72, 21, -1, -1, -1, "b", "a", 1, 17, 22, 1, -1,
-                                       -1, "b", "a", 1, 73, 23, -1, 1, -1, "b", "a", 1, 39, 24, 1,
-                                       1, -1, "b", "a", 1, 53, 25, -1, -1, 1, "b", "a", 1, 12, 26,
-                                       1, -1, 1, "b", "a", 1, 15, 27, -1, 1, 1, "b", "a", 1, 32, 28,
-                                       1, 1, 1, "b", "a", 0, 65, 29, 0, 0, 0, "b", "a", 0, 45, 30,
-                                       0, 0, 0, "b", "a", 0, 66, 31, 0, 0, 0, "b", "a", 0, 64, 32,
-                                       0, 0, 0, "b", "a", -1, 41, 33, -1.63299316185545, 0, 0, "b",
-                                       "a", -1, 10, 34, 1.63299316185545, 0, 0, "b", "a", -1, 23, 35,
-                                       0, -1.63299316185545, 0, "b", "a", -1, 27, 36, 0, 1.63299316185545,
-                                       0, "b", "a", -1, 74, 37, 0, 0, -1.63299316185545, "b", "a",
-                                       -1, 78, 38, 0, 0, 1.63299316185545, "b", "a", 0, 56, 39, 0,
-                                       0, 0, "b", "a", 0, 38, 40, 0, 0, 0, "b", "a", 1, 71, 41, -1,
-                                       -1, -1, "a", "b", 1, 34, 42, 1, -1, -1, "a", "b", 1, 29, 43,
-                                       -1, 1, -1, "a", "b", 1, 5, 44, 1, 1, -1, "a", "b", 1, 8, 45,
-                                       -1, -1, 1, "a", "b", 1, 55, 46, 1, -1, 1, "a", "b", 1, 13, 47,
-                                       -1, 1, 1, "a", "b", 1, 18, 48, 1, 1, 1, "a", "b", 0, 1, 49,
-                                       0, 0, 0, "a", "b", 0, 40, 50, 0, 0, 0, "a", "b", 0, 58, 51,
-                                       0, 0, 0, "a", "b", 0, 80, 52, 0, 0, 0, "a", "b", -1, 6, 53,
-                                       -1.63299316185545, 0, 0, "a", "b", -1, 21, 54, 1.63299316185545,
-                                       0, 0, "a", "b", -1, 54, 55, 0, -1.63299316185545, 0, "a", "b",
-                                       -1, 49, 56, 0, 1.63299316185545, 0, "a", "b", -1, 76, 57, 0,
-                                       0, -1.63299316185545, "a", "b", -1, 16, 58, 0, 0, 1.63299316185545,
-                                       "a", "b", 0, 20, 59, 0, 0, 0, "a", "b", 0, 28, 60, 0, 0, 0,
-                                       "a", "b", 1, 11, 61, -1, -1, -1, "b", "b", 1, 61, 62, 1, -1,
-                                       -1, "b", "b", 1, 44, 63, -1, 1, -1, "b", "b", 1, 46, 64, 1,
-                                       1, -1, "b", "b", 1, 52, 65, -1, -1, 1, "b", "b", 1, 30, 66,
-                                       1, -1, 1, "b", "b", 1, 2, 67, -1, 1, 1, "b", "b", 1, 59, 68,
-                                       1, 1, 1, "b", "b", 0, 60, 69, 0, 0, 0, "b", "b", 0, 4, 70, 0,
-                                       0, 0, "b", "b", 0, 37, 71, 0, 0, 0, "b", "b", 0, 24, 72, 0,
-                                       0, 0, "b", "b", -1, 33, 73, -1.63299316185545, 0, 0, "b", "b",
-                                       -1, 3, 74, 1.63299316185545, 0, 0, "b", "b", -1, 70, 75, 0,
-                                       -1.63299316185545, 0, "b", "b", -1, 22, 76, 0, 1.63299316185545,
-                                       0, "b", "b", -1, 35, 77, 0, 0, -1.63299316185545, "b", "b",
-                                       -1, 48, 78, 0, 0, 1.63299316185545, "b", "b", 0, 47, 79, 0,
-                                       0, 0, "b", "b", 0, 63, 80, 0, 0, 0, "b", "b"))
+  table <- results[["results"]][["designTable"]]
+  jaspTools::expect_snapshot_table(table, "three-cont-pred-two-disc-pred-central-composite-design")
 })
 
 test_that("3.2 Three Cont. Pred. Two. Disc. Pred. Central Composite Design Summary table results match", {
-  table <- results[["results"]][["doeRsmDesignSummaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(1.63299316185545, 2, 20, 2, 3, 4, 1, "Value", 80))
+  table <- results[["results"]][["doeRsmDesignSummaryTable"]]
+  jaspTools::expect_snapshot_table(table, "three-cont-pred-two-disc-pred-central-composite-design-summary")
 })
 
 ## Four continuous and one categorical predictor (verified with Minitab) CCD ####
@@ -248,43 +164,13 @@ results <- runAnalysis("doeResponseSurfaceMethodology", "debug.csv", options)
 
 
 test_that("4.1 Four Cont. Pred. One. Disc. Pred. Central Composite Design table results match", {
-  table <- results[["results"]][["designTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(1, 31, 1, -1, -1, -1, -1, "a", 1, 15, 2, 1, -1, -1, -1, "a", 1,
-                                       51, 3, -1, 1, -1, -1, "a", 1, 14, 4, 1, 1, -1, -1, "a", 1, 3,
-                                       5, -1, -1, 1, -1, "a", 1, 42, 6, 1, -1, 1, -1, "a", 1, 50, 7,
-                                       -1, 1, 1, -1, "a", 1, 43, 8, 1, 1, 1, -1, "a", 1, 37, 9, -1,
-                                       -1, -1, 1, "a", 1, 57, 10, 1, -1, -1, 1, "a", 1, 25, 11, -1,
-                                       1, -1, 1, "a", 1, 26, 12, 1, 1, -1, 1, "a", 1, 27, 13, -1, -1,
-                                       1, 1, "a", 1, 5, 14, 1, -1, 1, 1, "a", 1, 48, 15, -1, 1, 1,
-                                       1, "a", 1, 28, 16, 1, 1, 1, 1, "a", 0, 9, 17, 0, 0, 0, 0, "a",
-                                       0, 29, 18, 0, 0, 0, 0, "a", 0, 35, 19, 0, 0, 0, 0, "a", 0, 8,
-                                       20, 0, 0, 0, 0, "a", -1, 49, 21, -2, 0, 0, 0, "a", -1, 7, 22,
-                                       2, 0, 0, 0, "a", -1, 44, 23, 0, -2, 0, 0, "a", -1, 19, 24, 0,
-                                       2, 0, 0, "a", -1, 36, 25, 0, 0, -2, 0, "a", -1, 58, 26, 0, 0,
-                                       2, 0, "a", -1, 17, 27, 0, 0, 0, -2, "a", -1, 12, 28, 0, 0, 0,
-                                       2, "a", 0, 59, 29, 0, 0, 0, 0, "a", 0, 10, 30, 0, 0, 0, 0, "a",
-                                       1, 13, 31, -1, -1, -1, -1, "b", 1, 39, 32, 1, -1, -1, -1, "b",
-                                       1, 38, 33, -1, 1, -1, -1, "b", 1, 45, 34, 1, 1, -1, -1, "b",
-                                       1, 60, 35, -1, -1, 1, -1, "b", 1, 23, 36, 1, -1, 1, -1, "b",
-                                       1, 21, 37, -1, 1, 1, -1, "b", 1, 53, 38, 1, 1, 1, -1, "b", 1,
-                                       24, 39, -1, -1, -1, 1, "b", 1, 6, 40, 1, -1, -1, 1, "b", 1,
-                                       2, 41, -1, 1, -1, 1, "b", 1, 47, 42, 1, 1, -1, 1, "b", 1, 41,
-                                       43, -1, -1, 1, 1, "b", 1, 33, 44, 1, -1, 1, 1, "b", 1, 32, 45,
-                                       -1, 1, 1, 1, "b", 1, 30, 46, 1, 1, 1, 1, "b", 0, 20, 47, 0,
-                                       0, 0, 0, "b", 0, 1, 48, 0, 0, 0, 0, "b", 0, 46, 49, 0, 0, 0,
-                                       0, "b", 0, 11, 50, 0, 0, 0, 0, "b", -1, 34, 51, -2, 0, 0, 0,
-                                       "b", -1, 22, 52, 2, 0, 0, 0, "b", -1, 52, 53, 0, -2, 0, 0, "b",
-                                       -1, 54, 54, 0, 2, 0, 0, "b", -1, 16, 55, 0, 0, -2, 0, "b", -1,
-                                       55, 56, 0, 0, 2, 0, "b", -1, 4, 57, 0, 0, 0, -2, "b", -1, 56,
-                                       58, 0, 0, 0, 2, "b", 0, 18, 59, 0, 0, 0, 0, "b", 0, 40, 60,
-                                       0, 0, 0, 0, "b"))
+  table <- results[["results"]][["designTable"]]
+  jaspTools::expect_snapshot_table(table, "four-cont-pred-one-disc-pred-central-composite-design")
 })
 
 test_that("4.2 Four Cont. Pred. One. Disc. Pred. Central Composite Design Summary table results match", {
-  table <- results[["results"]][["doeRsmDesignSummaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(2, 2, 30, 1, 4, 4, 1, "Value", 60))
+  table <- results[["results"]][["doeRsmDesignSummaryTable"]]
+  jaspTools::expect_snapshot_table(table, "four-cont-pred-one-disc-pred-central-composite-design-summary")
 })
 
 # Face centered vs default alpha ####
@@ -320,21 +206,13 @@ options$alphaType <- "faceCentered"
 results <- runAnalysis("doeResponseSurfaceMethodology", "debug.csv", options)
 
 test_that("5.1 Three Cont. Pred. Face Centered Central Composite Design table results match", {
-  table <- results[["results"]][["designTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(1, 15, 1, -1, -1, -1, 1, 19, 2, 1, -1, -1, 1, 14, 3, -1, 1, -1,
-                                       1, 3, 4, 1, 1, -1, 1, 10, 5, -1, -1, 1, 1, 2, 6, 1, -1, 1, 1,
-                                       6, 7, -1, 1, 1, 1, 11, 8, 1, 1, 1, 0, 5, 9, 0, 0, 0, 0, 4, 10,
-                                       0, 0, 0, 0, 18, 11, 0, 0, 0, 0, 9, 12, 0, 0, 0, -1, 20, 13,
-                                       -1, 0, 0, -1, 17, 14, 1, 0, 0, -1, 12, 15, 0, -1, 0, -1, 7,
-                                       16, 0, 1, 0, -1, 16, 17, 0, 0, -1, -1, 1, 18, 0, 0, 1, 0, 8,
-                                       19, 0, 0, 0, 0, 13, 20, 0, 0, 0))
+  table <- results[["results"]][["designTable"]]
+  jaspTools::expect_snapshot_table(table, "three-cont-pred-face-centered-central-composite-design")
 })
 
 test_that("5.2 Three Cont. Pred. Face Centered Central Composite Design Summary table results match", {
-  table <- results[["results"]][["doeRsmDesignSummaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(1, 2, 20, 0, 3, 4, 1, "Value", 20))
+  table <- results[["results"]][["doeRsmDesignSummaryTable"]]
+  jaspTools::expect_snapshot_table(table, "three-cont-pred-face-centered-central-composite-design-summary")
 })
 
 ## Four continuous predictors  face centered CCD (verified with Minitab) ####
@@ -370,26 +248,13 @@ results <- runAnalysis("doeResponseSurfaceMethodology", "debug.csv", options)
 
 
 test_that("6.1 Four Cont. Pred. Face Centered Central Composite Design table results match", {
-  table <- results[["results"]][["designTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(1, 15, 1, -1, -1, -1, -1, 1, 19, 2, 1, -1, -1, -1, 1, 14, 3, -1,
-                                       1, -1, -1, 1, 3, 4, 1, 1, -1, -1, 1, 10, 5, -1, -1, 1, -1, 1,
-                                       18, 6, 1, -1, 1, -1, 1, 22, 7, -1, 1, 1, -1, 1, 11, 8, 1, 1,
-                                       1, -1, 1, 5, 9, -1, -1, -1, 1, 1, 20, 10, 1, -1, -1, 1, 1, 28,
-                                       11, -1, 1, -1, 1, 1, 24, 12, 1, 1, -1, 1, 1, 9, 13, -1, -1,
-                                       1, 1, 1, 27, 14, 1, -1, 1, 1, 1, 8, 15, -1, 1, 1, 1, 1, 26,
-                                       16, 1, 1, 1, 1, 0, 7, 17, 0, 0, 0, 0, 0, 30, 18, 0, 0, 0, 0,
-                                       0, 25, 19, 0, 0, 0, 0, 0, 17, 20, 0, 0, 0, 0, -1, 4, 21, -1,
-                                       0, 0, 0, -1, 1, 22, 1, 0, 0, 0, -1, 23, 23, 0, -1, 0, 0, -1,
-                                       21, 24, 0, 1, 0, 0, -1, 29, 25, 0, 0, -1, 0, -1, 13, 26, 0,
-                                       0, 1, 0, -1, 16, 27, 0, 0, 0, -1, -1, 2, 28, 0, 0, 0, 1, 0,
-                                       12, 29, 0, 0, 0, 0, 0, 6, 30, 0, 0, 0, 0))
+  table <- results[["results"]][["designTable"]]
+  jaspTools::expect_snapshot_table(table, "four-cont-pred-face-centered-central-composite-design")
 })
 
 test_that("6.2 Four Cont. Pred. Face Centered Central Composite Design Summary table results match", {
-  table <- results[["results"]][["doeRsmDesignSummaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(1, 2, 30, 0, 4, 4, 1, "Value", 30))
+  table <- results[["results"]][["doeRsmDesignSummaryTable"]]
+  jaspTools::expect_snapshot_table(table, "four-cont-pred-face-centered-central-composite-design-summary")
 })
 
 # Box Behnken Designs ####
@@ -424,19 +289,13 @@ options$selectedRow <- 0 # select design
 results <- runAnalysis("doeResponseSurfaceMethodology", "debug.csv", options)
 
 test_that("7.1 Three Cont. Pred. Box-Behnken Design table results match", {
-  table <- results[["results"]][["designTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(2, 15, 1, -1, -1, 0, 2, 3, 2, 1, -1, 0, 2, 14, 3, -1, 1, 0, 2,
-                                       10, 4, 1, 1, 0, 2, 2, 5, -1, 0, -1, 2, 6, 6, 1, 0, -1, 2, 5,
-                                       7, -1, 0, 1, 2, 4, 8, 1, 0, 1, 2, 12, 9, 0, -1, -1, 2, 7, 10,
-                                       0, 1, -1, 2, 1, 11, 0, -1, 1, 2, 11, 12, 0, 1, 1, 0, 13, 13,
-                                       0, 0, 0, 0, 8, 14, 0, 0, 0, 0, 9, 15, 0, 0, 0))
+  table <- results[["results"]][["designTable"]]
+  jaspTools::expect_snapshot_table(table, "three-cont-pred-box-behnken-design")
 })
 
 test_that("7.2 Three Cont. Pred. Box-Behnken Design table results match Summary table results match", {
-  table <- results[["results"]][["doeRsmDesignSummaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(1, 15, 0, 3, 3, 1, "Value", 1, 15))
+  table <- results[["results"]][["doeRsmDesignSummaryTable"]]
+  jaspTools::expect_snapshot_table(table, "three-cont-pred-box-behnken-design-table-results-match-summary")
 })
 
 
@@ -471,29 +330,13 @@ results <- runAnalysis("doeResponseSurfaceMethodology", "debug.csv", options)
 
 
 test_that("8.1 Four Cont. Pred. Box-Behnken Design table results match", {
-  table <- results[["results"]][["designTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(1, 2, 11, 1, -1, -1, 0, 0, 1, 2, 6, 2, 1, -1, 0, 0, 1, 2, 8, 3,
-                                       -1, 1, 0, 0, 1, 2, 5, 4, 1, 1, 0, 0, 1, 2, 1, 5, 0, 0, -1, -1,
-                                       1, 2, 3, 6, 0, 0, 1, -1, 1, 2, 7, 7, 0, 0, -1, 1, 1, 2, 10,
-                                       8, 0, 0, 1, 1, 1, 0, 4, 9, 0, 0, 0, 0, 1, 0, 2, 10, 0, 0, 0,
-                                       0, 1, 0, 9, 11, 0, 0, 0, 0, 2, 2, 21, 12, -1, 0, 0, -1, 2, 2,
-                                       17, 13, 1, 0, 0, -1, 2, 2, 22, 14, -1, 0, 0, 1, 2, 2, 14, 15,
-                                       1, 0, 0, 1, 2, 2, 20, 16, 0, -1, -1, 0, 2, 2, 13, 17, 0, 1,
-                                       -1, 0, 2, 2, 19, 18, 0, -1, 1, 0, 2, 2, 12, 19, 0, 1, 1, 0,
-                                       2, 0, 15, 20, 0, 0, 0, 0, 2, 0, 16, 21, 0, 0, 0, 0, 2, 0, 18,
-                                       22, 0, 0, 0, 0, 3, 2, 25, 23, -1, 0, -1, 0, 3, 2, 23, 24, 1,
-                                       0, -1, 0, 3, 2, 33, 25, -1, 0, 1, 0, 3, 2, 30, 26, 1, 0, 1,
-                                       0, 3, 2, 31, 27, 0, -1, 0, -1, 3, 2, 24, 28, 0, 1, 0, -1, 3,
-                                       2, 29, 29, 0, -1, 0, 1, 3, 2, 27, 30, 0, 1, 0, 1, 3, 0, 32,
-                                       31, 0, 0, 0, 0, 3, 0, 28, 32, 0, 0, 0, 0, 3, 0, 26, 33, 0, 0,
-                                       0, 0))
+  table <- results[["results"]][["designTable"]]
+  jaspTools::expect_snapshot_table(table, "four-cont-pred-box-behnken-design")
 })
 
 test_that("8.2 Four Cont. Pred. Box-Behnken Design Summary table results match", {
-  table <- results[["results"]][["doeRsmDesignSummaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(3, 33, 0, 3, 4, 1, "Value", 3, 33))
+  table <- results[["results"]][["doeRsmDesignSummaryTable"]]
+  jaspTools::expect_snapshot_table(table, "four-cont-pred-box-behnken-design-summary")
 })
 
 ## Five continuous predictors BBD (verified with Minitab) ####
@@ -526,37 +369,13 @@ options$selectedRow <- 0 # select design
 results <- runAnalysis("doeResponseSurfaceMethodology", "debug.csv", options)
 
 test_that("9.1 Five Cont. Pred. Box-Behnken Design table results match", {
-  table <- results[["results"]][["designTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(1, 2, 16, 1, -1, -1, 0, 0, 0, 1, 2, 9, 2, 1, -1, 0, 0, 0, 1, 2,
-                                       8, 3, -1, 1, 0, 0, 0, 1, 2, 1, 4, 1, 1, 0, 0, 0, 1, 2, 21, 5,
-                                       -1, 0, -1, 0, 0, 1, 2, 18, 6, 1, 0, -1, 0, 0, 1, 2, 23, 7, -1,
-                                       0, 1, 0, 0, 1, 2, 11, 8, 1, 0, 1, 0, 0, 1, 2, 12, 9, 0, 0, -1,
-                                       -1, 0, 1, 2, 13, 10, 0, 0, 1, -1, 0, 1, 2, 3, 11, 0, 0, -1,
-                                       1, 0, 1, 2, 20, 12, 0, 0, 1, 1, 0, 1, 2, 14, 13, 0, 0, 0, -1,
-                                       -1, 1, 2, 6, 14, 0, 0, 0, 1, -1, 1, 2, 15, 15, 0, 0, 0, -1,
-                                       1, 1, 2, 22, 16, 0, 0, 0, 1, 1, 1, 2, 5, 17, 0, -1, 0, 0, -1,
-                                       1, 2, 19, 18, 0, 1, 0, 0, -1, 1, 2, 4, 19, 0, -1, 0, 0, 1, 1,
-                                       2, 7, 20, 0, 1, 0, 0, 1, 1, 0, 17, 21, 0, 0, 0, 0, 0, 1, 0,
-                                       10, 22, 0, 0, 0, 0, 0, 1, 0, 2, 23, 0, 0, 0, 0, 0, 2, 2, 44,
-                                       24, -1, 0, 0, -1, 0, 2, 2, 31, 25, 1, 0, 0, -1, 0, 2, 2, 27,
-                                       26, -1, 0, 0, 1, 0, 2, 2, 40, 27, 1, 0, 0, 1, 0, 2, 2, 28, 28,
-                                       -1, 0, 0, 0, -1, 2, 2, 45, 29, 1, 0, 0, 0, -1, 2, 2, 41, 30,
-                                       -1, 0, 0, 0, 1, 2, 2, 29, 31, 1, 0, 0, 0, 1, 2, 2, 33, 32, 0,
-                                       -1, -1, 0, 0, 2, 2, 39, 33, 0, 1, -1, 0, 0, 2, 2, 36, 34, 0,
-                                       -1, 1, 0, 0, 2, 2, 35, 35, 0, 1, 1, 0, 0, 2, 2, 32, 36, 0, -1,
-                                       0, -1, 0, 2, 2, 42, 37, 0, 1, 0, -1, 0, 2, 2, 34, 38, 0, -1,
-                                       0, 1, 0, 2, 2, 43, 39, 0, 1, 0, 1, 0, 2, 2, 46, 40, 0, 0, -1,
-                                       0, -1, 2, 2, 26, 41, 0, 0, 1, 0, -1, 2, 2, 24, 42, 0, 0, -1,
-                                       0, 1, 2, 2, 25, 43, 0, 0, 1, 0, 1, 2, 0, 38, 44, 0, 0, 0, 0,
-                                       0, 2, 0, 30, 45, 0, 0, 0, 0, 0, 2, 0, 37, 46, 0, 0, 0, 0, 0
-                                      ))
+  table <- results[["results"]][["designTable"]]
+  jaspTools::expect_snapshot_table(table, "five-cont-pred-box-behnken-design")
 })
 
 test_that("9.2 Five Cont. Pred. Box-Behnken Design Summary table results match", {
-  table <- results[["results"]][["doeRsmDesignSummaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(2, 46, 0, 3, 5, 1, "Value", 2, 46))
+  table <- results[["results"]][["doeRsmDesignSummaryTable"]]
+  jaspTools::expect_snapshot_table(table, "five-cont-pred-box-behnken-design-summary")
 })
 
 
@@ -595,77 +414,13 @@ results <- runAnalysis("doeResponseSurfaceMethodology", "debug.csv", options)
 
 
 test_that("10.1 Six Cont. Pred. One Disc. Pred. Box-Behnken Design table results match", {
-  table <- results[["results"]][["designTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(2, 31, 1, -1, -1, 0, -1, 0, 0, "a", 2, 79, 2, 1, -1, 0, -1, 0,
-                                       0, "a", 2, 51, 3, -1, 1, 0, -1, 0, 0, "a", 2, 14, 4, 1, 1, 0,
-                                       -1, 0, 0, "a", 2, 67, 5, -1, -1, 0, 1, 0, 0, "a", 2, 42, 6,
-                                       1, -1, 0, 1, 0, 0, "a", 2, 50, 7, -1, 1, 0, 1, 0, 0, "a", 2,
-                                       43, 8, 1, 1, 0, 1, 0, 0, "a", 2, 105, 9, 0, -1, -1, 0, -1, 0,
-                                       "a", 2, 25, 10, 0, 1, -1, 0, -1, 0, "a", 2, 90, 11, 0, -1, 1,
-                                       0, -1, 0, "a", 2, 91, 12, 0, 1, 1, 0, -1, 0, "a", 2, 69, 13,
-                                       0, -1, -1, 0, 1, 0, "a", 2, 97, 14, 0, 1, -1, 0, 1, 0, "a",
-                                       2, 57, 15, 0, -1, 1, 0, 1, 0, "a", 2, 92, 16, 0, 1, 1, 0, 1,
-                                       0, "a", 2, 9, 17, 0, 0, -1, -1, 0, -1, "a", 2, 72, 18, 0, 0,
-                                       1, -1, 0, -1, "a", 2, 26, 19, 0, 0, -1, 1, 0, -1, "a", 2, 7,
-                                       20, 0, 0, 1, 1, 0, -1, "a", 2, 103, 21, 0, 0, -1, -1, 0, 1,
-                                       "a", 2, 93, 22, 0, 0, 1, -1, 0, 1, "a", 2, 83, 23, 0, 0, -1,
-                                       1, 0, 1, "a", 2, 36, 24, 0, 0, 1, 1, 0, 1, "a", 2, 78, 25, -1,
-                                       0, 0, -1, -1, 0, "a", 2, 81, 26, 1, 0, 0, -1, -1, 0, "a", 2,
-                                       101, 27, -1, 0, 0, 1, -1, 0, "a", 2, 76, 28, 1, 0, 0, 1, -1,
-                                       0, "a", 2, 15, 29, -1, 0, 0, -1, 1, 0, "a", 2, 32, 30, 1, 0,
-                                       0, -1, 1, 0, "a", 2, 89, 31, -1, 0, 0, 1, 1, 0, "a", 2, 87,
-                                       32, 1, 0, 0, 1, 1, 0, "a", 2, 41, 33, 0, -1, 0, 0, -1, -1, "a",
-                                       2, 74, 34, 0, 1, 0, 0, -1, -1, "a", 2, 23, 35, 0, -1, 0, 0,
-                                       1, -1, "a", 2, 27, 36, 0, 1, 0, 0, 1, -1, "a", 2, 60, 37, 0,
-                                       -1, 0, 0, -1, 1, "a", 2, 53, 38, 0, 1, 0, 0, -1, 1, "a", 2,
-                                       84, 39, 0, -1, 0, 0, 1, 1, "a", 2, 71, 40, 0, 1, 0, 0, 1, 1,
-                                       "a", 2, 73, 41, -1, 0, -1, 0, 0, -1, "a", 2, 38, 42, 1, 0, -1,
-                                       0, 0, -1, "a", 2, 34, 43, -1, 0, 1, 0, 0, -1, "a", 2, 63, 44,
-                                       1, 0, 1, 0, 0, -1, "a", 2, 13, 45, -1, 0, -1, 0, 0, 1, "a",
-                                       2, 18, 46, 1, 0, -1, 0, 0, 1, "a", 2, 33, 47, -1, 0, 1, 0, 0,
-                                       1, "a", 2, 94, 48, 1, 0, 1, 0, 0, 1, "a", 0, 68, 49, 0, 0, 0,
-                                       0, 0, 0, "a", 0, 99, 50, 0, 0, 0, 0, 0, 0, "a", 0, 104, 51,
-                                       0, 0, 0, 0, 0, 0, "a", 0, 21, 52, 0, 0, 0, 0, 0, 0, "a", 0,
-                                       80, 53, 0, 0, 0, 0, 0, 0, "a", 0, 86, 54, 0, 0, 0, 0, 0, 0,
-                                       "a", 2, 47, 55, -1, -1, 0, -1, 0, 0, "b", 2, 98, 56, 1, -1,
-                                       0, -1, 0, 0, "b", 2, 108, 57, -1, 1, 0, -1, 0, 0, "b", 2, 16,
-                                       58, 1, 1, 0, -1, 0, 0, "b", 2, 30, 59, -1, -1, 0, 1, 0, 0, "b",
-                                       2, 6, 60, 1, -1, 0, 1, 0, 0, "b", 2, 82, 61, -1, 1, 0, 1, 0,
-                                       0, "b", 2, 8, 62, 1, 1, 0, 1, 0, 0, "b", 2, 22, 63, 0, -1, -1,
-                                       0, -1, 0, "b", 2, 46, 64, 0, 1, -1, 0, -1, 0, "b", 2, 39, 65,
-                                       0, -1, 1, 0, -1, 0, "b", 2, 52, 66, 0, 1, 1, 0, -1, 0, "b",
-                                       2, 17, 67, 0, -1, -1, 0, 1, 0, "b", 2, 66, 68, 0, 1, -1, 0,
-                                       1, 0, "b", 2, 4, 69, 0, -1, 1, 0, 1, 0, "b", 2, 64, 70, 0, 1,
-                                       1, 0, 1, 0, "b", 2, 5, 71, 0, 0, -1, -1, 0, -1, "b", 2, 59,
-                                       72, 0, 0, 1, -1, 0, -1, "b", 2, 45, 73, 0, 0, -1, 1, 0, -1,
-                                       "b", 2, 37, 74, 0, 0, 1, 1, 0, -1, "b", 2, 107, 75, 0, 0, -1,
-                                       -1, 0, 1, "b", 2, 35, 76, 0, 0, 1, -1, 0, 1, "b", 2, 75, 77,
-                                       0, 0, -1, 1, 0, 1, "b", 2, 3, 78, 0, 0, 1, 1, 0, 1, "b", 2,
-                                       54, 79, -1, 0, 0, -1, -1, 0, "b", 2, 106, 80, 1, 0, 0, -1, -1,
-                                       0, "b", 2, 12, 81, -1, 0, 0, 1, -1, 0, "b", 2, 62, 82, 1, 0,
-                                       0, 1, -1, 0, "b", 2, 100, 83, -1, 0, 0, -1, 1, 0, "b", 2, 48,
-                                       84, 1, 0, 0, -1, 1, 0, "b", 2, 96, 85, -1, 0, 0, 1, 1, 0, "b",
-                                       2, 70, 86, 1, 0, 0, 1, 1, 0, "b", 2, 95, 87, 0, -1, 0, 0, -1,
-                                       -1, "b", 2, 56, 88, 0, 1, 0, 0, -1, -1, "b", 2, 58, 89, 0, -1,
-                                       0, 0, 1, -1, "b", 2, 102, 90, 0, 1, 0, 0, 1, -1, "b", 2, 10,
-                                       91, 0, -1, 0, 0, -1, 1, "b", 2, 65, 92, 0, 1, 0, 0, -1, 1, "b",
-                                       2, 28, 93, 0, -1, 0, 0, 1, 1, "b", 2, 2, 94, 0, 1, 0, 0, 1,
-                                       1, "b", 2, 88, 95, -1, 0, -1, 0, 0, -1, "b", 2, 49, 96, 1, 0,
-                                       -1, 0, 0, -1, "b", 2, 29, 97, -1, 0, 1, 0, 0, -1, "b", 2, 40,
-                                       98, 1, 0, 1, 0, 0, -1, "b", 2, 1, 99, -1, 0, -1, 0, 0, 1, "b",
-                                       2, 44, 100, 1, 0, -1, 0, 0, 1, "b", 2, 85, 101, -1, 0, 1, 0,
-                                       0, 1, "b", 2, 77, 102, 1, 0, 1, 0, 0, 1, "b", 0, 19, 103, 0,
-                                       0, 0, 0, 0, 0, "b", 0, 24, 104, 0, 0, 0, 0, 0, 0, "b", 0, 55,
-                                       105, 0, 0, 0, 0, 0, 0, "b", 0, 11, 106, 0, 0, 0, 0, 0, 0, "b",
-                                       0, 20, 107, 0, 0, 0, 0, 0, 0, "b", 0, 61, 108, 0, 0, 0, 0, 0,
-                                       0, "b"))
+  table <- results[["results"]][["designTable"]]
+  jaspTools::expect_snapshot_table(table, "six-cont-pred-one-disc-pred-box-behnken-design")
 })
 
 test_that("10.2 Six Cont. Pred. One Disc. Pred. Box-Behnken Design Summary table results match", {
-  table <- results[["results"]][["doeRsmDesignSummaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(1, 54, 1, 6, 6, 1, "Value", 1, 108))
+  table <- results[["results"]][["doeRsmDesignSummaryTable"]]
+  jaspTools::expect_snapshot_table(table, "six-cont-pred-one-disc-pred-box-behnken-design-summary")
 })
 
 ## Box-Behnken replicates ####
